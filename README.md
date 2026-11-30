@@ -6,7 +6,7 @@ Children earn prizes to take home, collect plushies and toys by mastering words,
 
 ## Getting started
 
-Children get in from the action menu: press **J** (Pandorical's "Open action menus" key, which can be changed in Controls) and click **Learning Blocks**, or type `/learn`.
+Children get in from the action menu: press **J** (Pandorical's "Open action menus" key, which can be changed in Controls), click **Learning Blocks**, first on the page, and then **Classroom**; or type `/learn`. The Learning Blocks menu also has **Letter sounds**, **My words**, **Silly sentences**, **Toy box** and **Go home**.
 
 **Offline-mode servers.** With `online-mode=false`, the server does not check names. Anyone can join under an operator's name or a child's, and take over their commands, progress, things and prizes. Install an authentication mod (one that makes each player set a password) before children play on such a server.
 

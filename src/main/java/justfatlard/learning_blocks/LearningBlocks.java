@@ -175,19 +175,23 @@ public class LearningBlocks implements ModInitializer {
 		PandoricalApi.content().registerModAssets(MOD_ID);
 		Sounds.init();
 
-		// The way in, on the first page the menu key opens, so nobody has to type or look for it.
-		// Each button wears one of the classroom's own toys, which Pandorical gives the client.
-		PandoricalApi.actionMenus().suggestTopButton(
-			ActionMenuApi.Button.runs(MOD_ID + ":toy_block", "Learning Blocks", "learn"));
-		// Hearing the letters and your words again, from anywhere: safe for any child to press.
-		PandoricalApi.actionMenus().suggestButton(
-			ActionMenuApi.Button.runs(MOD_ID + ":toy_drum", "Letter sounds", "learn sounds"));
-		PandoricalApi.actionMenus().suggestButton(
-			ActionMenuApi.Button.runs(MOD_ID + ":toy_puzzle", "My words", "learn words"));
-		PandoricalApi.actionMenus().suggestButton(
-			ActionMenuApi.Button.runs(MOD_ID + ":toy_wig", "Silly sentences", "learn silly"));
-		PandoricalApi.actionMenus().suggestButton(
+		// One menu at the head of the first page the menu key opens, so nobody has to type or look
+		// for it, and everything a child might press is in the one place. Each button wears one of
+		// the classroom's own toys, which Pandorical gives the client; the classroom's block comes
+		// first, so the menu wears it on the first page.
+		java.util.List<ActionMenuApi.Button> lessons = java.util.List.of(
+			ActionMenuApi.Button.runs(MOD_ID + ":toy_block", "Classroom", "learn"),
+			ActionMenuApi.Button.runs(MOD_ID + ":toy_drum", "Letter sounds", "learn sounds"),
+			ActionMenuApi.Button.runs(MOD_ID + ":toy_puzzle", "My words", "learn words"),
+			ActionMenuApi.Button.runs(MOD_ID + ":toy_wig", "Silly sentences", "learn silly"),
+			ActionMenuApi.Button.runs(MOD_ID + ":toy_doll", "Toy box", "learn toybox"),
 			ActionMenuApi.Button.runs(MOD_ID + ":toy_bus", "Go home", "learn leave"));
+		try {
+			PandoricalApi.actionMenus().suggestTopMenu(MOD_ID + ":lessons", "Learning Blocks", lessons);
+		} catch (NoSuchMethodError older) {
+			// A Pandorical without top menus: the same menu, sorted in with the rest.
+			PandoricalApi.actionMenus().suggestMenu(MOD_ID + ":lessons", "Learning Blocks", lessons);
+		}
 		LearnCommand.describe();
 
 		Visit.init();
