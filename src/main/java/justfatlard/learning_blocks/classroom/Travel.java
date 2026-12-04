@@ -313,6 +313,16 @@ public final class Travel {
 
 	public static volatile @Nullable String lastStuck;
 
+	/** Gone: their tries to leave go with them. */
+	public static void forget(java.util.UUID player) {
+		attempts.remove(player);
+	}
+
+	/** The server stopped: the next world's game clock owes nothing to this one's. */
+	public static void clear() {
+		attempts.clear();
+	}
+
 	private static void triedToLeave(ServerPlayer player) {
 		long now = player.level().getGameTime();
 		java.util.ArrayDeque<Long> tries = attempts.computeIfAbsent(player.getUUID(), id -> new java.util.ArrayDeque<>());

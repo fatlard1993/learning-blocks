@@ -236,6 +236,7 @@ public class LearningBlocks implements ModInitializer {
 				justfatlard.learning_blocks.review.SamplerScreen.forget(handler.player.getUUID());
 				justfatlard.learning_blocks.review.ProgressView.forget(handler.player.getUUID());
 				justfatlard.learning_blocks.classroom.Schedules.forget(handler.player.getUUID());
+				justfatlard.learning_blocks.classroom.Travel.forget(handler.player.getUUID());
 				justfatlard.learning_blocks.classroom.JoinRequests.forget(server, handler.player.getUUID());
 			};
 			if (server.isSameThread()) forget.run();
@@ -257,6 +258,7 @@ public class LearningBlocks implements ModInitializer {
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			Later.clear();
 			justfatlard.learning_blocks.classroom.JoinRequests.clear();
+			justfatlard.learning_blocks.classroom.Travel.clear();
 			justfatlard.learning_blocks.reward.Progress.forgetPractice();
 			Narrator.clear();
 			Rooms.clear();
