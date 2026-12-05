@@ -2,6 +2,8 @@ package justfatlard.learning_blocks.gametest;
 
 import java.util.List;
 import justfatlard.pandorical.api.PandoricalApi;
+import justfatlard.pandorical.gametest.Smoke;
+import justfatlard.learning_blocks.LearningBlocks;
 import justfatlard.learning_blocks.classroom.LenientItems;
 import justfatlard.learning_blocks.classroom.Places;
 import justfatlard.learning_blocks.classroom.Travel;
@@ -14,6 +16,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldSave;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -42,6 +45,11 @@ public final class Hardening implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		// As Smoke.run would: a test set without this mod tests nothing, and a world of its own is the full run's.
+		if (!FabricLoader.getInstance().isModLoaded(LearningBlocks.MOD_ID)) {
+			throw new AssertionError(LearningBlocks.MOD_ID + " is not loaded: the test is testing nothing");
+		}
+		if (!Smoke.full()) return;
 		TestWorldSave save;
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			save = world.getWorldSave();
