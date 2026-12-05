@@ -142,6 +142,7 @@ public final class EveryWord implements FabricClientGameTest {
 				boolean shipped = word.id().getNamespace().equals(justfatlard.learning_blocks.LearningBlocks.MOD_ID);
 				if (third < 0 || !shipped || i % 3 == third) played.add(word);
 			}
+			playing = third < 0 ? "every word" : "third " + third + "; -Peveryword=" + third + " plays it again";
 			System.out.println("[learning-blocks test] EveryWord: " + (third < 0 ? "every word" : "third " + third)
 				+ ", " + played.size() + " of " + words.size() + " words");
 
@@ -398,7 +399,10 @@ public final class EveryWord implements FabricClientGameTest {
 		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of(name.toLowerCase(Locale.ROOT)).disableCounterPrefix());
 	}
 
+	/** Which words this run plays, for a failure to name: the third it was in is tomorrow's other third. */
+	private static String playing = "every word";
+
 	private static void check(boolean ok, String what) {
-		if (!ok) throw new AssertionError(what);
+		if (!ok) throw new AssertionError(what + " (EveryWord played " + playing + ")");
 	}
 }
