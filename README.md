@@ -18,7 +18,7 @@ Your things, experience, game mode and potion effects are put aside on the way i
 
 To go home, walk into the portal behind you, or press **Go home** on the action menu (`/learn leave`). While a child still has lessons to do, the portal is dark with the number left over it; when the last is done it lights up. `/tp` won't take anybody into or out of the classroom; it is refused and names the right command.
 
-Nobody gets stuck. A child free to go who has tried to leave three times in thirty seconds and is still there ten seconds later is sent home anyway, and the server log says `STUCK:` with what the room was doing. So is a child kept for lessons when the room has had nothing to ask for ten seconds (the lessons are let go).
+Nobody gets stuck. A child free to go who has tried to leave three times in thirty seconds and is still there ten seconds later is sent home anyway, and the server log says `STUCK:` with what the room was doing. A child kept for lessons in a room that has had nothing to ask for ten seconds has the lessons let go, with the same `STUCK:` line.
 
 ## How a round works
 
@@ -78,7 +78,7 @@ Thinking skills in four stages of two bands each.
 
 ## Plushies and toys
 
-Thirty-four plushies and twenty-nine toys, chunky and big-eyed, each a word: an owl, a duck, a teddy; a drum, a toy car, a doll's crib. Reading the word brings one out of the button as a lesson prop. When a child has mastered every word that brings it, they earn it to keep: "Ooh! You got a new plushie!", once per toy, ever (the `toy_mastered` event). Five counting toys and five thinking toys are earned in Numbers and Logic.
+Thirty-four plushies and twenty-nine toys, chunky and big-eyed. Every plushie and nineteen of the toys are each a word: an owl, a duck, a teddy; a drum, a toy car, a doll's crib. Reading the word brings one out of the button as a lesson prop. When a child has mastered every word that brings it, they earn it to keep: "Ooh! You got a new plushie!", once per toy, ever (the `toy_mastered` event). The other ten, five counting toys and five thinking toys, are earned in Numbers and Logic.
 
 At home, right-click a plushie and it squeaks and says its word; a toy plays (the car zooms a loop, the kite flies). Use one on another to put it in or on (a plushie into the crib, the doll into the car); sneak and right-click with an empty hand to take it out. One punch picks any of them up.
 
@@ -162,7 +162,7 @@ Operators only (`/learn teach` also for names in `teachers`):
 | `/learn progress <player> [export]` | A reader's progress screen; `export` writes it to `config/learning-blocks/reports/<uuid>-<player>.json` |
 | `/learn words all`, `/learn words <player>`, `/learn phrases` | Every word, someone else's words, every recorded phrase |
 | `/learn give <player> <thing>` | Give a child another copy of a plushie or toy they have already earned |
-| `/learn try [kind] [word]` | Play any kind of Reading round now as practice; nothing counts. Kinds: letters, case, early, first, last, middle, whole, readit, scene, phrase, tricky, plural, teamup (or together), fixit, bob, whatswrong, prep, sentence. With no kind, a screen of buttons |
+| `/learn try [kind] [word]` | Play any kind of Reading round now as practice; nothing counts. Kinds: letters, case, early, first, last, middle, whole, chunk, readit, scene, phrase, tricky, plural, teamup (or together), fixit, bob, whatswrong, prep, sentence. With no kind, a screen of buttons |
 | `/learn try numbers [kind [target]]`, `/learn try logic [kind [target]]` | The same for Numbers (find, look, name, count, make, beds, toybox, scene, bob, fix, team, pens, towers, order, next, picture, more) and Logic (sort, same, next, mistake, copy, notes, odd, missing, story, size, morning, bobsort, bobbig, bobleft, bobfix) |
 | `/learn prizes` | The prize editor; `/learn prizes done` and `cancel` finish editing a list's items |
 | `/learn reload` | Read `prizes.json` again |
