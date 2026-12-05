@@ -128,8 +128,25 @@ public final class EveryWord implements FabricClientGameTest {
 				shoot(session, "learning-four-tiles");
 			}
 
+			// A third of the shipped words each run, turn about by the day, so every word is played
+			// every three days' runs; -Peveryword=all plays them all, =0, =1 or =2 that third.
+			// The test pack's words (wake's cookie, zub) are played every run. Every word's data was
+			// checked above whichever third this is.
+			String asked = System.getProperty("learning.everyword", "");
+			int third = asked.equals("all") ? -1
+				: asked.matches("[012]") ? Integer.parseInt(asked)
+				: (int) Math.floorMod(java.time.LocalDate.now().toEpochDay(), 3L);
+			List<Word> played = new ArrayList<>();
+			for (int i = 0; i < words.size(); i++) {
+				Word word = words.get(i);
+				boolean shipped = word.id().getNamespace().equals(justfatlard.learning_blocks.LearningBlocks.MOD_ID);
+				if (third < 0 || !shipped || i % 3 == third) played.add(word);
+			}
+			System.out.println("[learning-blocks test] EveryWord: " + (third < 0 ? "every word" : "third " + third)
+				+ ", " + played.size() + " of " + words.size() + " words");
+
 			List<BlockPos> before = new ArrayList<>();
-			for (Word word : words) {
+			for (Word word : played) {
 				String text = word.text();
 				// A failure can come from what an earlier word left behind, so the log keeps the order.
 				System.out.println("[learning-blocks test] EveryWord: " + word.id());

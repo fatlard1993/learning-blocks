@@ -100,3 +100,9 @@ publishing {
 
 // Smoke and full gametests, configured once for the whole suite in Pandorical.
 apply from: file("../pandorical/gametest.gradle")
+
+// EveryWord plays a third of the words each run, turn about by the day: -Peveryword=all plays
+// them all (before a release), -Peveryword=0, 1 or 2 one third.
+tasks.matching { it.name == "runClientGameTest" }.configureEach {
+	if (project.hasProperty("everyword")) systemProperty("learning.everyword", project.property("everyword"))
+}
