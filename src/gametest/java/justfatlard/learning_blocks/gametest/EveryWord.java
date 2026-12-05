@@ -311,9 +311,9 @@ public final class EveryWord implements FabricClientGameTest {
 					// and never past the 90 it may take.
 					session.waitTicks(35);
 					boolean[] gone = new boolean[1];
-					for (int waited = 35; waited < 90 && !gone[0]; waited += 5) {
+					for (int waited = 35; waited < 90 && !gone[0]; waited++) {
 						session.onServer(server -> gone[0] = Leftovers.of(session.player(), Rooms.of(session.player())).within(was[0], session.player()));
-						if (!gone[0]) session.waitTicks(5);
+						if (!gone[0]) session.waitTicks(1);
 					}
 				}
 				session.onServer(server -> {
