@@ -42,6 +42,9 @@ public final class PlushArt implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		// Only a picture comes of this, so without -Ppictures its world is not built at all. Named in
+		// full: this package has a Pictures of its own.
+		if (!justfatlard.pandorical.gametest.Pictures.wanted()) return;
 		Smoke.run(context, "learning-blocks-justfatlard", PlushArt::run);
 	}
 
