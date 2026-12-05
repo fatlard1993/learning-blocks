@@ -26,6 +26,10 @@ public final class LeaveWithPrizes implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		RealNarration.during(() -> timed(context));
+	}
+
+	private void timed(ClientGameTestContext context) {
 		Smoke.run(context, "learning-blocks-justfatlard", session -> {
 			session.onServer(TestPrizes::use);
 			session.command("/learn");

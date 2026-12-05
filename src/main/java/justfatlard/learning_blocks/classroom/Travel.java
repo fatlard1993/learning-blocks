@@ -249,7 +249,7 @@ public final class Travel {
 		if (room != null) room.beginLeaving(player);
 		if (Places.isClassroom(player.level()) && visit.hasPrizes()) {
 			Narrator.play(player, new Narration().say("phrase/you_earned_a_prize"));
-			Later.after(player, Sounds.durationTicks("phrase/you_earned_a_prize") + 5, Travel::goHome);
+			Later.after(player, justfatlard.learning_blocks.narration.Narration.clipTicks("phrase/you_earned_a_prize") + 5, Travel::goHome);
 			return true;
 		}
 		goHome(player);

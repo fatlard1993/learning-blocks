@@ -49,7 +49,7 @@ public final class Narration {
 		}
 
 		int length() {
-			return (clip != null ? Sounds.durationTicks(clip) : 0) + gap;
+			return (clip != null ? clipTicks(clip) : 0) + gap;
 		}
 
 		/** What the caption shows for this step: its own line, the clip's, or nothing; with its speaker's tag if not the room's. */
@@ -69,6 +69,21 @@ public final class Narration {
 			int end = label.indexOf('|', SPEAKER.length());
 			return end < 0 ? null : label.substring(SPEAKER.length(), end);
 		}
+	}
+
+	/** How much of each clip's length a step waits out: 1 for players; tests that only need the order ask for less. */
+	private static volatile float clipScale = 1.0F;
+
+	/** Each step waits {@code scale} of its clip's length, at least 2 ticks; 1 for the real length. */
+	@justfatlard.learning_blocks.ForTests
+	public static void clipScaleForTests(float scale) {
+		clipScale = scale;
+	}
+
+	/** A clip's length as a step waits it out: the recording's own, or the share of it a test asked for. */
+	public static int clipTicks(String clip) {
+		int ticks = Sounds.durationTicks(clip);
+		return clipScale >= 1.0F ? ticks : Math.max(2, (int) Math.ceil(ticks * clipScale));
 	}
 
 	private static final String EXACT = "exact:";

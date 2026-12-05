@@ -10,6 +10,9 @@ import net.fabricmc.api.ModInitializer;
  * same way; the test about them turns them on.
  */
 public final class TestDefaults implements ModInitializer {
+	/** The share of each clip's length the tests' narration waits out. */
+	static final float NARRATION = 0.25F;
+
 	@Override
 	public void onInitialize() {
 		Progress.lettersFirstForTests(false);
@@ -21,5 +24,8 @@ public final class TestDefaults implements ModInitializer {
 		Progress.repeatsForTests(true);
 		// Reading only: the tests of Reading ask for its rounds; Subjects turns the others on for itself.
 		justfatlard.learning_blocks.subject.Subjects.onlyForTests(java.util.Set.of("reading"));
+		// Narration waits a quarter of each clip: the tests check what was said and in what order, not
+		// how long it took. The four that time a line against something turn it back up (RealNarration).
+		justfatlard.learning_blocks.narration.Narration.clipScaleForTests(NARRATION);
 	}
 }

@@ -37,6 +37,10 @@ public final class BlendNarration implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		RealNarration.during(() -> timed(context));
+	}
+
+	private void timed(ClientGameTestContext context) {
 		Smoke.run(context, "learning-blocks-justfatlard", session -> {
 			session.onServer(server -> {
 				check(Captions.size() >= 30, "only " + Captions.size() + " captions loaded");

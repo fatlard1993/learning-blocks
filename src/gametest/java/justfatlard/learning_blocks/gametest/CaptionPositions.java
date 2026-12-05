@@ -23,6 +23,10 @@ public final class CaptionPositions implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		RealNarration.during(() -> timed(context));
+	}
+
+	private void timed(ClientGameTestContext context) {
 		Smoke.run(context, "learning-blocks-justfatlard", session -> {
 			// Every caption the mod has fits the smallest window the game allows, at the largest size:
 			// wrapped onto more lines where it must, and smaller only where lines cannot do it.
