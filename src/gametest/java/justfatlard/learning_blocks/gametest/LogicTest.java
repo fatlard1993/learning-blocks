@@ -27,7 +27,7 @@ import net.minecraft.world.phys.Vec3;
 import org.slf4j.LoggerFactory;
 
 /**
- * Every kind of Logic round, end to end, in the classroom: made, shot on a full run
+ * Every kind of Logic round, end to end, in the classroom: made, shot with -Ppictures
  * ({@code learning-logic-<kind>-<target>.png}), answered wrong first (told, the round still up) and
  * then right, counted for the day. Sorting by kind, colour, size and things (click one, then its
  * pen); same or different; what comes next (AB, AAB, ABB, ABC, growing); find the mistake; copy it;
@@ -221,6 +221,8 @@ public final class LogicTest implements FabricClientGameTest {
 			Vec3 from = Rooms.of(player).spawn();
 			player.teleportTo((ServerLevel) player.level(), from.x, from.y, from.z, Set.of(), Room.FACING_YAW, 14, true);
 		});
+		// Named in full: this package has a Pictures of its own.
+		if (!justfatlard.pandorical.gametest.Pictures.wanted()) return;
 		session.waitTicks(5);
 		session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
 	}

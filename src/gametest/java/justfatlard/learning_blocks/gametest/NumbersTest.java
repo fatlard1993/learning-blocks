@@ -38,7 +38,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Every kind of Numbers round, end to end, in the classroom: made, looked at (a screenshot of
- * each on a full run, {@code learning-numbers-<kind>.png}), answered wrong where a kind has a wrong
+ * each with -Ppictures, {@code learning-numbers-<kind>.png}), answered wrong where a kind has a wrong
  * answer (told, and asked again), and right (told: the chant, Bob, the beds, the blocks), counted
  * for the day and the item's memory. Which block says it, a quick look, a number's name read, how
  * many, a team-up count, make a number with the button, beds for kittens, the Toybox, both scenes,
@@ -280,6 +280,8 @@ public final class NumbersTest implements FabricClientGameTest {
 			Vec3 from = Rooms.of(player).spawn();
 			player.teleportTo((ServerLevel) player.level(), from.x, from.y, from.z, Set.of(), Room.FACING_YAW, 14, true);
 		});
+		// Named in full: this package has a Pictures of its own.
+		if (!justfatlard.pandorical.gametest.Pictures.wanted()) return;
 		session.waitTicks(5);
 		session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
 	}

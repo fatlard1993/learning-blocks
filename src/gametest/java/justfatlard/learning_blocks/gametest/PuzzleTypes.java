@@ -116,8 +116,8 @@ public final class PuzzleTypes implements FabricClientGameTest {
 			Hands.solve(player, room);
 			press(player, room);
 		});
-		session.waitTicks(10);
-		if (session.full()) session.context().takeScreenshot(TestScreenshotOptions.of(picture).disableCounterPrefix());
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(10);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of(picture).disableCounterPrefix());
 		// Counted at the press; read out and done a moment later.
 		Waits.until(session, 600, text + " was never read out", () -> Progress.of(session.player()).words().contains("learning-blocks-justfatlard:" + text)
 			&& told(session));

@@ -25,7 +25,7 @@ import net.minecraft.world.phys.Vec3;
  * The later stages' tiles. The igh tile is one tile of three letters: light is l, igh, t, and
  * sounded out it says igh once (cut from light itself, or the standard igh), never i, g or h. An
  * r-controlled round, star, with the ar tile. Then three new outcomes: a crown, a wool tent, a raft.
- * Full run: {@code learning-igh-tile.png}, {@code learning-r-controlled-round.png},
+ * With -Ppictures: {@code learning-igh-tile.png}, {@code learning-r-controlled-round.png},
  * {@code learning-outcome-{crown,tent,raft}.png}, {@code learning-review-two-letter.png}.
  */
 public final class Graphemes implements FabricClientGameTest {
@@ -49,7 +49,7 @@ public final class Graphemes implements FabricClientGameTest {
 				Room room = Rooms.of(player);
 				Hands.solve(player, room);
 			});
-			session.waitTicks(10);
+			if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(10);
 			shoot(session, "learning-igh-tile");
 			session.onServer(server -> press(session.player(), Rooms.of(session.player())));
 			Waits.until(session, 600, "light was never read out", () -> {
@@ -73,7 +73,7 @@ public final class Graphemes implements FabricClientGameTest {
 				check(puzzle.target().letters().contains(Letter.AR), "star has no ar tile");
 				look(player, room);
 			});
-			session.waitTicks(20);
+			if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(20);
 			shoot(session, "learning-r-controlled-round");
 
 			// Three new outcomes.
@@ -127,7 +127,7 @@ public final class Graphemes implements FabricClientGameTest {
 	}
 
 	private static void shoot(Smoke.Session session, String name) {
-		if (session.full()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
 	}
 
 	private static void check(boolean ok, String what) {

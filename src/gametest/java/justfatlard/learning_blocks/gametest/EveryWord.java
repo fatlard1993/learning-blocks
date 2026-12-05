@@ -34,7 +34,7 @@ import net.minecraft.world.phys.Vec3;
  * was not the word asked for: the same checks, and after a few seconds nothing of it is left at all,
  * no block, creature, prop, item, effect or change of size. On the way out nothing is left of any of it.
  *
- * <p>On the full run, pictures of a few: big, fun, cot and dog, and a round with four or more loose tiles.
+ * <p>With -Ppictures, pictures of a few: big, fun, cot and dog, and a round with four or more loose tiles.
  */
 public final class EveryWord implements FabricClientGameTest {
 
@@ -124,7 +124,7 @@ public final class EveryWord implements FabricClientGameTest {
 					check(Rooms.startRound(session.player(), cat), "no round for cat");
 					check(Rooms.of(session.player()).puzzle().shelf().size() >= 4, "the -at round does not have four tiles or more");
 				});
-				session.waitTicks(10);
+				if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(10);
 				shoot(session, "learning-four-tiles");
 			}
 
@@ -155,7 +155,10 @@ public final class EveryWord implements FabricClientGameTest {
 					// An empty pack for each word: over a hundred words' things would fill it, and a full pack picks nothing up.
 					player.getInventory().clearContent();
 				});
-				boolean pictured = session.full() && PICTURED.contains(text);
+				// Posed for, and photographed, only when the pictures are kept: otherwise every word is
+				// watched the same way. Named in full, as this package has a Pictures of its own.
+				boolean pictures = justfatlard.pandorical.gametest.Pictures.wanted();
+				boolean pictured = pictures && PICTURED.contains(text);
 				if (pictured && !text.equals("fun")) {
 					// Looking down at the floor in front, where beds go and creatures arrive.
 					session.onServer(server -> {
@@ -166,7 +169,7 @@ public final class EveryWord implements FabricClientGameTest {
 				if (pictured && text.equals("big")) {
 					session.context().runOnClient(client -> client.options.setCameraType(CameraType.THIRD_PERSON_BACK));
 				}
-				if (session.full() && FLIGHT.contains(text)) {
+				if (pictures && FLIGHT.contains(text)) {
 					// Looking at the button and the way from it, to catch the word in the air.
 					session.onServer(server -> {
 						ServerPlayer player = session.player();
@@ -202,7 +205,7 @@ public final class EveryWord implements FabricClientGameTest {
 					check(first.from().distanceTo(room.mouth()) <= 1.5,
 						word.id() + "'s " + first.what() + " started " + first.from().distanceTo(room.mouth()) + " from the button");
 				});
-				if (session.full() && FLIGHT.contains(text)) {
+				if (pictures && FLIGHT.contains(text)) {
 					session.waitTicks(5);
 					shoot(session, "learning-flight-" + text);
 				}
@@ -279,7 +282,7 @@ public final class EveryWord implements FabricClientGameTest {
 					continue;
 				}
 				Leftovers[] was = new Leftovers[1];
-				boolean wrongPictured = session.full() && WRONG_PICTURED.contains(text);
+				boolean wrongPictured = pictures && WRONG_PICTURED.contains(text);
 				if (wrongPictured) {
 					session.onServer(server -> {
 						ServerPlayer player = session.player();
@@ -375,7 +378,7 @@ public final class EveryWord implements FabricClientGameTest {
 	}
 
 	private static void shoot(Smoke.Session session, String name) {
-		session.context().takeScreenshot(TestScreenshotOptions.of(name.toLowerCase(Locale.ROOT)).disableCounterPrefix());
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of(name.toLowerCase(Locale.ROOT)).disableCounterPrefix());
 	}
 
 	private static void check(boolean ok, String what) {

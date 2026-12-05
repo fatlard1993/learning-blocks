@@ -171,9 +171,10 @@ public final class RoundTrip implements FabricClientGameTest {
 		});
 	}
 
-	/** A picture, on the thorough run only, for looking at the room rather than asserting on it. */
+	/** A picture, with -Ppictures only, for looking at the room rather than asserting on it. */
 	private static void shoot(Smoke.Session session, String name) {
-		if (!session.full()) return;
+		// Named in full: this package has a Pictures of its own.
+		if (!justfatlard.pandorical.gametest.Pictures.wanted()) return;
 		session.waitTicks(20);
 		session.context().takeScreenshot(TestScreenshotOptions.of("learning-" + name).disableCounterPrefix());
 	}

@@ -25,7 +25,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * TEN built when the room asked for HEN: the button throws snowballs at the child, real snowball
  * entities flying at them, ten of them, and not one snowball ends up in the pack or on the floor.
- * The child is not hurt. Full run: {@code learning-wrong-ten.png}, mid-throw.
+ * The child is not hurt. With -Ppictures: {@code learning-wrong-ten.png}, mid-throw.
  */
 public final class TenWrong implements FabricClientGameTest {
 
@@ -67,7 +67,7 @@ public final class TenWrong implements FabricClientGameTest {
 				});
 				session.waitTicks(1);
 				// Photographed a few throws in, with several in the air.
-				if (session.full() && seen.size() >= 3 && !shot[0]) {
+				if (justfatlard.pandorical.gametest.Pictures.wanted() && seen.size() >= 3 && !shot[0]) {
 					shot[0] = true;
 					session.context().takeScreenshot(TestScreenshotOptions.of("learning-wrong-ten").disableCounterPrefix());
 				}

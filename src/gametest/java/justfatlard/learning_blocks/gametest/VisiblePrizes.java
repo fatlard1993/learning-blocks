@@ -54,11 +54,11 @@ public final class VisiblePrizes implements FabricClientGameTest {
 				check(player.level().getBlockState(room.prizeMarker()).is(net.minecraft.world.level.block.Blocks.CHEST),
 					"the chest did not pop up for the first prize");
 			});
-			session.waitTicks(20);
-			if (session.full()) session.context().takeScreenshot(TestScreenshotOptions.of("learning-prize-flight").disableCounterPrefix());
+			if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(20);
+			if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of("learning-prize-flight").disableCounterPrefix());
 			Waits.until(session, 200, "the prize never landed in the chest", () -> !Rooms.of(session.player()).prizeFlights().isEmpty());
 			session.waitTicks(20);
-			if (session.full()) session.context().takeScreenshot(TestScreenshotOptions.of("learning-prize-haul").disableCounterPrefix());
+			if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of("learning-prize-haul").disableCounterPrefix());
 			session.onServer(server -> {
 				ServerPlayer player = session.player();
 				Room room = Rooms.of(player);

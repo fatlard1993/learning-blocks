@@ -31,7 +31,7 @@ import org.slf4j.LoggerFactory;
  * column between them, fish to build; built, each chunk is sounded out and said as its own word,
  * then the chunks slide together and catfish is said. The whole word, both chunks to build, keeps
  * the column. hedge|hog has its dge on one tile; cupcake, eight columns with the gap, stays clear of
- * the button with its picture over it. A big word read-it round; the sampler's chunk kind. Full run:
+ * the button with its picture over it. A big word read-it round; the sampler's chunk kind. With -Ppictures:
  * {@code learning-big-chunk.png}, {@code learning-big-joined.png}, {@code learning-big-whole.png},
  * {@code learning-big-hedgehog.png}, {@code learning-big-cupcake.png}, {@code learning-big-read-it.png}.
  */
@@ -83,7 +83,7 @@ public final class BigWords implements FabricClientGameTest {
 			check(row.get(1).getX() - row.get(0).getX() == 1 && row.get(5).getX() - row.get(4).getX() == 1, "a chunk's tiles are not together: " + row);
 			check(puzzle.shelf().containsAll(List.of(Letter.F, Letter.I, Letter.SH)), "the floor lacks fish's tiles: " + puzzle.shelf());
 		});
-		session.waitTicks(30);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(30);
 		shoot(session, "learning-big-chunk");
 		session.onServer(server -> {
 			ServerPlayer player = session.player();
@@ -118,7 +118,7 @@ public final class BigWords implements FabricClientGameTest {
 			List<BlockPos> row = rowOf(room);
 			check(row.get(3).getX() - row.get(2).getX() == 2, "the whole word lost its chunk column");
 		});
-		session.waitTicks(30);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(30);
 		shoot(session, "learning-big-whole");
 
 		// Hedge|hog: hedge to build, its dge one tile.
@@ -127,7 +127,7 @@ public final class BigWords implements FabricClientGameTest {
 			check(Rooms.startChunk(player, word("hedgehog"), 0), "no chunk round for hedge in hedgehog");
 			check(Rooms.of(player).puzzle().shelf().contains(Letter.DGE), "no dge tile on the floor");
 		});
-		session.waitTicks(30);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(30);
 		shoot(session, "learning-big-hedgehog");
 
 		// Cupcake: eight columns, clear of the button, the picture still on the board to its left.
@@ -143,7 +143,7 @@ public final class BigWords implements FabricClientGameTest {
 			check(hit != null && hit.getX() < row.getFirst().getX() && hit.getX() > room.origin().getX() - 8,
 				"cupcake's picture is not on the board left of the word: " + (hit == null ? null : hit.position()) + " vs " + row.getFirst());
 		});
-		session.waitTicks(30);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(30);
 		shoot(session, "learning-big-cupcake");
 
 		// A read-it round with a big word.
@@ -154,7 +154,7 @@ public final class BigWords implements FabricClientGameTest {
 			check(Rooms.startReadIt(player, word("catfish")), "no read-it round for catfish");
 			check(Rooms.of(player).choices().size() >= 2, "a big-word read-it has " + Rooms.of(player).choices().size() + " pictures");
 		});
-		session.waitTicks(30);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(30);
 		shoot(session, "learning-big-read-it");
 		session.command("/learn leave");
 		Waits.home(session);
@@ -193,7 +193,7 @@ public final class BigWords implements FabricClientGameTest {
 	}
 
 	private static void shoot(Smoke.Session session, String name) {
-		if (session.full()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
 	}
 
 	private static void check(boolean ok, String what) {

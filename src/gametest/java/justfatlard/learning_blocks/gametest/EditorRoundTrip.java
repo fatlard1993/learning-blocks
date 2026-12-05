@@ -20,7 +20,7 @@ import net.minecraft.server.level.ServerPlayer;
  *
  * <p>Every kind of control is pressed once - a toggle, a number, the experience,
  * adding a milestone, and picking and removing a loot table - and the file is checked to still carry
- * its comments. On the full run each tab is photographed.
+ * its comments. With -Ppictures each tab is photographed.
  */
 public final class EditorRoundTrip implements FabricClientGameTest {
 
@@ -76,12 +76,12 @@ public final class EditorRoundTrip implements FabricClientGameTest {
 				for (String tab : new String[] {"GENERAL", "EVENTS", "MILESTONES", "THRESHOLDS"}) {
 					session.onServer(server -> PrizeEditor.press(session.player(), "tab:" + tab));
 					session.waitTicks(10);
-					session.context().takeScreenshot(TestScreenshotOptions.of("learning-editor-" + tab.toLowerCase(java.util.Locale.ROOT))
+					if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of("learning-editor-" + tab.toLowerCase(java.util.Locale.ROOT))
 						.disableCounterPrefix());
 				}
 				session.onServer(server -> PrizeEditor.press(session.player(), "lootadd:events.new_word.prizes"));
 				session.waitTicks(10);
-				session.context().takeScreenshot(TestScreenshotOptions.of("learning-editor-loot-picker").disableCounterPrefix());
+				if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of("learning-editor-loot-picker").disableCounterPrefix());
 				session.onServer(server -> PrizeEditor.press(session.player(), "loot_cancel"));
 				session.onServer(server -> PrizeEditor.press(session.player(), "close"));
 			}

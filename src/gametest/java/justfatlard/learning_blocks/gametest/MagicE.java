@@ -29,7 +29,7 @@ import net.minecraft.world.phys.Vec3;
  * word, and a cake appears. Boat: a vowel-team round, _oat, with the oa tile in the row and b, g
  * and c on the floor. A word needing a mod that is not here is left out (the test pack's zob, and
  * poop and cone without their mods), and a word preferring a missing mod's thing falls back to
- * vanilla (the test pack's zub, bean). Full run: {@code learning-magic-e-blend.png},
+ * vanilla (the test pack's zub, bean). With -Ppictures: {@code learning-magic-e-blend.png},
  * {@code learning-vowel-team-round.png}, {@code learning-outcome-cake.png}, {@code learning-outcome-goat.png}.
  */
 public final class MagicE implements FabricClientGameTest {
@@ -66,7 +66,7 @@ public final class MagicE implements FabricClientGameTest {
 				press(player, room);
 			});
 			Waits.until(session, 400, "the magic e never lit", () -> Narrator.log(session.player()).contains("magic_e:1"));
-			session.waitTicks(4);
+			if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(4);
 			shoot(session, "learning-magic-e-blend");
 			Waits.until(session, 600, "cake was never read out", () -> {
 				List<String> log = Narrator.log(session.player());
@@ -103,7 +103,7 @@ public final class MagicE implements FabricClientGameTest {
 				BlockPos oa = room.gap().east();
 				check(player.level().getBlockState(oa).toString().contains("letter=oa"), "the board does not show oa: " + player.level().getBlockState(oa));
 			});
-			session.waitTicks(10);
+			if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(10);
 			shoot(session, "learning-vowel-team-round");
 
 			// A new creature: a baby goat.
@@ -128,7 +128,7 @@ public final class MagicE implements FabricClientGameTest {
 	}
 
 	private static void shoot(Smoke.Session session, String name) {
-		if (session.full()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
 	}
 
 	private static void check(boolean ok, String what) {

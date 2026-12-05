@@ -16,7 +16,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptio
 
 /**
  * The caption at each place a player can put it, photographed in the classroom, and turned off.
- * Pictures on the full run only; the settings are exercised on every run. Every caption, at every
+ * Pictures with -Ppictures only; the settings are exercised on every full run. Every caption, at every
  * size, fits the narrowest window the game allows; "next level", the longest-looking line, wraps.
  */
 public final class CaptionPositions implements FabricClientGameTest {
@@ -62,7 +62,7 @@ public final class CaptionPositions implements FabricClientGameTest {
 				Narrator.play(session.player(), new Narration().say("phrase/next_level"));
 			});
 			session.waitTicks(30);
-			if (session.full()) {
+			if (justfatlard.pandorical.gametest.Pictures.wanted()) {
 				session.context().takeScreenshot(TestScreenshotOptions.of("learning-caption-next-level").disableCounterPrefix());
 			}
 			session.onServer(server -> {
@@ -70,7 +70,7 @@ public final class CaptionPositions implements FabricClientGameTest {
 				Narrator.play(session.player(), new Narration().say("phrase/next_level"));
 			});
 			session.waitTicks(30);
-			if (session.full()) {
+			if (justfatlard.pandorical.gametest.Pictures.wanted()) {
 				session.context().takeScreenshot(TestScreenshotOptions.of("learning-caption-next-level-bottom").disableCounterPrefix());
 			}
 			for (String position : new String[] {"bottom", "raised", "top"}) {
@@ -79,7 +79,7 @@ public final class CaptionPositions implements FabricClientGameTest {
 					Narrator.play(session.player(), new Narration().say("phrase/sound_it_out"));
 				});
 				session.waitTicks(16);
-				if (session.full()) {
+				if (justfatlard.pandorical.gametest.Pictures.wanted()) {
 					session.context().takeScreenshot(TestScreenshotOptions.of("learning-caption-" + position).disableCounterPrefix());
 				}
 			}

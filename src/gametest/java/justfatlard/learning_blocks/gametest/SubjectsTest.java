@@ -280,6 +280,8 @@ public final class SubjectsTest implements FabricClientGameTest {
 			Vec3 from = Rooms.of(player).spawn();
 			player.teleportTo((net.minecraft.server.level.ServerLevel) player.level(), from.x, from.y, from.z, Set.of(), Room.FACING_YAW, 6, true);
 		});
+		// Named in full: this package has a Pictures of its own.
+		if (!justfatlard.pandorical.gametest.Pictures.wanted()) return;
 		session.waitTicks(20);
 		session.context().takeScreenshot(net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions.of(name).disableCounterPrefix());
 	}

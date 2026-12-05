@@ -19,7 +19,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * The room as laid out for many readers, seen from every place a reader stands, from the button,
- * from the teacher's place, and from above. Screenshots on the full run; on a smoke run, only that
+ * from the teacher's place, and from above. Screenshots with -Ppictures; on any full run, that
  * every place is inside the room, on the floor, and clear of the button and each other.
  */
 public final class RoomShots implements FabricClientGameTest {
@@ -71,7 +71,7 @@ public final class RoomShots implements FabricClientGameTest {
 				level.setBlock(room.cubby(place), Blocks.CHEST.defaultBlockState(), 3);
 			}
 		});
-		session.waitTicks(20);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(20);
 		for (int place = 0; place < 6; place++) {
 			int at = place;
 			// The stand-in in this place steps aside while its picture is taken.
@@ -116,7 +116,9 @@ public final class RoomShots implements FabricClientGameTest {
 		Waits.home(session);
 	}
 
+	/** Where a picture is taken from: nowhere, without -Ppictures. Named in full, as this package has a Pictures of its own. */
 	private static void standAt(Smoke.Session session, java.util.function.Supplier<Vec3> where, float yaw, float pitch) {
+		if (!justfatlard.pandorical.gametest.Pictures.wanted()) return;
 		session.onServer(server -> {
 			ServerPlayer player = session.player();
 			Vec3 at = where.get();
@@ -128,8 +130,9 @@ public final class RoomShots implements FabricClientGameTest {
 	}
 
 	private static void shoot(Smoke.Session session, String name) {
+		if (!justfatlard.pandorical.gametest.Pictures.wanted()) return;
 		session.waitTicks(10);
-		if (session.full()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
+		session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
 	}
 
 	private static void check(boolean ok, String what) {

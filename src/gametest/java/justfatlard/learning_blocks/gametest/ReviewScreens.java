@@ -20,7 +20,7 @@ import net.minecraft.server.players.NameAndId;
  * The review screens, for a player who has never been to the classroom: each opens and builds; a
  * letter says its sound, a vowel's long button its long sound; My words lists exactly the words
  * read, the operator's every-word view the unread ones too; nobody else opens the phrases. None of
- * it starts a visit. A picture of each screen on the full run.
+ * it starts a visit. A picture of each screen with -Ppictures.
  */
 public final class ReviewScreens implements FabricClientGameTest {
 
@@ -185,7 +185,7 @@ public final class ReviewScreens implements FabricClientGameTest {
 
 	private static void shoot(Smoke.Session session, String name) {
 		session.waitTicks(8);
-		if (session.full()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
 	}
 
 	private static void check(boolean ok, String what) {

@@ -33,7 +33,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * The plushies and the toys, for looking at: every plushie placed in rows on a plain
  * floor, from the front and the side, and as items; every toy placed, with the props, and every toy as an item; the cap and the
- * wig worn. Full run: {@code learning-plush-placed.png}, {@code learning-plush-side.png},
+ * wig worn. With -Ppictures: {@code learning-plush-placed.png}, {@code learning-plush-side.png},
  * {@code learning-plush-icons.png}, {@code learning-toys-placed.png}, {@code learning-props-placed.png}, {@code learning-toys-icons.png},
  * {@code learning-toys-worn.png}, {@code learning-toys-wig.png}; then the letter tiles,
  * {@code learning-tiles-placed.png} and {@code learning-tiles-side.png}.

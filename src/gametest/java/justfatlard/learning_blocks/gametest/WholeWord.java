@@ -64,7 +64,7 @@ public final class WholeWord implements FabricClientGameTest {
 				Hands.solve(player, room);
 				press(player, room);
 			});
-			session.waitTicks(12);
+			if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(12);
 			shoot(session, "learning-digraph-tile");
 			Waits.until(session, 600, "ship was never read out", () -> Progress.of(session.player()).words().contains("learning-blocks-justfatlard:ship")
 				&& told(session));
@@ -97,7 +97,7 @@ public final class WholeWord implements FabricClientGameTest {
 				check(partial >= 0 && partial + 1 < log.size() && log.get(partial + 1).equals("clip:phrase/hmm")
 					&& log.subList(partial, log.size()).stream().noneMatch(step -> step.startsWith("light:")), "a part-built row was not refused: " + log);
 			});
-			session.waitTicks(10);
+			if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(10);
 			shoot(session, "learning-whole-word-round");
 			Waits.until(session, 100, "the hmm never ended", () -> !Narrator.isPlaying(session.player()));
 
@@ -152,7 +152,7 @@ public final class WholeWord implements FabricClientGameTest {
 	}
 
 	private static void shoot(Smoke.Session session, String name) {
-		if (session.full()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
 	}
 
 	private static void check(boolean ok, String what) {

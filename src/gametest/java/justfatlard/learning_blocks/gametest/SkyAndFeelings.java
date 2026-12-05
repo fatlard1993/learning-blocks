@@ -61,7 +61,7 @@ import org.slf4j.LoggerFactory;
  * classroom; the next round and the way out give back a clear noon. A word's character feels and
  * gestures and is gone with its time; a bubble shows and clears; every gesture puts its doer back
  * exactly; a scene's sad kitten is glad when solved; Bob nods when told; every toy drawn in parts
- * plays in pieces and comes back exactly; and Bob's goals keep props to their share. Full run:
+ * plays in pieces and comes back exactly; and Bob's goals keep props to their share. With -Ppictures:
  * {@code learning-sky-night.png}, {@code learning-sky-rain.png}, {@code learning-sky-snow.png},
  * {@code learning-sky-storm.png}, {@code learning-feel-mad.png}, {@code learning-feel-sad.png} and
  * {@code learning-feel-glad.png}, {@code learning-gestures.png}, {@code learning-bob-nod.png},
@@ -121,7 +121,7 @@ public final class SkyAndFeelings implements FabricClientGameTest {
 			check(mine.clockUpdates().get(clock).rate() == 0.0F, "a night set at once is not standing still");
 			look(player, -88);
 		});
-		session.waitTicks(40);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(40);
 		shoot(session, "learning-sky-night");
 		session.onServer(server -> {
 			ServerPlayer player = session.player();
@@ -132,16 +132,17 @@ public final class SkyAndFeelings implements FabricClientGameTest {
 			check(Sky.weatherOf(other[0]) == Sky.Weather.CLEAR, "another child is rained on too");
 			look(player, -10);
 		});
-		session.waitTicks(60);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(60);
 		shoot(session, "learning-sky-rain");
 		session.onServer(server -> Sky.setWeather(session.player(), Sky.Weather.SNOW));
-		session.waitTicks(60);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(60);
 		shoot(session, "learning-sky-snow");
 		session.onServer(server -> {
 			Sky.setTime(session.player(), Sky.Time.DUSK.ticks);
 			Sky.setWeather(session.player(), Sky.Weather.STORM);
 		});
-		session.waitTicks(50);
+		// Time for the storm to show, for its picture: the flash's check counts bolts either side of it.
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(50);
 		session.onServer(server -> {
 			ServerPlayer player = session.player();
 			int before = player.level().getEntitiesOfClass(net.minecraft.world.entity.LightningBolt.class, new AABB(player.blockPosition()).inflate(200)).size();
@@ -149,7 +150,7 @@ public final class SkyAndFeelings implements FabricClientGameTest {
 			check(player.level().getEntitiesOfClass(net.minecraft.world.entity.LightningBolt.class, new AABB(player.blockPosition()).inflate(200)).size() == before,
 				"a storm's flash made a real bolt");
 		});
-		session.waitTicks(2);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(2);
 		shoot(session, "learning-sky-storm");
 		// The lights out, and on again.
 		session.onServer(server -> Sky.dark(session.player(), 10));
@@ -272,7 +273,7 @@ public final class SkyAndFeelings implements FabricClientGameTest {
 			Rooms.useBlock(player, player.level(), InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(button), Direction.SOUTH, button, false));
 		});
 		Waits.until(session, 600, "hug's scene was never solved", () -> run[0].solved() && Feelings.of(run[0].character()) == Feelings.Face.GLAD);
-		session.waitTicks(24);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(24);
 		shoot(session, "learning-feel-glad");
 		Waits.until(session, 900, "hug's solve never said that helped", () -> Narrator.log(session.player()).contains("clip:phrase/that_helped"));
 	}
@@ -306,7 +307,7 @@ public final class SkyAndFeelings implements FabricClientGameTest {
 			float pitch = (float) -Math.toDegrees(Math.atan2(aim.y, Math.sqrt(aim.x * aim.x + aim.z * aim.z)));
 			session.player().teleportTo((ServerLevel) session.player().level(), from.x, from.y, from.z, Set.of(), yaw, pitch, true);
 		});
-		session.waitTicks(4);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(4);
 		shoot(session, "learning-bob-nod");
 		Waits.until(session, 900, "Bob's round never finished", () -> !Rooms.of(session.player()).busy());
 	}
@@ -374,7 +375,7 @@ public final class SkyAndFeelings implements FabricClientGameTest {
 			float pitch = (float) -Math.toDegrees(Math.atan2(aim.y, Math.sqrt(aim.x * aim.x + aim.z * aim.z)));
 			player.teleportTo(level, from.x, from.y, from.z, Set.of(), yaw, pitch, true);
 		});
-		session.waitTicks(20);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(20);
 		shoot(session, "learning-truck-rest");
 		Vec3[] truckView = new Vec3[1];
 		float[] truckTurn = new float[2];
@@ -386,11 +387,11 @@ public final class SkyAndFeelings implements FabricClientGameTest {
 			Vec3 from = Vec3.atBottomCenterOf(origin[0]).add(0, 0, -1.5);
 			player.teleportTo((ServerLevel) player.level(), from.x, from.y, from.z, Set.of(), 0, 24, true);
 		});
-		session.waitTicks(10);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(10);
 		shoot(session, "learning-toys-rest");
 		session.onServer(server -> session.player().teleportTo((ServerLevel) session.player().level(), truckView[0].x, truckView[0].y, truckView[0].z,
 			Set.of(), truckTurn[0], truckTurn[1], true));
-		session.waitTicks(5);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(5);
 		session.onServer(server -> {
 			ServerLevel level = (ServerLevel) session.player().level();
 			BlockPos base = origin[0];
@@ -451,16 +452,16 @@ public final class SkyAndFeelings implements FabricClientGameTest {
 				float pitch = (float) -Math.toDegrees(Math.atan2(aim.y, Math.sqrt(aim.x * aim.x + aim.z * aim.z)));
 				player.teleportTo(level, from.x, from.y, from.z, Set.of(), yaw, pitch, true);
 			});
-			session.waitTicks(3);
+			if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(3);
 			shoot(session, "learning-part-" + toy.name().toLowerCase(java.util.Locale.ROOT) + "-rest");
 			session.onServer(server -> {
 				ServerLevel level = (ServerLevel) session.player().level();
 				check(Play.play(level, at, level.getBlockState(at), Anims.of(toy)), toy + " would not play again");
 			});
 			int third = Math.max(4, Anims.of(toy).length() / 3);
-			session.waitTicks(third);
+			if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(third);
 			shoot(session, "learning-part-" + toy.name().toLowerCase(java.util.Locale.ROOT));
-			session.waitTicks(3);
+			if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(3);
 			shoot(session, "learning-part-" + toy.name().toLowerCase(java.util.Locale.ROOT) + "-b");
 			session.waitTicks(Anims.of(toy).length());
 		}
@@ -497,7 +498,7 @@ public final class SkyAndFeelings implements FabricClientGameTest {
 	}
 
 	private static void shoot(Smoke.Session session, String name) {
-		if (session.full()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
 	}
 
 	private static void check(boolean ok, String what) {

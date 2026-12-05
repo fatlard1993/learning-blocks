@@ -43,7 +43,7 @@ import org.slf4j.LoggerFactory;
  * though she can still knock tiles loose; credit only to the reader whose turn it is; a team-up
  * from the lower reader's band, each gap its own reader's, each crediting their own tile and both
  * the word; the portal locked for one and open for the other, one leaving and the other carrying
- * on, the first coming back into the same room; a disconnect. Full run:
+ * on, the first coming back into the same room; a disconnect. With -Ppictures:
  * {@code learning-together-turn.png}, {@code learning-together-team.png}.
  */
 public final class Together implements FabricClientGameTest {
@@ -115,7 +115,7 @@ public final class Together implements FabricClientGameTest {
 		});
 		session.waitTicks(30);
 		session.onServer(server -> check(Rooms.of(session.player()).marked().contains(ava[0].getUUID()), "no marker over Ava on her turn"));
-		if (session.full()) session.context().takeScreenshot(TestScreenshotOptions.of("learning-together-turn").disableCounterPrefix());
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of("learning-together-turn").disableCounterPrefix());
 
 		// Max, not on his turn: he can knock a tile loose and carry it, but not put it in her gap, nor press.
 		session.onServer(server -> {
@@ -167,8 +167,8 @@ public final class Together implements FabricClientGameTest {
 				"the gaps are not Ava's first and Max's last");
 			look(max, room);
 		});
-		session.waitTicks(30);
-		if (session.full()) session.context().takeScreenshot(TestScreenshotOptions.of("learning-together-team").disableCounterPrefix());
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(30);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of("learning-together-team").disableCounterPrefix());
 		session.onServer(server -> {
 			ServerPlayer max = session.player();
 			FakePlayer fake = ava[0];

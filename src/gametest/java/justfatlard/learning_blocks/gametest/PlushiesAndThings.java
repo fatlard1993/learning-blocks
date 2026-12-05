@@ -192,7 +192,7 @@ public final class PlushiesAndThings implements FabricClientGameTest {
 			Visit.set(player, Visit.of(player).withPrizes(List.of(items.getFirst().copy()), 0));
 		});
 		session.waitTicks(20);
-		if (session.full()) session.context().takeScreenshot(TestScreenshotOptions.of("learning-plushies-tab").disableCounterPrefix());
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of("learning-plushies-tab").disableCounterPrefix());
 		session.onServer(server -> Review.press(session.player(), "close"));
 		session.onServer(server -> {
 			ServerPlayer player = session.player();
@@ -208,14 +208,14 @@ public final class PlushiesAndThings implements FabricClientGameTest {
 			check(Rooms.startRound(player, moon), "no round for moon");
 			check("moon".equals(Rooms.of(player).pictureCard()), "the moon card is not on the board: " + Rooms.of(player).pictureCard());
 		});
-		session.waitTicks(30);
-		if (session.full()) session.context().takeScreenshot(TestScreenshotOptions.of("learning-card-moon").disableCounterPrefix());
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(30);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of("learning-card-moon").disableCounterPrefix());
 
 		// New outcomes.
 		for (String text : List.of("owl", "jar", "hug", "cap", "top")) {
 			session.onServer(server -> Rooms.runOutcome(session.player(), word(text)));
 			session.waitTicks(40);
-			if (session.full()) session.context().takeScreenshot(TestScreenshotOptions.of("learning-outcome-" + text + (text.equals("owl") ? "-plush" : ""))
+			if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of("learning-outcome-" + text + (text.equals("owl") ? "-plush" : ""))
 				.disableCounterPrefix());
 		}
 		session.onServer(server -> {

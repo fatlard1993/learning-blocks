@@ -97,7 +97,9 @@ public final class BlendNarration implements FabricClientGameTest {
 				() -> Narrator.log(session.player()).contains("outcome"));
 			Waits.until(session, 200, "the room never said well done",
 				() -> Narrator.log(session.player()).contains("clip:phrase/well_done_reading"));
-			session.waitTicks(22);
+			// A moment for the caption to be drawn: only the picture needs it, every line checked
+			// below is logged as it is said.
+			if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(22);
 			shoot(session, "learning-caption");
 
 			session.onServer(server -> {
@@ -139,7 +141,7 @@ public final class BlendNarration implements FabricClientGameTest {
 	}
 
 	private static void shoot(Smoke.Session session, String name) {
-		session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
 	}
 
 	private static void check(boolean ok, String what) {

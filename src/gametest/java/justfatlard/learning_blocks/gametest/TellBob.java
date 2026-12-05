@@ -47,7 +47,7 @@ import org.slf4j.LoggerFactory;
  * lid first: the cat sits on the lid; in order, right. Silly sentences:
  * anything at all, and Bob does it, counting for nothing. A word to fix: cot on the board under a
  * cat, the o swapped for an a. Reading together: one reader picks the goal from two, the other
- * tells Bob, and both are credited. The progress screen has a Sentences section. Full run:
+ * tells Bob, and both are credited. The progress screen has a Sentences section. With -Ppictures:
  * {@code learning-bob-goal.png}, {@code learning-bob-row.png}, {@code learning-bob-box-on-cat.png}, {@code learning-bob-cat-in-box.png},
  * {@code learning-bob-cat-rides-pig.png}, {@code learning-bob-hat-on-dog.png},
  * {@code learning-bob-whats-wrong.png}, {@code learning-bob-cat-on-lid.png}, {@code learning-fix-cot.png}, {@code learning-bob-pick.png}.
@@ -117,7 +117,7 @@ public final class TellBob implements FabricClientGameTest {
 			// From where the child stands, looking at the board: the row as big as the floor's cards look.
 			lookAt(player, Rooms.of(player), Vec3.atCenterOf(Rooms.of(player).origin().offset(0, 3, -4)));
 		});
-		session.waitTicks(15);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(15);
 		shoot(session, "learning-bob-row");
 		session.onServer(server -> {
 			ServerPlayer player = session.player();
@@ -380,7 +380,7 @@ public final class TellBob implements FabricClientGameTest {
 	}
 
 	private static void shoot(Smoke.Session session, String name) {
-		if (session.full()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
 	}
 
 	@SuppressWarnings("unchecked")

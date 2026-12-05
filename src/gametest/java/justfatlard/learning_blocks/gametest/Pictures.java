@@ -19,7 +19,8 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Every shipped word's picture, made exactly as the room makes it, laid out in a grid with the word
- * under each, for looking over in one go. Every word must have one. Picture on the full run only.
+ * under each, for looking over in one go. Every word must have one. With -Ppictures only: its one
+ * check, that every word has a picture, EveryWord makes of every word's round on every full run.
  */
 public final class Pictures implements FabricClientGameTest {
 
@@ -27,6 +28,8 @@ public final class Pictures implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		// Pandorical's, named in full: this class has its name.
+		if (!justfatlard.pandorical.gametest.Pictures.wanted()) return;
 		Smoke.run(context, "learning-blocks-justfatlard", session -> {
 			session.onServer(server -> {
 				ServerPlayer player = session.player();
@@ -57,17 +60,15 @@ public final class Pictures implements FabricClientGameTest {
 				player.teleportTo(player.level(), player.getX(), player.getY(), player.getZ(), Set.of(), 180.0F, -22.0F, true);
 			});
 			session.waitTicks(30);
-			if (session.full()) {
-				// Without the HUD, which would cover the bottom row.
-				session.context().runOnClient(client -> {
-					if (!client.gui.hud.isHidden()) client.gui.hud.toggle();
-				});
-				session.waitTicks(2);
-				session.context().takeScreenshot(TestScreenshotOptions.of("learning-pictures").disableCounterPrefix());
-				session.context().runOnClient(client -> {
-					if (client.gui.hud.isHidden()) client.gui.hud.toggle();
-				});
-			}
+			// Without the HUD, which would cover the bottom row.
+			session.context().runOnClient(client -> {
+				if (!client.gui.hud.isHidden()) client.gui.hud.toggle();
+			});
+			session.waitTicks(2);
+			session.context().takeScreenshot(TestScreenshotOptions.of("learning-pictures").disableCounterPrefix());
+			session.context().runOnClient(client -> {
+				if (client.gui.hud.isHidden()) client.gui.hud.toggle();
+			});
 		});
 	}
 

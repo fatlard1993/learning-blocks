@@ -35,7 +35,7 @@ import net.minecraft.world.phys.Vec3;
  * new stage's line. A mastered word leaves the ordinary picks (and the same word is never asked twice
  * running) but comes back as review. Letters use the same count. An old letter_known_after becomes
  * mastery_clean. A reader from before gates keeps their stage. My words shows pips and the mastered
- * border. Full run: {@code learning-mastery-pips.png}.
+ * border. With -Ppictures: {@code learning-mastery-pips.png}.
  */
 public final class Mastery implements FabricClientGameTest {
 
@@ -190,7 +190,7 @@ public final class Mastery implements FabricClientGameTest {
 	}
 
 	private static void shoot(Smoke.Session session, String name) {
-		if (session.full()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
 	}
 
 	private static void check(boolean ok, String what) {

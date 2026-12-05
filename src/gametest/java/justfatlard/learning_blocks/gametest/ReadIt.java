@@ -31,7 +31,7 @@ import net.minecraft.world.phys.Vec3;
  * one: now cat is sounded out, and it happens. A word missed is due again sooner than a solid one.
  * Only words with a clear picture are read-it rounds or choices (sat is not). A missed word and
  * sound get a gentle star on My words and the Letters tab. The progress screen shows the mix-up, and
- * the export writes it as JSON. Full run:
+ * the export writes it as JSON. With -Ppictures:
  * {@code learning-read-it-round.png}, {@code learning-progress-screen.png}, {@code learning-practise-stars.png}.
  */
 public final class ReadIt implements FabricClientGameTest {
@@ -192,7 +192,7 @@ public final class ReadIt implements FabricClientGameTest {
 	}
 
 	private static void shoot(Smoke.Session session, String name) {
-		if (session.full()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
 	}
 
 	private static void check(boolean ok, String what) {

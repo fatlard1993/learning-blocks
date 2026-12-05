@@ -62,7 +62,7 @@ import org.slf4j.LoggerFactory;
  * is put right by its scheduled tick. Toys, plushies and props break at a punch. The doll goes in
  * the crib and back out; the owl rides the car through its loop; the cap goes on the owl; breaking
  * a loaded toy drops both; contents are saved as an entity and load back the same. Bob's goals are
- * made from the things; a preposition round, owl in box or on it, is read and picked. Full run:
+ * made from the things; a preposition round, owl in box or on it, is read and picked. With -Ppictures:
  * {@code learning-play-car-*.png} (a contact sheet's frames), {@code learning-play-squish-*.png},
  * {@code learning-play-doll-crib.png}, {@code learning-play-cap-owl.png}, {@code learning-prep-round.png},
  * {@code learning-toybox-hints.png}.
@@ -336,10 +336,10 @@ public final class ToyPlay implements FabricClientGameTest {
 				"the cap did not go on the owl: " + Play.lastPut);
 			look(player, crib.offset(0, 0, -2), 0, 40);
 		});
-		session.waitTicks(20);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(20);
 		shoot(session, "learning-play-doll-crib");
 		session.onServer(server -> look(session.player(), origin[0].offset(3, 0, 6), 0, 35));
-		session.waitTicks(20);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(20);
 		shoot(session, "learning-play-cap-owl");
 		session.onServer(server -> {
 			ServerPlayer player = session.player();
@@ -438,7 +438,7 @@ public final class ToyPlay implements FabricClientGameTest {
 	}
 
 	private static void shoot(Smoke.Session session, String name) {
-		if (session.full()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
 	}
 
 	private static void check(boolean ok, String what) {

@@ -36,7 +36,7 @@ import net.minecraft.world.phys.Vec3;
  * Two-word phrases (big pig: one big pig; six cod: six of them), a tricky word (the room
  * says it, the child finds its card, and nothing is sounded out), big and little letters both ways
  * round (and the letters level not done until every pair is mastered, unless done before capitals),
- * and a plural (cats: three cats; dogs said with a /z/). Full run: {@code learning-phrase-round.png},
+ * and a plural (cats: three cats; dogs said with a /z/). With -Ppictures: {@code learning-phrase-round.png},
  * {@code learning-phrase-big-pig.png}, {@code learning-tricky-round.png}, {@code learning-case-big.png},
  * {@code learning-case-little.png}, {@code learning-plural-round.png}, {@code learning-plural-cats.png},
  * {@code learning-review-tricky.png}, {@code learning-review-capitals.png}.
@@ -68,11 +68,11 @@ public final class PhrasesAndMore implements FabricClientGameTest {
 			check(room.phraseAdjective().text().equals("big") && room.puzzle().target().text().equals("pig"), "the phrase round is not big pig");
 			look(player, room);
 		});
-		session.waitTicks(20);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(20);
 		shoot(session, "learning-phrase-round");
 		solve(session);
 		Waits.until(session, 600, "big pig never happened", () -> Narrator.log(session.player()).contains("phrase:big_pig"));
-		session.waitTicks(30);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(30);
 		shoot(session, "learning-phrase-big-pig");
 		waitNext(session);
 		session.onServer(server -> {
@@ -144,7 +144,7 @@ public final class PhrasesAndMore implements FabricClientGameTest {
 				+ room.puzzle().shelf());
 			look(player, room);
 		});
-		session.waitTicks(20);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(20);
 		shoot(session, "learning-case-big");
 		solveAndWaitCase(session);
 		session.onServer(server -> {
@@ -215,7 +215,7 @@ public final class PhrasesAndMore implements FabricClientGameTest {
 			check(Sounds.isRecorded("word/dogs") && Sounds.isRecorded("word/cats"), "the plurals are not recorded");
 			look(player, room);
 		});
-		session.waitTicks(20);
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(20);
 		shoot(session, "learning-plural-round");
 		solve(session);
 		Waits.until(session, 600, "cats never came", () ->
@@ -299,7 +299,7 @@ public final class PhrasesAndMore implements FabricClientGameTest {
 	}
 
 	private static void shoot(Smoke.Session session, String name) {
-		if (session.full()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix());
 	}
 
 	private static void check(boolean ok, String what) {
