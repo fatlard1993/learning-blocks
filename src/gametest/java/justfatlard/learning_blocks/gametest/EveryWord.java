@@ -211,14 +211,25 @@ public final class EveryWord implements FabricClientGameTest {
 				// afterwards is a sheep, not a word landing on them.
 				java.util.Map<java.util.UUID, Vec3> landedOn = new java.util.HashMap<>();
 				java.util.Set<java.util.UUID> landed = new java.util.HashSet<>();
-				for (int tick = text.equals("fun") ? 30 : 40; tick > 0; tick--) {
+				// Until it has all happened - nothing more to come for the child, every creature it brought
+				// down on the ground, and no item it threw still about, in the air or waiting to be
+				// picked up - or the old fixed watch, whichever is first. Most words are
+				// done in a few ticks, and playing all of them is most of this test's time.
+				boolean[] settled = {false};
+				for (int tick = text.equals("fun") ? 30 : 40; tick > 0 && !settled[0]; tick--) {
 					session.waitTicks(1);
 					session.onServer(server -> {
 						ServerPlayer player = session.player();
+						boolean allDown = true;
 						for (Entity creature : Rooms.of(player).creatures()) {
-							if (creaturesBefore.contains(creature.getUUID()) || !creature.onGround() || !landed.add(creature.getUUID())) continue;
+							if (creaturesBefore.contains(creature.getUUID())) continue;
+							if (!creature.onGround()) { allDown = false; continue; }
+							if (!landed.add(creature.getUUID())) continue;
 							if (creature.getBoundingBox().intersects(player.getBoundingBox())) landedOn.put(creature.getUUID(), creature.position());
 						}
+						boolean noItems = player.level().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+							player.getBoundingBox().inflate(16)).isEmpty();
+						settled[0] = allDown && noItems && !justfatlard.learning_blocks.Later.pending(player);
 					});
 				}
 				if (pictured) shoot(session, "learning-outcome-" + text);

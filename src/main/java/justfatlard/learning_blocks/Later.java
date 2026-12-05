@@ -29,6 +29,14 @@ public final class Later {
 		jobs.add(new Job(player.getUUID(), now + Math.max(1, ticks), what));
 	}
 
+	/** Whether anything is still to come for this player: the rest of a blend, or what a word does after it lands. */
+	public static boolean pending(ServerPlayer player) {
+		UUID id = player.getUUID();
+		for (Job job : jobs) if (job.player().equals(id)) return true;
+		for (Job job : due) if (job.player().equals(id)) return true;
+		return false;
+	}
+
 	public static void cancel(ServerPlayer player) {
 		cancel(player.getUUID());
 	}
