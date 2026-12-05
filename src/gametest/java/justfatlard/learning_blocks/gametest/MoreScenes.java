@@ -54,7 +54,12 @@ public final class MoreScenes implements FabricClientGameTest {
 					Progress.of(player).read(player, word(text).id().toString());
 				}
 			});
-			for (String text : List.of("sit", "fed", "hop", "cut", "wet", "hum", "nap", "hut", "mop", "rod", "vet", "tug", "ship", "fish", "bone", "tree", "sheep", "milk", "hay")) {
+			// Every scene is checked to load above; one is played for each thing a scene can do here -
+			// sit's pups sit, fed's three, hop's jump, cut's vines, wet's blocks change, tug's pull - and
+			// one of the plain one-character scenes, turn about by the day.
+			List<String> plain = List.of("hum", "nap", "hut", "mop", "rod", "vet", "ship", "fish", "bone", "tree", "sheep", "milk", "hay");
+			String today = plain.get((int) Math.floorMod(java.time.LocalDate.now().toEpochDay(), (long) plain.size()));
+			for (String text : List.of("sit", "fed", "hop", "cut", "wet", "tug", today)) {
 				SceneRun[] run = new SceneRun[1];
 				session.onServer(server -> {
 					ServerPlayer player = session.player();

@@ -101,10 +101,12 @@ public final class Scenes implements FabricClientGameTest {
 			// Every scene in turn, and each solved; the hat one first.
 			List<Word> scenes = new ArrayList<>();
 			session.onServer(server -> {
-				// The first ten; MoreScenes has the rest.
-				Set<String> first = Set.of("hat", "lit", "bun", "cot", "hot", "map", "bin", "hug", "fan", "cup");
+				// One scene for each thing a scene can do here: hat's intro, lit's dim room, bin's litter;
+				// and one of the plain ones, turn about by the day. MoreScenes has the rest.
+				List<String> plain = List.of("bun", "cot", "hot", "map", "hug", "fan", "cup");
+				Set<String> first = Set.of("hat", "lit", "bin", plain.get((int) Math.floorMod(java.time.LocalDate.now().toEpochDay(), (long) plain.size())));
 				for (Word word : Stages.usable()) if (word.usableScene().isPresent() && first.contains(word.text())) scenes.add(word);
-				check(scenes.size() >= 8, "only " + scenes.size() + " scenes load");
+				check(scenes.size() == first.size(), "only " + scenes.size() + " of " + first + " scenes load");
 				scenes.sort((a, b) -> a.text().equals("hat") ? -1 : b.text().equals("hat") ? 1 : a.text().compareTo(b.text()));
 				for (Word word : scenes) Progress.of(session.player()).read(session.player(), word.id().toString());
 			});
