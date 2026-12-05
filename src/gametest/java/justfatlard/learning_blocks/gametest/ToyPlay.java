@@ -115,7 +115,7 @@ public final class ToyPlay implements FabricClientGameTest {
 		});
 
 		session.command("/learn");
-		session.waitTicks(40);
+		Waits.settledIn(session, 40);
 		// Earning: owl by owl, once.
 		session.onServer(server -> {
 			ServerPlayer player = session.player();
@@ -374,7 +374,7 @@ public final class ToyPlay implements FabricClientGameTest {
 
 		// A preposition round: owl in box, or on it.
 		session.command("/learn");
-		session.waitTicks(40);
+		Waits.settledIn(session, 40);
 		session.onServer(server -> {
 			ServerPlayer player = session.player();
 			Progress.of(player).setBand(player, Stages.parse("5a"));

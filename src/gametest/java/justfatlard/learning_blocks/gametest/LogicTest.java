@@ -55,7 +55,7 @@ public final class LogicTest implements FabricClientGameTest {
 	private static void run(Smoke.Session session) {
 		rounds = 0;
 		session.command("/learn");
-		session.waitTicks(40);
+		Waits.settledIn(session, 40);
 		session.onServer(server -> Subjects.onlyForTests(Set.of("reading")));
 
 		for (String by : List.of("kind", "colour", "size", "things")) sort(session, by);

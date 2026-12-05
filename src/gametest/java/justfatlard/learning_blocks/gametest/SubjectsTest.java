@@ -127,7 +127,7 @@ public final class SubjectsTest implements FabricClientGameTest {
 		String[] patternItem = new String[1];
 		// --- The classroom: reading, then numbers, then logic (2 numbers and 1 logic already counted today, above) ---
 		session.command("/learn");
-		session.waitTicks(40);
+		Waits.settledIn(session, 40);
 		session.onServer(server -> {
 			ServerPlayer player = session.player();
 			Room room = Rooms.of(player);

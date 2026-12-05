@@ -33,7 +33,7 @@ public final class StageWalk implements FabricClientGameTest {
 			// the Mastery test covers the default of three.
 			session.onServer(server -> justfatlard.learning_blocks.reward.PrizeConfig.useMastery(1));
 			session.command("/learn");
-			session.waitTicks(40);
+			Waits.settledIn(session, 40);
 
 			int[] words = new int[1];
 			// Every round a new word: no scene rounds of words already read in the way.

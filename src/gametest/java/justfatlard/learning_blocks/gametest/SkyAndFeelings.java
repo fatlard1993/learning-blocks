@@ -83,7 +83,7 @@ public final class SkyAndFeelings implements FabricClientGameTest {
 
 	private static void run(Smoke.Session session) {
 		session.command("/learn");
-		session.waitTicks(40);
+		Waits.settledIn(session, 40);
 		goalMix(session);
 		sky(session);
 		feelings(session);

@@ -45,7 +45,7 @@ public final class Bands implements FabricClientGameTest {
 
 	private static void run(Smoke.Session session) {
 		session.command("/learn");
-		session.waitTicks(40);
+		Waits.settledIn(session, 40);
 
 		session.onServer(server -> {
 			int mastery = Progress.masteredAt();

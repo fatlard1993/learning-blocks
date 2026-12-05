@@ -52,7 +52,7 @@ public final class WholeWord implements FabricClientGameTest {
 
 		Smoke.run(context, "learning-blocks-justfatlard", session -> {
 			session.command("/learn");
-			session.waitTicks(40);
+			Waits.settledIn(session, 40);
 
 			// A digraph word: sh said once, as sh.
 			session.onServer(server -> {

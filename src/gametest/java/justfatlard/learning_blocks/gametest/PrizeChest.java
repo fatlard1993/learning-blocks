@@ -31,7 +31,7 @@ public final class PrizeChest implements FabricClientGameTest {
 		Smoke.run(context, "learning-blocks-justfatlard", session -> {
 			session.onServer(TestPrizes::use);
 			session.command("/learn");
-			session.waitTicks(40);
+			Waits.settledIn(session, 40);
 			session.onServer(server -> {
 				ServerPlayer player = session.player();
 				Room room = Rooms.of(player);
@@ -63,7 +63,7 @@ public final class PrizeChest implements FabricClientGameTest {
 			session.command("/learn leave");
 			Waits.until(session, 300, "never went home", () -> Visit.of(session.player()) == null);
 			session.command("/learn");
-			session.waitTicks(40);
+			Waits.settledIn(session, 40);
 			session.onServer(server -> {
 				ServerPlayer player = session.player();
 				Room room = Rooms.of(player);

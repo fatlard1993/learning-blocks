@@ -118,7 +118,13 @@ public final class Hardening implements FabricClientGameTest {
 
 			// Nothing to ask with the portal locked: after a while the lessons are let go.
 			world.getServer().runOnServer(server -> Rooms.of(player(world)).dropPuzzleForTests());
-			context.waitTicks(230);
+			// Until they are, and no longer than the wait this was before.
+			for (int tick = 0; tick < 230; tick++) {
+				boolean[] letGo = new boolean[1];
+				world.getServer().runOnServer(server -> letGo[0] = Travel.lessons(player(world)) == 0 && Rooms.of(player(world)).portalOpen());
+				if (letGo[0]) break;
+				context.waitTicks(1);
+			}
 			world.getServer().runOnServer(server -> {
 				ServerPlayer player = player(world);
 				check(Travel.lessons(player) == 0, "a room with nothing to ask still holds lessons: " + Travel.lessons(player));

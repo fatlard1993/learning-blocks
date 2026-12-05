@@ -47,7 +47,7 @@ public final class ReadIt implements FabricClientGameTest {
 
 	private static void run(Smoke.Session session) {
 		session.command("/learn");
-		session.waitTicks(40);
+		Waits.settledIn(session, 40);
 		String[] wrong = new String[1];
 		session.onServer(server -> {
 			ServerPlayer player = session.player();

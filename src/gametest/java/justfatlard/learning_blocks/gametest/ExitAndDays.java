@@ -83,7 +83,7 @@ public final class ExitAndDays implements FabricClientGameTest {
 
 		// An ordinary visit: the portal is open, and walking in goes home. No click.
 		session.command("/learn");
-		session.waitTicks(40);
+		Waits.settledIn(session, 40);
 		session.onServer(server -> {
 			ServerPlayer player = session.player();
 			Room room = Rooms.of(player);
@@ -115,7 +115,7 @@ public final class ExitAndDays implements FabricClientGameTest {
 
 		// Kept for two: dark, walled, counted; walking into it says "two more to go" and keeps them.
 		session.onServer(server -> console(server, "learn send " + name + " 2"));
-		session.waitTicks(60);
+		Waits.settledIn(session, 60);
 		session.onServer(server -> {
 			ServerPlayer player = session.player();
 			Room room = Rooms.of(player);
@@ -163,7 +163,7 @@ public final class ExitAndDays implements FabricClientGameTest {
 		// no word twice while the band has others, then another kind of round.
 		today[0] = DAY.plusDays(1);
 		session.command("/learn");
-		session.waitTicks(40);
+		Waits.settledIn(session, 40);
 		session.onServer(server -> {
 			ServerPlayer player = session.player();
 			Progress progress = Progress.of(player);

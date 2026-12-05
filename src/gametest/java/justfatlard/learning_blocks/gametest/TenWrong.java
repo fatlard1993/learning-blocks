@@ -33,7 +33,7 @@ public final class TenWrong implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext context) {
 		Smoke.run(context, "learning-blocks-justfatlard", session -> {
 			session.command("/learn");
-			session.waitTicks(40);
+			Waits.settledIn(session, 40);
 
 			int[] sentBefore = new int[1];
 			session.onServer(server -> {

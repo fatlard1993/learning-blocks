@@ -33,7 +33,7 @@ public final class RoomShots implements FabricClientGameTest {
 
 	private static void run(Smoke.Session session) {
 		session.command("/learn");
-		session.waitTicks(40);
+		Waits.settledIn(session, 40);
 		session.onServer(server -> {
 			ServerPlayer player = session.player();
 			Room room = Rooms.of(player);

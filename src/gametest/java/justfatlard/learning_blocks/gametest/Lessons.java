@@ -39,7 +39,7 @@ public final class Lessons implements FabricClientGameTest {
 
 			// An ordinary visit: the portal, open.
 			world.getServer().runOnServer(server -> asPlayer(world, "learn"));
-			context.waitTicks(40);
+			upTo(context, world, 40, Lessons::inside);
 			world.getServer().runOnServer(server -> {
 				ServerPlayer player = world.getConnection().getServerPlayer();
 				Room room = Rooms.of(player);
@@ -48,11 +48,11 @@ public final class Lessons implements FabricClientGameTest {
 				check(!Travel.kept(player), "an ordinary visit keeps the child in");
 			});
 			world.getServer().runOnServer(server -> asPlayer(world, "learn leave"));
-			context.waitTicks(80);
+			upTo(context, world, 80, player -> Visit.of(player) == null);
 
 			// Sent for two.
 			world.getServer().runOnServer(server -> console(server, "learn send " + name(world) + " 2"));
-			context.waitTicks(40);
+			upTo(context, world, 40, Lessons::inside);
 			world.getServer().runOnServer(server -> {
 				ServerPlayer player = world.getConnection().getServerPlayer();
 				check(Places.isClassroom(player.level()), "send did not take the child in");
@@ -119,7 +119,7 @@ public final class Lessons implements FabricClientGameTest {
 
 			// Released by an operator.
 			world.getServer().runOnServer(server -> console(server, "learn send " + name(world) + " 3"));
-			context.waitTicks(40);
+			upTo(context, world, 40, Lessons::inside);
 			world.getServer().runOnServer(server -> {
 				ServerPlayer player = world.getConnection().getServerPlayer();
 				locked(player, 3);
@@ -133,7 +133,7 @@ public final class Lessons implements FabricClientGameTest {
 				check(!Travel.kept(player), "an operator is kept in by lessons");
 				asPlayer(world, "learn leave");
 			});
-			context.waitTicks(80);
+			upTo(context, world, 80, player -> Visit.of(player) == null);
 			world.getServer().runOnServer(server -> check(Visit.of(world.getConnection().getServerPlayer()) == null,
 				"an operator could not leave with lessons left"));
 		}
@@ -144,6 +144,26 @@ public final class Lessons implements FabricClientGameTest {
 		world.getConnection().waitForChunksRender();
 		world.getServer().waitFor(server -> PandoricalApi.isAvailable(world.getConnection().getServerPlayer()));
 		context.waitTicks(20);
+	}
+
+	/**
+	 * Until {@code done} holds for the child, or {@code atMost} ticks have gone by, the fixed wait this
+	 * stands in for: on either way, no failure here, so what follows checks just what it did.
+	 */
+	private static void upTo(ClientGameTestContext context, TestSingleplayerContext world, int atMost,
+			java.util.function.Predicate<ServerPlayer> done) {
+		for (int tick = 0; tick < atMost; tick++) {
+			boolean[] yes = new boolean[1];
+			world.getServer().runOnServer(server -> yes[0] = done.test(world.getConnection().getServerPlayer()));
+			if (yes[0]) return;
+			context.waitTicks(1);
+		}
+	}
+
+	/** In the classroom, in a room, and its first prompt said: as the way in leaves a child once their client has loaded. */
+	private static boolean inside(ServerPlayer player) {
+		Room room = Rooms.of(player);
+		return Visit.of(player) != null && Places.isClassroom(player.level()) && room != null && !room.promptHeld();
 	}
 
 	/** Locked for this many: the dark portal, the count over it, and kept in. */

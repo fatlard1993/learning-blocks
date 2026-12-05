@@ -56,7 +56,7 @@ public final class CaptionPositions implements FabricClientGameTest {
 			});
 
 			session.command("/learn");
-			session.waitTicks(80);
+			Waits.settledIn(session, 80);
 			session.onServer(server -> {
 				CaptionSettings.set(session.player(), true, "large", "top");
 				Narrator.play(session.player(), new Narration().say("phrase/next_level"));

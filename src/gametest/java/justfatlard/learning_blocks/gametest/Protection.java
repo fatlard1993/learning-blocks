@@ -33,7 +33,7 @@ public final class Protection implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext context) {
 		Smoke.run(context, "learning-blocks-justfatlard", session -> {
 			session.command("/learn");
-			session.waitTicks(40);
+			Waits.settledIn(session, 40);
 			BlockPos[] onFloor = new BlockPos[1];
 			Letter[] needed = new Letter[1];
 

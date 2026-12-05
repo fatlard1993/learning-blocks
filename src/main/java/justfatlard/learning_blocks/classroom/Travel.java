@@ -307,6 +307,14 @@ public final class Travel {
 	static final int TRIES_WITHIN = 30 * 20;
 	static final int TRIES_STUCK = 3;
 	static final int STUCK_AFTER = 10 * 20;
+	/** {@link #STUCK_AFTER}, unless a test that would otherwise sit through it asked for less. */
+	private static volatile int stuckAfter = STUCK_AFTER;
+
+	/** How long after the last try a child is stuck; null for the usual ten seconds. */
+	@justfatlard.learning_blocks.ForTests
+	public static void stuckAfterForTests(@Nullable Integer ticks) {
+		stuckAfter = ticks == null ? STUCK_AFTER : ticks;
+	}
 
 	/** When each child last tried to leave (the portal, a click on it, Go home, /learn leave), by game time. */
 	private static final java.util.Map<java.util.UUID, java.util.ArrayDeque<Long>> attempts = new java.util.HashMap<>();
@@ -340,7 +348,7 @@ public final class Travel {
 		if (tries == null || tries.isEmpty()) return;
 		long now = player.level().getGameTime();
 		while (!tries.isEmpty() && now - tries.peekFirst() > TRIES_WITHIN) tries.removeFirst();
-		if (tries.size() < TRIES_STUCK || now - tries.peekLast() < STUCK_AFTER) return;
+		if (tries.size() < TRIES_STUCK || now - tries.peekLast() < stuckAfter) return;
 		if (Visit.of(player) == null || kept(player)) {
 			attempts.remove(player.getUUID());
 			return;

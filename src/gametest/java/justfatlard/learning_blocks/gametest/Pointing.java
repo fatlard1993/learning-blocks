@@ -35,7 +35,7 @@ public final class Pointing implements FabricClientGameTest {
 
 	private static void run(Smoke.Session session) {
 		session.command("/learn");
-		session.waitTicks(40);
+		Waits.settledIn(session, 40);
 		FakePlayer[] other = new FakePlayer[1];
 		session.onServer(server -> {
 			ServerPlayer host = session.player();

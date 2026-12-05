@@ -50,7 +50,7 @@ public final class Mastery implements FabricClientGameTest {
 
 	private static void run(Smoke.Session session) {
 		session.command("/learn");
-		session.waitTicks(40);
+		Waits.settledIn(session, 40);
 
 		session.onServer(server -> {
 			check(Progress.masteredAt() == 3 && Letters.knownAfter() == 3, "mastery is not 3 for words and letters: " + Progress.masteredAt()

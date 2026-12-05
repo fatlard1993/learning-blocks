@@ -31,7 +31,7 @@ public final class NumberTilesTest implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext context) {
 		Smoke.run(context, "learning-blocks-justfatlard", session -> {
 			session.command("/learn");
-			session.waitTicks(40);
+			Waits.settledIn(session, 40);
 			session.onServer(server -> {
 				Subjects.onlyForTests(Set.of("reading"));
 				Narrator.note(session.player(), "mark");

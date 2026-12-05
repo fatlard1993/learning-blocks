@@ -29,13 +29,20 @@ import org.slf4j.LoggerFactory;
  */
 public final class Unstuck implements FabricClientGameTest {
 
+	/** Ticks after the last try that a child is stuck, here: ten seconds is a long time to sit through three times. */
+	private static final int STUCK_AFTER = 40;
+	/** How far past that a child who must not be sent out is watched, as far past it as the usual ten seconds were. */
+	private static final int WATCH = STUCK_AFTER + 60;
+
 	@Override
 	public void runTest(ClientGameTestContext context) {
 		Smoke.run(context, "learning-blocks-justfatlard", session -> {
 			try {
+				Travel.stuckAfterForTests(STUCK_AFTER);
 				run(session);
 			} finally {
 				Travel.wedgedForTests = false;
+				Travel.stuckAfterForTests(null);
 			}
 		});
 	}
@@ -51,7 +58,7 @@ public final class Unstuck implements FabricClientGameTest {
 			Schedules.set(player.getUUID(), name[0], 5);
 		});
 		session.command("/learn");
-		session.waitTicks(40);
+		Waits.settledIn(session, 40);
 		session.onServer(server -> {
 			ServerPlayer player = session.player();
 			console(server, "learn send " + name[0] + " 3");
@@ -74,7 +81,7 @@ public final class Unstuck implements FabricClientGameTest {
 
 		// Stuck: free to go, every ordinary way out wedged, three tries.
 		session.command("/learn");
-		session.waitTicks(40);
+		Waits.settledIn(session, 40);
 		session.onServer(server -> {
 			Travel.wedgedForTests = true;
 			Travel.lastStuck = null;
@@ -95,7 +102,7 @@ public final class Unstuck implements FabricClientGameTest {
 
 		// Kept for lessons: tries to leave are refused, and nobody is forced out.
 		session.command("/learn");
-		session.waitTicks(40);
+		Waits.settledIn(session, 40);
 		session.onServer(server -> {
 			Travel.lastStuck = null;
 			console(server, "learn send " + name[0] + " 2");
@@ -105,11 +112,11 @@ public final class Unstuck implements FabricClientGameTest {
 			session.command("/learn leave");
 			session.waitTicks(15);
 		}
-		session.waitTicks(260);
+		session.waitTicks(WATCH);
 		session.onServer(server -> check(Places.isClassroom(session.player().level()) && Travel.lastStuck == null, "a child kept for lessons was sent out"));
 		// Not trying to leave: nothing, however long.
 		session.onServer(server -> console(server, "learn release " + name[0]));
-		session.waitTicks(260);
+		session.waitTicks(WATCH);
 		session.onServer(server -> {
 			check(Places.isClassroom(session.player().level()) && Travel.lastStuck == null, "a child not trying to leave was sent out");
 			Travel.wedgedForTests = false;

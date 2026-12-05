@@ -51,7 +51,7 @@ public final class CapCarryOver implements FabricClientGameTest {
 					if (!problems.isEmpty()) throw new AssertionError(problems);
 				});
 				session.command("/learn");
-				session.waitTicks(40);
+				Waits.settledIn(session, 40);
 				session.onServer(server -> {
 					ServerPlayer player = session.player();
 					Room room = Rooms.of(player);
@@ -89,7 +89,7 @@ public final class CapCarryOver implements FabricClientGameTest {
 
 				// Owed again, then the cap taken off: the next way in pays it, nothing left owed.
 				session.command("/learn");
-				session.waitTicks(40);
+				Waits.settledIn(session, 40);
 				session.onServer(server -> {
 					ServerPlayer player = session.player();
 					Room room = Rooms.of(player);
@@ -105,7 +105,7 @@ public final class CapCarryOver implements FabricClientGameTest {
 				session.command("/learn leave");
 				Waits.until(session, 200, "never went home the second time", () -> Visit.of(session.player()) == null);
 				session.command("/learn");
-				session.waitTicks(40);
+				Waits.settledIn(session, 40);
 				session.onServer(server -> {
 					ServerPlayer player = session.player();
 					check(Progress.of(player).owed().isEmpty(), "with no cap, what was owed is still owed: " + Progress.of(player).owed());

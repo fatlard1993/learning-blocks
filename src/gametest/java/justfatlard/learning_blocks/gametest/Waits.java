@@ -23,6 +23,30 @@ final class Waits {
 			&& justfatlard.learning_blocks.puzzle.Rooms.of(session.player()) != null);
 	}
 
+	/**
+	 * Settled into a room after a way in: in it, and its first prompt said, which waits for the
+	 * child's client to have loaded the room. Or, if that has not come by {@code atMost} ticks, on
+	 * anyway, as the fixed wait this stands in for did: what follows checks just what it did.
+	 */
+	static void settledIn(Smoke.Session session, int atMost) {
+		upTo(session, atMost, () -> {
+			var room = justfatlard.learning_blocks.puzzle.Rooms.of(session.player());
+			return justfatlard.learning_blocks.classroom.Visit.of(session.player()) != null
+				&& justfatlard.learning_blocks.classroom.Places.isClassroom(session.player().level())
+				&& room != null && !room.promptHeld();
+		});
+	}
+
+	/** Until {@code condition} holds, or {@code maxTicks} have gone by; no failure either way. */
+	static void upTo(Smoke.Session session, int maxTicks, BooleanSupplier condition) {
+		boolean[] done = new boolean[1];
+		for (int tick = 0; tick < maxTicks; tick++) {
+			session.onServer(server -> done[0] = condition.getAsBoolean());
+			if (done[0]) return;
+			session.waitTicks(1);
+		}
+	}
+
 	static void until(Smoke.Session session, int maxTicks, String failure, BooleanSupplier condition) {
 		boolean[] done = new boolean[1];
 		for (int tick = 0; tick <= maxTicks; tick++) {

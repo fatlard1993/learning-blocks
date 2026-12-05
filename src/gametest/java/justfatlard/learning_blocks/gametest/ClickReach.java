@@ -34,7 +34,7 @@ public final class ClickReach implements FabricClientGameTest {
 
 	private static void run(Smoke.Session session) {
 		session.command("/learn");
-		session.waitTicks(40);
+		Waits.settledIn(session, 40);
 
 		// Sorting: two animals clicked in turn, the second the pick, then a click near its pen's corner.
 		SortRound sort = (SortRound) start(session, Logic.INSTANCE, "sort", "kind");

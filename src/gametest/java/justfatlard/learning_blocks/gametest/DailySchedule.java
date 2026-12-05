@@ -129,7 +129,10 @@ public final class DailySchedule implements FabricClientGameTest {
 			today[0] = WEDNESDAY.plusDays(7);
 			Schedules.rememberDay(player, WEDNESDAY.plusDays(6).toString());
 		});
-		session.waitTicks(120);
+		// Past the next time the schedules look (every hundredth server tick), and no longer.
+		int[] look = new int[1];
+		session.onServer(server -> look[0] = (server.getTickCount() / 100 + 1) * 100);
+		Waits.until(session, 120, "the schedules never looked at the new day", () -> session.player().level().getServer().getTickCount() > look[0]);
 		session.onServer(server -> {
 			ServerPlayer player = session.player();
 			check(Visit.of(player) == null && !RoomBuilds.waiting(player), "a new day while playing sent them in without enforce_on_rollover");

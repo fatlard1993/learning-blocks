@@ -38,7 +38,7 @@ public final class MagicE implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext context) {
 		Smoke.run(context, "learning-blocks-justfatlard", session -> {
 			session.command("/learn");
-			session.waitTicks(40);
+			Waits.settledIn(session, 40);
 
 			// The mods' words: left out without the mod, or back to vanilla.
 			session.onServer(server -> {

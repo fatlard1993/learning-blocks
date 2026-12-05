@@ -26,7 +26,7 @@ public final class TeleportGuard implements FabricClientGameTest {
 		String[] name = new String[1];
 		session.onServer(server -> name[0] = session.player().getGameProfile().name());
 		session.command("/learn");
-		session.waitTicks(40);
+		Waits.settledIn(session, 40);
 		session.onServer(server -> {
 			ServerPlayer player = session.player();
 			server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "learn send " + name[0] + " 3");

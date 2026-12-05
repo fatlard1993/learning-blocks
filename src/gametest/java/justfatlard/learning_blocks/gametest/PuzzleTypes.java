@@ -40,7 +40,7 @@ public final class PuzzleTypes implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext context) {
 		Smoke.run(context, "learning-blocks-justfatlard", session -> {
 			session.command("/learn");
-			session.waitTicks(40);
+			Waits.settledIn(session, 40);
 
 			// Families of every kind: never fewer than two different tiles to try.
 			session.onServer(server -> {

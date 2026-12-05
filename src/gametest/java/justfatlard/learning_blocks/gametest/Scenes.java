@@ -38,7 +38,7 @@ public final class Scenes implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext context) {
 		Smoke.run(context, "learning-blocks-justfatlard", session -> {
 			session.command("/learn");
-			session.waitTicks(60);
+			Waits.settledIn(session, 60);
 
 			// Nothing read: no scene, however often they are due.
 			session.onServer(server -> {
@@ -179,7 +179,7 @@ public final class Scenes implements FabricClientGameTest {
 
 			// The rate: one round in three, and none when off.
 			session.command("/learn");
-			session.waitTicks(60);
+			Waits.settledIn(session, 60);
 			session.onServer(server -> {
 				ServerPlayer player = session.player();
 				PrizeConfig.useScenes(true, 3);

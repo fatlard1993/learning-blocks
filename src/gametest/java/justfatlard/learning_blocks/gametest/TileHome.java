@@ -32,7 +32,7 @@ public final class TileHome implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext context) {
 		Smoke.run(context, "learning-blocks-justfatlard", session -> {
 			session.command("/learn");
-			session.waitTicks(40);
+			Waits.settledIn(session, 40);
 
 			// A wrong word: b in the gap makes bat, not the cat the room asks for.
 			session.onServer(server -> {

@@ -58,7 +58,7 @@ public final class PhrasesAndMore implements FabricClientGameTest {
 
 	private static void run(Smoke.Session session) {
 		session.command("/learn");
-		session.waitTicks(40);
+		Waits.settledIn(session, 40);
 
 		// A phrase: big pig.
 		session.onServer(server -> {

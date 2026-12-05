@@ -33,7 +33,7 @@ public final class VisiblePrizes implements FabricClientGameTest {
 		Smoke.run(context, "learning-blocks-justfatlard", session -> {
 			session.onServer(TestPrizes::use);
 			session.command("/learn");
-			session.waitTicks(40);
+			Waits.settledIn(session, 40);
 			session.onServer(server -> {
 				ServerPlayer player = session.player();
 				Room room = Rooms.of(player);

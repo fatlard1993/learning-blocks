@@ -43,7 +43,7 @@ public final class ThreeAndTeams implements FabricClientGameTest {
 
 	private static void run(Smoke.Session session) {
 		session.command("/learn");
-		session.waitTicks(40);
+		Waits.settledIn(session, 40);
 		FakePlayer[] others = new FakePlayer[2];
 		session.onServer(server -> {
 			ServerPlayer host = session.player();
