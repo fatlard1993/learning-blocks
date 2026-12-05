@@ -1,7 +1,6 @@
 package justfatlard.learning_blocks.gametest;
 
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.impl.client.gametest.FabricClientGameTestRunner;
 import org.slf4j.Logger;
@@ -21,9 +20,11 @@ public final class TestClientDefaults implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
-		ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
-			client.options.renderDistance().set(4);
-			client.options.simulationDistance().set(5);
+		// Every tick, not once at launch: Fabric puts every option back to its launch value before
+		// each test, which undid these for every test but the first.
+		ClientTickEvents.START_CLIENT_TICK.register(client -> {
+			if (client.options.renderDistance().get() != 4) client.options.renderDistance().set(4);
+			if (client.options.simulationDistance().get() != 5) client.options.simulationDistance().set(5);
 		});
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			var now = FabricClientGameTestRunner.currentlyRunningGameTest;
