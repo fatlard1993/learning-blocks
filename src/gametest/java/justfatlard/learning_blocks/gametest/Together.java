@@ -116,6 +116,14 @@ public final class Together implements FabricClientGameTest {
 		session.waitTicks(30);
 		session.onServer(server -> check(Rooms.of(session.player()).marked().contains(ava[0].getUUID()), "no marker over Ava on her turn"));
 		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of("learning-together-turn").disableCounterPrefix());
+		// Max is told only when nothing is playing for him, and the room's quiet after Ava's prompt is
+		// when an idle nudge ("Can you help?") is said to him: wait until her prompt and any nudge are
+		// over, rather than a fixed while that the clips' length decides. Narrator ticks before the
+		// rooms, so a nudge starts on the tick her prompt ends and is never missed between two looks.
+		Waits.until(session, 400, "the room never went quiet for Max to try Ava's gap", () -> {
+			Room room = Rooms.of(session.player());
+			return !room.promptHeld() && !Narrator.isPlaying(session.player()) && !Narrator.isPlaying(ava[0]);
+		});
 
 		// Max, not on his turn: he can knock a tile loose and carry it, but not put it in her gap, nor press.
 		session.onServer(server -> {
