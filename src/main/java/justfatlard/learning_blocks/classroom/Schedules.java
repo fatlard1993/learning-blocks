@@ -385,6 +385,15 @@ public final class Schedules {
 		pending.remove(player);
 	}
 
+	/**
+	 * The world stopped. A pending child is let out of it only by the minute's job, which stopping
+	 * drops: left behind, they were never told of a new day in the next world in the same game.
+	 */
+	public static void clearSeen() {
+		seenDay.clear();
+		pending.clear();
+	}
+
 	public static boolean mayLeave(ServerPlayer player) {
 		return Admins.may(player) && !scheduledToday(player);
 	}

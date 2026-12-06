@@ -275,6 +275,7 @@ public class LearningBlocks implements ModInitializer {
 			Safely.run("Stopping: play.Play.clear", () -> justfatlard.learning_blocks.play.Play.clear());
 			Safely.run("Stopping: feel.Gestures.clear", () -> justfatlard.learning_blocks.feel.Gestures.clear());
 			Safely.run("Stopping: feel.Feelings.clear", () -> justfatlard.learning_blocks.feel.Feelings.clear());
+			Safely.run("Stopping: classroom.Schedules.clearSeen", () -> justfatlard.learning_blocks.classroom.Schedules.clearSeen());
 		});
 
 		UseBlockCallback.EVENT.register(Rooms::useBlock);
