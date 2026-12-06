@@ -4,6 +4,18 @@
 		"Press the Learning Blocks button (or /learn) to go in, and walk through the portal to come home with everything you went in with."
 	],
 	"versions": {
+		"0.2.12": [
+			"The every-word test moves on as soon as a word has all happened, rather than always watching it for two seconds.",
+			"The tests move on once a child is settled in, home, stuck or let go, instead of always waiting the longest it could take.",
+			"Every word plays a third of the shipped words each run, turn about by the day, and all of them with -Peveryword=all.",
+			"The tests' narration waits out a quarter of each clip, at least 2 ticks, and the four tests that time a line against something hear it at full length.",
+			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin.",
+			"The classroom's sky starts clear in a new world: the weather, darkness and clock a child had were forgotten only by a disconnect handed to a server already stopping, which never ran it.",
+			"A toy playing, a gesture, a feeling or a cloud that fails to put away as a world closes is let go of anyway, with the rest still put away: each held the world it was in, and the server with it, into the next.",
+			"Everything the classroom keeps is still forgotten when a world closes if one part of the forgetting fails: one throw left the rooms after it, and the world they hold, into the next world.",
+			"A new day's notice reaches a scheduled child in the next world too: the minute's job that let them out of waiting for it is dropped when a world closes, and they stayed waiting.",
+			"The sounds a test looks back on start empty in each new world, not with the last world's, timed by its clock and placed in its rooms."
+		],
 		"0.2.11": [
 			"Names Chest Utils, Lets Cook and Poopsmith as companions it works with, so mod lists and launchers know the cubby paint and the words that need them.",
 			"A child's tries to leave the classroom are forgotten when they log off, and everyone's when the server stops, so a stale count from another world can't send someone home as stuck."
