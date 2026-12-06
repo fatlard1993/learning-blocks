@@ -241,6 +241,20 @@ public final class Sky {
 		shown.remove(player.getUUID());
 	}
 
+	/**
+	 * The world stopped: everybody's sky forgotten. The forget on a disconnect is queued on the
+	 * server, and a disconnect handled as the server stops is queued after its last task has run,
+	 * so it never comes: the next world in the same game opened on the last one's weather, and on
+	 * its darkness, lasting until a game time from the old world.
+	 */
+	public static void clear() {
+		clouds.clear();
+		darkUntil.clear();
+		times.clear();
+		weathers.clear();
+		shown.clear();
+	}
+
 	static final String DARK_OVERLAY = LearningBlocks.MOD_ID + ":dark";
 	private static final String DARK_COLOUR = "#E0000006";
 	private static final Map<UUID, Long> darkUntil = new HashMap<>();
