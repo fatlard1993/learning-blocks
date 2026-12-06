@@ -375,7 +375,8 @@ public final class SkyAndFeelings implements FabricClientGameTest {
 			float pitch = (float) -Math.toDegrees(Math.atan2(aim.y, Math.sqrt(aim.x * aim.x + aim.z * aim.z)));
 			player.teleportTo(level, from.x, from.y, from.z, Set.of(), yaw, pitch, true);
 		});
-		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(20);
+		// Not for the picture only: toys played on the tick they were set down came up in no pieces.
+		session.waitTicks(20);
 		shoot(session, "learning-truck-rest");
 		Vec3[] truckView = new Vec3[1];
 		float[] truckTurn = new float[2];
@@ -387,11 +388,11 @@ public final class SkyAndFeelings implements FabricClientGameTest {
 			Vec3 from = Vec3.atBottomCenterOf(origin[0]).add(0, 0, -1.5);
 			player.teleportTo((ServerLevel) player.level(), from.x, from.y, from.z, Set.of(), 0, 24, true);
 		});
-		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(10);
+		session.waitTicks(10);
 		shoot(session, "learning-toys-rest");
 		session.onServer(server -> session.player().teleportTo((ServerLevel) session.player().level(), truckView[0].x, truckView[0].y, truckView[0].z,
 			Set.of(), truckTurn[0], truckTurn[1], true));
-		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(5);
+		session.waitTicks(5);
 		session.onServer(server -> {
 			ServerLevel level = (ServerLevel) session.player().level();
 			BlockPos base = origin[0];
