@@ -114,6 +114,10 @@ public final class EveryWord implements FabricClientGameTest {
 					} else {
 						check(word.wrongOutcome() == word.outcome(), word.id() + " has no wrong outcome, and does not fall back to its own");
 					}
+					// Something to picture, for every word whichever third is played: the round checks
+					// the picture goes up over the board, but only for the words it plays.
+					check(justfatlard.learning_blocks.puzzle.Words.pictureCard(word) != null || !word.picture().isEmpty(),
+						word.id() + " has nothing to picture: give it an icon or a picture card");
 				}
 			});
 
