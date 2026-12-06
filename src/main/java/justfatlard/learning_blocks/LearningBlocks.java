@@ -255,24 +255,26 @@ public class LearningBlocks implements ModInitializer {
 		ServerLifecycleEvents.SERVER_STARTED.register(PrizeConfig::load);
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> justfatlard.learning_blocks.classroom.Schedules.load());
 		ServerLifecycleEvents.SERVER_STARTED.register(server -> justfatlard.learning_blocks.puzzle.PictureCards.preload(justfatlard.learning_blocks.puzzle.Words.pictureCards()));
+		// Each on its own: one that throws must not leave the rest - the rooms, which hold their world -
+		// behind into the next world, nor skip the other mods' stop handlers after this one.
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
-			Later.clear();
-			justfatlard.learning_blocks.classroom.JoinRequests.clear();
-			justfatlard.learning_blocks.classroom.Travel.clear();
-			justfatlard.learning_blocks.reward.Progress.forgetPractice();
-			Narrator.clear();
-			Rooms.clear();
-			Review.clear();
-			justfatlard.learning_blocks.review.SamplerScreen.clear();
-			justfatlard.learning_blocks.puzzle.Sampler.clear();
-			justfatlard.learning_blocks.review.ProgressView.clear();
-			PrizeEditor.clear();
-			justfatlard.learning_blocks.puzzle.Punches.clear();
-			justfatlard.learning_blocks.sound.Sounds.forgetVariants();
-			justfatlard.learning_blocks.classroom.Sky.clear();
-			justfatlard.learning_blocks.play.Play.clear();
-			justfatlard.learning_blocks.feel.Gestures.clear();
-			justfatlard.learning_blocks.feel.Feelings.clear();
+			Safely.run("Stopping: Later.clear", () -> Later.clear());
+			Safely.run("Stopping: classroom.JoinRequests.clear", () -> justfatlard.learning_blocks.classroom.JoinRequests.clear());
+			Safely.run("Stopping: classroom.Travel.clear", () -> justfatlard.learning_blocks.classroom.Travel.clear());
+			Safely.run("Stopping: reward.Progress.forgetPractice", () -> justfatlard.learning_blocks.reward.Progress.forgetPractice());
+			Safely.run("Stopping: Narrator.clear", () -> Narrator.clear());
+			Safely.run("Stopping: Rooms.clear", () -> Rooms.clear());
+			Safely.run("Stopping: Review.clear", () -> Review.clear());
+			Safely.run("Stopping: review.SamplerScreen.clear", () -> justfatlard.learning_blocks.review.SamplerScreen.clear());
+			Safely.run("Stopping: puzzle.Sampler.clear", () -> justfatlard.learning_blocks.puzzle.Sampler.clear());
+			Safely.run("Stopping: review.ProgressView.clear", () -> justfatlard.learning_blocks.review.ProgressView.clear());
+			Safely.run("Stopping: PrizeEditor.clear", () -> PrizeEditor.clear());
+			Safely.run("Stopping: puzzle.Punches.clear", () -> justfatlard.learning_blocks.puzzle.Punches.clear());
+			Safely.run("Stopping: sound.Sounds.forgetVariants", () -> justfatlard.learning_blocks.sound.Sounds.forgetVariants());
+			Safely.run("Stopping: classroom.Sky.clear", () -> justfatlard.learning_blocks.classroom.Sky.clear());
+			Safely.run("Stopping: play.Play.clear", () -> justfatlard.learning_blocks.play.Play.clear());
+			Safely.run("Stopping: feel.Gestures.clear", () -> justfatlard.learning_blocks.feel.Gestures.clear());
+			Safely.run("Stopping: feel.Feelings.clear", () -> justfatlard.learning_blocks.feel.Feelings.clear());
 		});
 
 		UseBlockCallback.EVENT.register(Rooms::useBlock);
