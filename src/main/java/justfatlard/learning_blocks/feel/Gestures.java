@@ -73,8 +73,12 @@ public final class Gestures {
 	public static void register() {
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(server -> justfatlard.learning_blocks.Safely.run("Gestures", () -> tick(server)));
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
-			for (Running run : running) finish(run);
-			running.clear();
+			// Each holds who is gesturing, and so their world: one that fails to finish is let go of anyway.
+			try {
+				for (Running run : running) justfatlard.learning_blocks.Safely.run("Finishing a gesture", () -> finish(run));
+			} finally {
+				running.clear();
+			}
 		});
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
 			if (entity.entityTags().contains(PROP) && !props.contains(entity.getUUID())) entity.discard();
@@ -90,6 +94,12 @@ public final class Gestures {
 		running.add(run);
 		lastStarted = gesture.id() + ":" + net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(who.getType()).getPath();
 		begin(level, run);
+	}
+
+	/** The world gone: anything still gesturing let go of, if finishing it did not get that far. */
+	public static void clear() {
+		running.clear();
+		props.clear();
 	}
 
 	public static boolean busy(Entity who) {

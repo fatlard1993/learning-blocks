@@ -163,8 +163,17 @@ public final class Feelings {
 		bubble.setTransformation(pose(scale));
 	}
 
+	/** Every bubble taken down as the world stops; each holds its world, so one that will not go is let go of anyway. */
 	private static void clearAll() {
-		for (Shown one : shown.values()) one.display().discard();
+		try {
+			for (Shown one : shown.values()) justfatlard.learning_blocks.Safely.run("Taking a feeling down", () -> one.display().discard());
+		} finally {
+			shown.clear();
+		}
+	}
+
+	/** The world gone: any bubble still remembered let go of, if taking it down did not get that far. */
+	public static void clear() {
 		shown.clear();
 	}
 }

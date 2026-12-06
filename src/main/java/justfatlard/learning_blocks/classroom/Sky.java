@@ -80,7 +80,8 @@ public final class Sky {
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(Sky::pauseClassroomClock);
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(Sky::tick);
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
-			for (Drifting one : clouds) one.display().discard();
+			// Each cloud holds the world it drifts in: one that will not go is let go of all the same.
+			for (Drifting one : clouds) justfatlard.learning_blocks.Safely.run("Taking a cloud down", () -> one.display().discard());
 			clouds.clear();
 		});
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {

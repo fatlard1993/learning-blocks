@@ -365,14 +365,29 @@ public final class Play {
 		}
 	}
 
+	/**
+	 * Every play put away as the world stops. Each holds its world, and with it the server: one that
+	 * fails to put away is logged and let go of, never left holding the world into the next one.
+	 */
 	private static void stopAll() {
 		lastPlayed.clear();
-		for (Running run : running) {
-			if (run.copy() == null) continue;
-			discard(run);
-			if (run.level().isLoaded(run.pos())) show(run.level(), run.pos());
+		try {
+			for (Running run : running) {
+				if (run.copy() == null) continue;
+				justfatlard.learning_blocks.Safely.run("Putting a toy's play away", () -> {
+					discard(run);
+					if (run.level().isLoaded(run.pos())) show(run.level(), run.pos());
+				});
+			}
+		} finally {
+			running.clear();
 		}
+	}
+
+	/** The world gone: anything still playing let go of, if putting it away did not get that far. */
+	public static void clear() {
 		running.clear();
+		lastPlayed.clear();
 	}
 
 	/** Its forward, as radians turned from south: a toy faces whoever put it down. */

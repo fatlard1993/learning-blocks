@@ -270,6 +270,9 @@ public class LearningBlocks implements ModInitializer {
 			justfatlard.learning_blocks.puzzle.Punches.clear();
 			justfatlard.learning_blocks.sound.Sounds.forgetVariants();
 			justfatlard.learning_blocks.classroom.Sky.clear();
+			justfatlard.learning_blocks.play.Play.clear();
+			justfatlard.learning_blocks.feel.Gestures.clear();
+			justfatlard.learning_blocks.feel.Feelings.clear();
 		});
 
 		UseBlockCallback.EVENT.register(Rooms::useBlock);
