@@ -21,6 +21,7 @@ import pathlib
 import random
 
 from coplanar import settle
+import icon_fit
 from generate_plushies import Face, felt, rgb, shade, write, CLEAR, INK, WHITE, CHEEK
 from generate_textures import tile, stamp, write_png, VOWEL, CONSONANT
 
@@ -778,7 +779,7 @@ def model(name, elements):
         "textures": {"toy": f"{NS}:block/toy_{name}", "particle": f"{NS}:block/toy_{name}"},
         "elements": elements,
         "display": {
-            "gui": {"rotation": [20, 205, 0], "translation": [0, 1, 0], "scale": [0.95, 0.95, 0.95]},
+            "gui": icon_fit.gui(elements, [20, 205, 0], 0.95),
             "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.5, 0.5, 0.5]},
             "fixed": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": [0.9, 0.9, 0.9]},
             "thirdperson_righthand": {"rotation": [75, 225, 0], "translation": [0, 2.5, 0], "scale": [0.45, 0.45, 0.45]},

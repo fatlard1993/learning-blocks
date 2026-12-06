@@ -13,6 +13,7 @@ import json
 import pathlib
 
 from coplanar import settle
+import icon_fit
 from generate_textures import write_png
 
 HERE = pathlib.Path(__file__).parent
@@ -656,8 +657,7 @@ def main():
         textures = dict(textures)
         textures["particle"] = next(iter(textures.values()))
         display = json.loads(json.dumps(BLOCK_DISPLAY))
-        if name in GUI_SCALE:
-            display["gui"]["scale"] = [GUI_SCALE[name]] * 3
+        display["gui"] = icon_fit.gui(elements, [30, 225, 0], GUI_SCALE.get(name, 0.625))
         write(ASSETS / f"models/block/{name}.json", model(elements, textures, display))
         write(ASSETS / f"blockstates/{name}.json", {"variants": {f"facing={f}": {"model": f"{NS}:block/{name}", "y": y} for f, y in turn.items()}})
         write(ASSETS / f"items/{name}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/{name}"}})

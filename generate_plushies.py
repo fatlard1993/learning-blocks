@@ -21,6 +21,7 @@ import pathlib
 import random
 
 from coplanar import settle
+import icon_fit
 from generate_textures import write_png
 
 HERE = pathlib.Path(__file__).parent
@@ -932,7 +933,7 @@ def build(name, make):
         "textures": {"plush": f"{NS}:block/plush_{name}", "particle": f"{NS}:block/plush_{name}"},
         "elements": elements,
         "display": {
-            "gui": {"rotation": [20, 205, 0], "translation": [0, 1.5, 0], "scale": [1.05, 1.05, 1.05]},
+            "gui": icon_fit.gui(elements, [20, 205, 0], 1.05),
             "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.5, 0.5, 0.5]},
             "fixed": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": [0.9, 0.9, 0.9]},
             "thirdperson_righthand": {"rotation": [75, 225, 0], "translation": [0, 2.5, 0], "scale": [0.45, 0.45, 0.45]},
