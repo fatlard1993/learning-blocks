@@ -212,6 +212,11 @@ public final class Sounds {
 		return List.copyOf(recent);
 	}
 
+	/** The world stopped: what it played, timed by its clock and placed in its rooms, means nothing in the next. */
+	public static synchronized void forgetRecent() {
+		recent.clear();
+	}
+
 	private static void remember(String key, @Nullable BlockPos at, long gameTime) {
 		remember(key, at, gameTime, null);
 	}
