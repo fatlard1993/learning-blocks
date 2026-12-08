@@ -26,6 +26,7 @@ import justfatlard.learning_blocks.sound.Captions;
 import justfatlard.learning_blocks.sound.Sounds;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
@@ -47,7 +48,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -162,6 +166,19 @@ public class LearningBlocks implements ModInitializer {
 			.requiresCorrectTool(false));
 		justfatlard.learning_blocks.props.Props.register();
 		justfatlard.learning_blocks.toy.Toys.register();
+		// None of these has a vanilla twin, so each sits by the nearest thing in use: the letter and
+		// number tiles by the lectern, where reading is done; the props by the decorated pot, the
+		// household things a room is dressed with; the toys and plushies by the copper golem
+		// statue, the one figure vanilla sets down.
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(output -> {
+			output.insertAfter(Items.LECTERN, LETTER_ITEM, NUMBER_ITEM);
+			output.insertAfter(Items.DECORATED_POT, justfatlard.learning_blocks.props.Props.all().values().stream().map(ItemStack::new).toList());
+			java.util.List<ItemStack> figures = new java.util.ArrayList<>();
+			for (var toy : justfatlard.learning_blocks.toy.Toy.values()) figures.add(justfatlard.learning_blocks.toy.Toys.stack(toy));
+			for (var plush : justfatlard.learning_blocks.plush.Plush.values()) figures.add(justfatlard.learning_blocks.plush.Plushies.stack(plush));
+			// After the last of vanilla's statues, the waxed oxidized one
+			output.insertAfter(Items.COPPER_GOLEM_STATUE.waxed().oxidized(), figures);
+		});
 		justfatlard.learning_blocks.play.Play.register();
 		justfatlard.learning_blocks.classroom.Sky.register();
 		justfatlard.learning_blocks.feel.Feelings.register();
