@@ -156,7 +156,7 @@ public final class Gestures {
 					run.props().add(bush);
 				}
 				level.sendParticles(ParticleTypes.POOF, who.getX(), who.getY() + 0.5, who.getZ(), 8, 0.4, 0.3, 0.4, 0.01);
-				sound(who, SoundEvents.AZALEA_LEAVES_PLACE, 1.0F);
+				sound(who, SoundEvents.AZALEA_LEAVES.placeSound().orElseThrow().value(), 1.0F);
 			}
 			case STOMP -> level.sendParticles(ParticleTypes.ANGRY_VILLAGER, head.x, head.y, head.z, 2, 0.2, 0.1, 0.2, 0.0);
 			case DANCE -> level.sendParticles(ParticleTypes.NOTE, head.x, head.y + 0.3, head.z, 0, 0.3, 0, 0, 1.0);
@@ -261,7 +261,7 @@ public final class Gestures {
 				}
 				case STOMP -> {
 					if (t % 10 == 0 && t > 0) {
-						sound(who, SoundEvents.WOOD_STEP, 0.8F);
+						sound(who, SoundEvents.WOOD.stepSound().orElseThrow().value(), 0.8F);
 						level.sendParticles(ParticleTypes.ANGRY_VILLAGER, head.x, head.y, head.z, 1, 0.2, 0.1, 0.2, 0.0);
 					}
 				}
@@ -269,7 +269,7 @@ public final class Gestures {
 					if (t == 9 || t == 19) sound(who, SoundEvents.SLIME_JUMP_SMALL, 1.4F);
 				}
 				case HIDE -> {
-					if (t == 28) sound(who, SoundEvents.AZALEA_LEAVES_STEP, 1.2F);
+					if (t == 28) sound(who, SoundEvents.AZALEA_LEAVES.stepSound().orElseThrow().value(), 1.2F);
 				}
 				default -> { }
 			}

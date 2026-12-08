@@ -3,7 +3,7 @@ package justfatlard.learning_blocks.command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import java.util.List;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import justfatlard.learning_blocks.puzzle.Stages;
 import justfatlard.learning_blocks.review.Review;
@@ -20,6 +20,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import org.jspecify.annotations.Nullable;
 
+import net.minecraft.commands.CommandPermissionLevels;
+import net.minecraft.commands.suggestions.SuggestionProviders;
+import net.minecraft.commands.suggestions.SuggestionContext;
 /**
  * {@code /learn} to go to the classroom, {@code /learn leave} to come home. Anybody may use
  * either: the classroom is for everyone, and the way in and out is the same for everybody.
@@ -40,46 +43,44 @@ public final class LearnCommand {
 			.then(Commands.literal("leave").executes(LearnCommand::leave))
 			.then(Commands.literal("join").then(Commands.argument("player", EntityArgument.player()).executes(LearnCommand::join)))
 			.then(Commands.literal("teach")
-				.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions())
-					|| source.getPlayer() != null && justfatlard.learning_blocks.reward.PrizeConfig.namedTeacher(source.getPlayer().getGameProfile().name()))
 				.then(Commands.argument("child", EntityArgument.player()).executes(LearnCommand::teach)))
 			.then(Commands.literal("accept").then(Commands.argument("player", EntityArgument.player()).executes(context -> answer(context, true))))
 			.then(Commands.literal("decline").then(Commands.argument("player", EntityArgument.player()).executes(context -> answer(context, false))))
 			.then(Commands.literal("try")
-				.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.executes(context -> withPlayer(context, viewer -> justfatlard.learning_blocks.review.SamplerScreen.open(viewer) ? null
 					: "The sampler screen needs Pandorical on your game; /learn try <kind> [word] works without it"))
-				.then(Commands.argument("kind", com.mojang.brigadier.arguments.StringArgumentType.word())
-					.suggests((context, builder) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+				.then(Commands.argument("kind", net.minecraft.commands.arguments.StringArgument.word())
+					.suggests(SuggestionProviders.serverOnly((server, context, builder) -> SuggestionContext.suggest(
 						java.util.stream.Stream.concat(justfatlard.learning_blocks.puzzle.Sampler.kindNames().stream(),
-							justfatlard.learning_blocks.subject.Subjects.ids().stream().filter(id -> !id.equals("reading"))).toList(), builder))
+							justfatlard.learning_blocks.subject.Subjects.ids().stream().filter(id -> !id.equals("reading"))).toList(), builder)))
 					.executes(context -> sample(context, null, null))
-					.then(Commands.argument("word", com.mojang.brigadier.arguments.StringArgumentType.word())
-						.suggests((context, builder) -> {
-							String first = com.mojang.brigadier.arguments.StringArgumentType.getString(context, "kind");
+					.then(Commands.argument("word", net.minecraft.commands.arguments.StringArgument.word())
+						.suggests(SuggestionProviders.serverOnly((server, context, builder) -> {
+							String first = net.minecraft.commands.arguments.StringArgument.getString(context, "kind");
 							var subject = justfatlard.learning_blocks.subject.Subjects.of(first);
 							if (subject != null && subject != justfatlard.learning_blocks.subject.Subjects.READING) {
-								return net.minecraft.commands.SharedSuggestionProvider.suggest(subject.kinds(), builder);
+								return SuggestionContext.suggest(subject.kinds(), builder);
 							}
 							var kind = justfatlard.learning_blocks.puzzle.Sampler.Kind.of(first);
-							return net.minecraft.commands.SharedSuggestionProvider.suggest(kind == null ? List.of() : justfatlard.learning_blocks.puzzle.Sampler.targets(kind), builder);
-						})
-						.executes(context -> sample(context, com.mojang.brigadier.arguments.StringArgumentType.getString(context, "word"), null))
+							return SuggestionContext.suggest(kind == null ? List.of() : justfatlard.learning_blocks.puzzle.Sampler.targets(kind), builder);
+						}))
+						.executes(context -> sample(context, net.minecraft.commands.arguments.StringArgument.getString(context, "word"), null))
 						// Another subject's: /learn try numbers find 3.
-						.then(Commands.argument("target", com.mojang.brigadier.arguments.StringArgumentType.word())
-							.suggests((context, builder) -> {
-								var subject = justfatlard.learning_blocks.subject.Subjects.of(com.mojang.brigadier.arguments.StringArgumentType.getString(context, "kind"));
-								return net.minecraft.commands.SharedSuggestionProvider.suggest(subject == null ? List.of()
-									: subject.targets(com.mojang.brigadier.arguments.StringArgumentType.getString(context, "word")), builder);
-							})
-							.executes(context -> sample(context, com.mojang.brigadier.arguments.StringArgumentType.getString(context, "word"),
-								com.mojang.brigadier.arguments.StringArgumentType.getString(context, "target")))))))
+						.then(Commands.argument("target", net.minecraft.commands.arguments.StringArgument.word())
+							.suggests(SuggestionProviders.serverOnly((server, context, builder) -> {
+								var subject = justfatlard.learning_blocks.subject.Subjects.of(net.minecraft.commands.arguments.StringArgument.getString(context, "kind"));
+								return SuggestionContext.suggest(subject == null ? List.of()
+									: subject.targets(net.minecraft.commands.arguments.StringArgument.getString(context, "word")), builder);
+							}))
+							.executes(context -> sample(context, net.minecraft.commands.arguments.StringArgument.getString(context, "word"),
+								net.minecraft.commands.arguments.StringArgument.getString(context, "target")))))))
 			.then(Commands.literal("pair")
-				.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.then(Commands.argument("player", EntityArgument.player())
 					.then(Commands.argument("other", EntityArgument.player()).executes(LearnCommand::pair))))
 			.then(Commands.literal("unpair")
-				.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.then(Commands.argument("player", EntityArgument.player()).executes(LearnCommand::unpair)))
 			.then(Commands.literal("sounds").executes(context -> review(context, Review.Tab.LETTERS, null, false)))
 			.then(Commands.literal("vowels").executes(context -> review(context, Review.Tab.VOWELS, null, false)))
@@ -89,80 +90,81 @@ public final class LearnCommand {
 			.then(Commands.literal("words")
 				.executes(context -> review(context, Review.Tab.WORDS, null, false))
 				.then(Commands.literal("all")
-					.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+					.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 					.executes(context -> review(context, Review.Tab.WORDS, null, true)))
 				.then(Commands.argument("player", EntityArgument.player())
-					.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+					.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 					.executes(context -> review(context, Review.Tab.WORDS, EntityArgument.getPlayer(context, "player"), false))))
 			.then(Commands.literal("phrases")
-				.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.executes(context -> review(context, Review.Tab.PHRASES, null, false)))
 			.then(Commands.literal("reload")
-				.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.executes(LearnCommand::reload))
 			.then(Commands.literal("send")
-				.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.then(Commands.argument("player", EntityArgument.player())
 					.executes(context -> send(context, null))
-					.then(Commands.argument("lessons", IntegerArgumentType.integer(1, justfatlard.learning_blocks.classroom.Travel.MOST_LESSONS))
-						.executes(context -> send(context, IntegerArgumentType.getInteger(context, "lessons"))))))
+					.then(Commands.argument("lessons", IntegerArgument.integer(1, justfatlard.learning_blocks.classroom.Travel.MOST_LESSONS))
+						.executes(context -> send(context, IntegerArgument.getInteger(context, "lessons"))))))
 			.then(Commands.literal("lessons")
-				.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.then(Commands.argument("player", EntityArgument.player()).executes(LearnCommand::lessons)))
 			.then(Commands.literal("home")
-				.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.then(Commands.argument("player", EntityArgument.player()).executes(LearnCommand::home)))
 			.then(Commands.literal("plots")
-				.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
-				.then(Commands.literal("prune").then(Commands.argument("days", IntegerArgumentType.integer(1, 3650)).executes(context -> {
-					int days = IntegerArgumentType.getInteger(context, "days");
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+				.then(Commands.literal("prune").then(Commands.argument("days", IntegerArgument.integer(1, 3650)).executes(context -> {
+					int days = IntegerArgument.getInteger(context, "days");
 					int retired = justfatlard.learning_blocks.classroom.Plots.prune(context.getSource().getServer(), days);
 					context.getSource().sendSuccess(() -> Component.literal("Gave back " + retired + (retired == 1 ? " plot" : " plots")
 						+ " of players not seen in " + days + " days"), true);
 					return 1;
 				}))))
 			.then(Commands.literal("give")
-				.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.then(Commands.argument("player", EntityArgument.player())
-					.then(Commands.argument("thing", com.mojang.brigadier.arguments.StringArgumentType.word())
-						.suggests((context, builder) -> net.minecraft.commands.SharedSuggestionProvider.suggest(earnedThings(EntityArgument.getPlayer(context, "player")), builder))
+					.then(Commands.argument("thing", net.minecraft.commands.arguments.StringArgument.word())
+						.suggests(SuggestionProviders.serverOnly((server, context, builder) -> SuggestionContext.suggest(EntityArgument.getSuggestedEntities(server, context, "player")
+							.filter(ServerPlayer.class::isInstance).findFirst().map(player -> earnedThings((ServerPlayer) player)).orElse(List.of()), builder)))
 						.executes(LearnCommand::give))))
 			.then(Commands.literal("release")
-				.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.then(Commands.argument("player", EntityArgument.player()).executes(LearnCommand::release)))
 			.then(Commands.literal("subjects")
-				.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.then(Commands.argument("player", EntityArgument.player())
 					.executes(context -> subjects(context, null))
-					.then(Commands.argument("settings", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
-						.suggests((context, builder) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
-							justfatlard.learning_blocks.subject.Subjects.ids().stream().flatMap(id -> java.util.stream.Stream.of(id + " on", id + " off", id + " default")).toList(), builder))
-						.executes(context -> subjects(context, com.mojang.brigadier.arguments.StringArgumentType.getString(context, "settings"))))))
+					.then(Commands.argument("settings", net.minecraft.commands.arguments.StringArgument.greedyString())
+						.suggests(SuggestionProviders.serverOnly((server, context, builder) -> SuggestionContext.suggest(
+							justfatlard.learning_blocks.subject.Subjects.ids().stream().flatMap(id -> java.util.stream.Stream.of(id + " on", id + " off", id + " default")).toList(), builder)))
+						.executes(context -> subjects(context, net.minecraft.commands.arguments.StringArgument.getString(context, "settings"))))))
 			.then(Commands.literal("daily")
-				.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
-				.then(Commands.argument("reader", com.mojang.brigadier.arguments.StringArgumentType.word())
-					.suggests((context, builder) -> net.minecraft.commands.SharedSuggestionProvider.suggest(readerNames(context.getSource()), builder))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+				.then(Commands.argument("reader", net.minecraft.commands.arguments.StringArgument.word())
+					.suggests(SuggestionProviders.serverOnly((server, context, builder) -> SuggestionContext.suggest(readerNames(server), builder)))
 					.executes(context -> daily(context, null, null))
 					.then(Commands.literal("off").executes(context -> daily(context, null, 0)))
-					.then(Commands.literal("with").then(Commands.argument("other", com.mojang.brigadier.arguments.StringArgumentType.word())
-						.suggests((context, builder) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
-							java.util.stream.Stream.concat(readerNames(context.getSource()).stream(), java.util.stream.Stream.of("nobody")).toList(), builder))
+					.then(Commands.literal("with").then(Commands.argument("other", net.minecraft.commands.arguments.StringArgument.word())
+						.suggests(SuggestionProviders.serverOnly((server, context, builder) -> SuggestionContext.suggest(
+							java.util.stream.Stream.concat(readerNames(server).stream(), java.util.stream.Stream.of("nobody")).toList(), builder)))
 						.executes(LearnCommand::dailyWith)))
-					.then(Commands.argument("lessons", IntegerArgumentType.integer(0, justfatlard.learning_blocks.classroom.Travel.MOST_LESSONS))
-						.executes(context -> daily(context, null, IntegerArgumentType.getInteger(context, "lessons")))
+					.then(Commands.argument("lessons", IntegerArgument.integer(0, justfatlard.learning_blocks.classroom.Travel.MOST_LESSONS))
+						.executes(context -> daily(context, null, IntegerArgument.getInteger(context, "lessons")))
 						// Some of each subject: /learn daily Sam 10 reading 5 numbers 5.
-						.then(Commands.argument("split", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
-							.suggests((context, builder) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
-								justfatlard.learning_blocks.subject.Subjects.ids().stream().map(id -> id + " 5").toList(), builder))
+						.then(Commands.argument("split", net.minecraft.commands.arguments.StringArgument.greedyString())
+							.suggests(SuggestionProviders.serverOnly((server, context, builder) -> SuggestionContext.suggest(
+								justfatlard.learning_blocks.subject.Subjects.ids().stream().map(id -> id + " 5").toList(), builder)))
 							.executes(LearnCommand::dailySplit)))
-					.then(Commands.argument("weekday", com.mojang.brigadier.arguments.StringArgumentType.word())
-						.suggests((context, builder) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
-							List.of("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"), builder))
-						.then(Commands.argument("count", IntegerArgumentType.integer(0, justfatlard.learning_blocks.classroom.Travel.MOST_LESSONS))
-							.executes(context -> daily(context, com.mojang.brigadier.arguments.StringArgumentType.getString(context, "weekday"),
-								IntegerArgumentType.getInteger(context, "count")))))))
+					.then(Commands.argument("weekday", net.minecraft.commands.arguments.StringArgument.word())
+						.suggests(SuggestionProviders.serverOnly((server, context, builder) -> SuggestionContext.suggest(
+							List.of("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"), builder)))
+						.then(Commands.argument("count", IntegerArgument.integer(0, justfatlard.learning_blocks.classroom.Travel.MOST_LESSONS))
+							.executes(context -> daily(context, net.minecraft.commands.arguments.StringArgument.getString(context, "weekday"),
+								IntegerArgument.getInteger(context, "count")))))))
 			.then(Commands.literal("progress")
-				.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.then(Commands.argument("player", EntityArgument.player())
 					.executes(context -> withPlayer(context, viewer -> {
 						ServerPlayer reader = playerOrOffline(context, "their progress opens when they're on");
@@ -172,20 +174,20 @@ public final class LearnCommand {
 					}))
 					.then(Commands.literal("export").executes(LearnCommand::export))))
 			.then(Commands.literal("stage")
-				.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.then(Commands.argument("player", EntityArgument.player())
 					.executes(LearnCommand::showStage)
-					.then(Commands.argument("stage", com.mojang.brigadier.arguments.StringArgumentType.word())
-						.suggests((context, builder) -> {
+					.then(Commands.argument("stage", net.minecraft.commands.arguments.StringArgument.word())
+						.suggests(SuggestionProviders.serverOnly((server, context, builder) -> {
 							builder.suggest("0");
 							for (String label : Stages.labels()) builder.suggest(label);
 							for (var band : justfatlard.learning_blocks.numbers.NumberCourse.BANDS) builder.suggest(band.code());
 							for (var band : justfatlard.learning_blocks.logic.LogicCourse.BANDS) builder.suggest(band.code());
 							return builder.buildFuture();
-						})
+						}))
 						.executes(LearnCommand::setStage))))
 			.then(Commands.literal("prizes")
-				.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.executes(context -> withPlayer(context, player -> {
 					if (!PandoricalApi.isAvailable(player)) return "The prize editor needs Pandorical on your client; the file is config/learning-blocks/prizes.json";
 					PrizeEditor.show(player, "GENERAL");
@@ -235,9 +237,9 @@ public final class LearnCommand {
 		for (String[] line : lines) PandoricalApi.commandHelp().describe(line[0], line[1]);
 	}
 
-	private static List<String> readerNames(CommandSourceStack source) {
+	private static List<String> readerNames(net.minecraft.server.MinecraftServer server) {
 		java.util.Set<String> names = new java.util.TreeSet<>();
-		for (ServerPlayer online : source.getServer().getPlayerList().getPlayers()) names.add(online.getGameProfile().name());
+		for (ServerPlayer online : server.getPlayerList().getPlayers()) names.add(online.getGameProfile().name());
 		for (justfatlard.learning_blocks.classroom.Schedules.Entry entry : justfatlard.learning_blocks.classroom.Schedules.all().values()) {
 			if (!entry.name().isEmpty()) names.add(entry.name());
 		}
@@ -311,7 +313,7 @@ public final class LearnCommand {
 	/** One the child has earned, given again: into their pack at home, or with their prizes if they're in the classroom. */
 	private static int give(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
 		ServerPlayer player = EntityArgument.getPlayer(context, "player");
-		String thing = com.mojang.brigadier.arguments.StringArgumentType.getString(context, "thing").toLowerCase(java.util.Locale.ROOT);
+		String thing = net.minecraft.commands.arguments.StringArgument.getString(context, "thing").toLowerCase(java.util.Locale.ROOT);
 		if (!earnedThings(player).contains(thing)) {
 			context.getSource().sendFailure(Component.literal(player.getGameProfile().name() + " hasn't earned a " + thing + "; they can have: "
 				+ String.join(", ", earnedThings(player))));
@@ -342,7 +344,20 @@ public final class LearnCommand {
 		return 1;
 	}
 
+	/**
+	 * Operators, and the players prizes.json names as teachers. Checked in the command rather than
+	 * by {@code requires}, which 26.4 limits to a plain permission level.
+	 */
+	private static boolean mayTeach(CommandSourceStack source) {
+		return CommandPermissionLevels.LEVEL_GAMEMASTERS.check(source.permissions())
+			|| source.getPlayer() != null && justfatlard.learning_blocks.reward.PrizeConfig.namedTeacher(source.getPlayer().getGameProfile().name());
+	}
+
 	private static int teach(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+		if (!mayTeach(context.getSource())) {
+			context.getSource().sendFailure(Component.literal("Only operators and the teachers named in prizes.json can teach"));
+			return 0;
+		}
 		ServerPlayer teacher = context.getSource().getPlayerOrException();
 		ServerPlayer child = EntityArgument.getPlayer(context, "child");
 		if (child == teacher) {
@@ -370,7 +385,7 @@ public final class LearnCommand {
 	}
 
 	private static int sample(CommandContext<CommandSourceStack> context, @Nullable String word, @Nullable String target) {
-		String name = com.mojang.brigadier.arguments.StringArgumentType.getString(context, "kind");
+		String name = net.minecraft.commands.arguments.StringArgument.getString(context, "kind");
 		// Another subject: /learn try numbers [kind [target]].
 		var subject = justfatlard.learning_blocks.subject.Subjects.of(name);
 		if (subject != null && subject != justfatlard.learning_blocks.subject.Subjects.READING) {
@@ -446,8 +461,8 @@ public final class LearnCommand {
 	}
 
 	private static int dailyWith(CommandContext<CommandSourceStack> context) {
-		String name = com.mojang.brigadier.arguments.StringArgumentType.getString(context, "reader");
-		String otherName = com.mojang.brigadier.arguments.StringArgumentType.getString(context, "other");
+		String name = net.minecraft.commands.arguments.StringArgument.getString(context, "reader");
+		String otherName = net.minecraft.commands.arguments.StringArgument.getString(context, "other");
 		var who = reader(context.getSource(), name);
 		if (who == null) {
 			context.getSource().sendFailure(Component.literal("I don't know a player called " + name + " yet; have them join once"));
@@ -470,7 +485,7 @@ public final class LearnCommand {
 	}
 
 	private static int daily(CommandContext<CommandSourceStack> context, @Nullable String weekday, @Nullable Integer lessons) {
-		String name = com.mojang.brigadier.arguments.StringArgumentType.getString(context, "reader");
+		String name = net.minecraft.commands.arguments.StringArgument.getString(context, "reader");
 		var who = reader(context.getSource(), name);
 		if (who == null) {
 			context.getSource().sendFailure(Component.literal("I don't know a player called " + name + " yet; have them join once"));
@@ -547,13 +562,13 @@ public final class LearnCommand {
 	}
 
 	private static int dailySplit(CommandContext<CommandSourceStack> context) {
-		String name = com.mojang.brigadier.arguments.StringArgumentType.getString(context, "reader");
+		String name = net.minecraft.commands.arguments.StringArgument.getString(context, "reader");
 		var who = reader(context.getSource(), name);
 		if (who == null) {
 			context.getSource().sendFailure(Component.literal("I don't know a player called " + name + " yet; have them join once"));
 			return 0;
 		}
-		String[] words = com.mojang.brigadier.arguments.StringArgumentType.getString(context, "split").trim().split("\\s+");
+		String[] words = net.minecraft.commands.arguments.StringArgument.getString(context, "split").trim().split("\\s+");
 		java.util.Map<String, Integer> split = new java.util.LinkedHashMap<>();
 		try {
 			if (words.length % 2 != 0) throw new IllegalArgumentException();
@@ -566,7 +581,7 @@ public final class LearnCommand {
 			context.getSource().sendFailure(Component.literal("Say each subject and how many: reading 5 numbers 5"));
 			return 0;
 		}
-		int lessons = IntegerArgumentType.getInteger(context, "lessons");
+		int lessons = IntegerArgument.getInteger(context, "lessons");
 		int sum = split.values().stream().mapToInt(Integer::intValue).sum();
 		if (sum > justfatlard.learning_blocks.classroom.Travel.MOST_LESSONS) {
 			context.getSource().sendFailure(Component.literal("At most " + justfatlard.learning_blocks.classroom.Travel.MOST_LESSONS + " lessons a day in all"));
@@ -667,7 +682,7 @@ public final class LearnCommand {
 	 */
 	private static int setStage(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
 		ServerPlayer player = EntityArgument.getPlayer(context, "player");
-		String asked = com.mojang.brigadier.arguments.StringArgumentType.getString(context, "stage");
+		String asked = net.minecraft.commands.arguments.StringArgument.getString(context, "stage");
 		Progress progress = Progress.of(player);
 		// Numbers' bands, N0a to N2b: the ones before mastered, it and those after not.
 		var numbersBand = justfatlard.learning_blocks.numbers.NumberCourse.band(asked);

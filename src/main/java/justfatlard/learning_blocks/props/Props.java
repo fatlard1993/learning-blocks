@@ -13,9 +13,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 /**
  * Props words need that Minecraft has not got and are not toys: a bin, a bathtub, a cardboard
  * box, a jar, a fan, a mop, corn, a mug, a desk, a fork, to put down. Their art is made by
@@ -25,20 +26,20 @@ public final class Props {
 	private Props() {}
 
 	/** Blocks: their shape facing north, the vanilla block a client without the mod sees, and their sound. Every one breaks at a punch. */
-	private record Spec(double[] box, String base, SoundType sound) {}
+	private record Spec(double[] box, String base, ResourceKey<BlockSoundSet> sound) {}
 
 	private static final Map<String, Spec> BLOCKS = new LinkedHashMap<>();
 	static {
-		BLOCKS.put("bin", new Spec(new double[] {3, 0, 3, 13, 14, 13}, "minecraft:light_gray_concrete", SoundType.METAL));
-		BLOCKS.put("tub", new Spec(new double[] {0.5, 0, 2, 15.5, 10, 14}, "minecraft:white_concrete", SoundType.STONE));
-		BLOCKS.put("box", new Spec(new double[] {2, 0, 2, 14, 9, 14}, "minecraft:sandstone", SoundType.WOOD));
-		BLOCKS.put("jar", new Spec(new double[] {5, 0, 5, 11, 10, 11}, "minecraft:glass", SoundType.GLASS));
-		BLOCKS.put("fan", new Spec(new double[] {4.5, 0, 5, 11.5, 15, 11}, "minecraft:white_concrete", SoundType.METAL));
-		BLOCKS.put("mop", new Spec(new double[] {5, 0, 5, 11, 16, 11}, "minecraft:white_wool", SoundType.WOOL));
-		BLOCKS.put("corn", new Spec(new double[] {1, 0, 5, 13.6, 5, 11}, "minecraft:hay_block", SoundType.GRASS));
-		BLOCKS.put("mug", new Spec(new double[] {5, 0, 5, 13, 7, 11}, "minecraft:white_concrete", SoundType.STONE));
-		BLOCKS.put("desk", new Spec(new double[] {1, 0, 2.5, 15, 11, 13.5}, "minecraft:oak_planks", SoundType.WOOD));
-		BLOCKS.put("fork", new Spec(new double[] {2, 0, 2, 14, 1.2, 14}, "minecraft:iron_block", SoundType.METAL));
+		BLOCKS.put("bin", new Spec(new double[] {3, 0, 3, 13, 14, 13}, "minecraft:light_gray_concrete", BlockSoundSets.METAL));
+		BLOCKS.put("tub", new Spec(new double[] {0.5, 0, 2, 15.5, 10, 14}, "minecraft:white_concrete", BlockSoundSets.STONE));
+		BLOCKS.put("box", new Spec(new double[] {2, 0, 2, 14, 9, 14}, "minecraft:sandstone", BlockSoundSets.WOOD));
+		BLOCKS.put("jar", new Spec(new double[] {5, 0, 5, 11, 10, 11}, "minecraft:glass", BlockSoundSets.GLASS));
+		BLOCKS.put("fan", new Spec(new double[] {4.5, 0, 5, 11.5, 15, 11}, "minecraft:white_concrete", BlockSoundSets.METAL));
+		BLOCKS.put("mop", new Spec(new double[] {5, 0, 5, 11, 16, 11}, "minecraft:white_wool", BlockSoundSets.WOOL));
+		BLOCKS.put("corn", new Spec(new double[] {1, 0, 5, 13.6, 5, 11}, "minecraft:hay_block", BlockSoundSets.GRASS));
+		BLOCKS.put("mug", new Spec(new double[] {5, 0, 5, 13, 7, 11}, "minecraft:white_concrete", BlockSoundSets.STONE));
+		BLOCKS.put("desk", new Spec(new double[] {1, 0, 2.5, 15, 11, 13.5}, "minecraft:oak_planks", BlockSoundSets.WOOD));
+		BLOCKS.put("fork", new Spec(new double[] {2, 0, 2, 14, 1.2, 14}, "minecraft:iron_block", BlockSoundSets.METAL));
 	}
 
 	private static final Map<String, Item> registered = new LinkedHashMap<>();

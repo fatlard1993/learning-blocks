@@ -438,7 +438,7 @@ public final class Play {
 		pose(display, restPose(fit.rel(), state, target, fit.hold()), 0);
 		level.addFreshEntity(display);
 		var sound = fit.hold() != null && fit.hold().sound().isPresent()
-			? BuiltInRegistries.SOUND_EVENT.getValue(fit.hold().sound().get()) : net.minecraft.sounds.SoundEvents.WOOL_PLACE;
+			? BuiltInRegistries.SOUND_EVENT.getValue(fit.hold().sound().get()) : net.minecraft.sounds.SoundEvents.WOOL.placeSound().orElseThrow().value();
 		if (sound != null) level.playSound(null, pos, sound, SoundSource.BLOCKS, 0.8F, 1.2F);
 		level.sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, foot.x, foot.y + target.height() + 0.3, foot.z, 2, 0.2, 0.1, 0.2, 0);
 		// Floating, in a tub: it bobs as it lands.

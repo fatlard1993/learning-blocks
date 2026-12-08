@@ -590,7 +590,7 @@ public final class Room {
 	}
 
 	public int colour(UUID player) {
-		return dye(player).getTextureDiffuseColor() & 0xFFFFFF;
+		return net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(dye(player)) & 0xFFFFFF;
 	}
 
 	/** Where a reader is set down: the first at the button, the rest in a row behind. */

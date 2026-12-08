@@ -726,7 +726,7 @@ public final class SceneRun {
 			if (!level.getBlockState(target).isAir()) return;
 			room.placeAt(target, state);
 			Vec3 at = Vec3.atCenterOf(target);
-			level.playSound(null, at.x, at.y, at.z, state.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+			state.getSounds(level).placeSound().ifPresent(sound -> level.playSound(null, at.x, at.y, at.z, sound.value(), SoundSource.BLOCKS, 1.0F, 1.0F));
 			switch (place.then()) {
 				case "sleep" -> {
 					if (character() instanceof LivingEntity living && state.getBlock() instanceof BedBlock) {

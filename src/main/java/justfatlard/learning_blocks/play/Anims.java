@@ -55,11 +55,11 @@ public final class Anims {
 		TOYS.put(Toy.BUS, bus.rest(30));
 		// truck: a rumble, and its dump bed tips up on its hinge at the back, the load sliding out, and
 		// settles back down.
-		Anim truck = Anim.of().pieces("truck").sound(0, SoundEvents.GRAVEL_BREAK, 0.8F);
+		Anim truck = Anim.of().pieces("truck").sound(0, SoundEvents.GRAVEL.breakSound().orElseThrow().value(), 0.8F);
 		for (int i = 0; i < 3; i++) truck.key(1 + i * 2, 0, 0.02F, 0).key(2 + i * 2, 0, 0, 0);
 		truck.part("bed", 8, 1.2F, 15).turn(4, 0, 0, 0, 0, 0, 0).turn(12, 0, 0, 0, 42, 0, 0).turn(22, 0, 0, 0, 42, 0, 0).turn(30, 0, 0, 0, 0, 0, 0);
-		truck.sound(12, SoundEvents.GRAVEL_BREAK, 0.6F).sound(15, SoundEvents.GRAVEL_FALL, 0.8F).puff(18, ParticleTypes.POOF, 3, 0.1F)
-			.sound(30, SoundEvents.WOOD_HIT, 0.8F);
+		truck.sound(12, SoundEvents.GRAVEL.breakSound().orElseThrow().value(), 0.6F).sound(15, SoundEvents.GRAVEL.fallSound().orElseThrow().value(), 0.8F).puff(18, ParticleTypes.POOF, 3, 0.1F)
+			.sound(30, SoundEvents.WOOD.hitSound().orElseThrow().value(), 0.8F);
 		TOYS.put(Toy.TRUCK, truck.rest(32));
 		// train: chugs forward and back, puffing smoke, with a toot.
 		Anim train = Anim.of().sound(0, note(SoundEvents.NOTE_BLOCK_FLUTE), 0.9F).sound(6, note(SoundEvents.NOTE_BLOCK_FLUTE), 1.2F);
@@ -103,38 +103,38 @@ public final class Anims {
 		TOYS.put(Toy.DRUM, drum.rest(22));
 		// The counting toys. Abacus: five little hops, a clack for each, counted.
 		Anim abacus = Anim.of();
-		for (int i = 0; i < 5; i++) abacus.sound(i * 5, SoundEvents.WOOD_HIT, 1.2F + i * 0.1F).key(i * 5 + 2, 0, 0.08F, 0, i % 2 == 0 ? 6 : -6, 0, 0).key(i * 5 + 4, 0, 0, 0);
+		for (int i = 0; i < 5; i++) abacus.sound(i * 5, SoundEvents.WOOD.hitSound().orElseThrow().value(), 1.2F + i * 0.1F).key(i * 5 + 2, 0, 0.08F, 0, i % 2 == 0 ? 6 : -6, 0, 0).key(i * 5 + 4, 0, 0, 0);
 		TOYS.put(Toy.ABACUS, abacus.rest(28));
 		// Dice: up, a tumble over and round, and down with a rattle.
-		TOYS.put(Toy.DICE, Anim.of().sound(0, SoundEvents.WOOD_HIT, 1.5F).key(4, 0, 0.6F, 0, 90, 0, 45).key(8, 0, 0.8F, 0, 200, 0, 120)
-			.key(12, 0, 0.4F, 0, 300, 0, 200).key(15, 0, 0, 0, 360, 0, 360).sound(15, SoundEvents.WOOD_HIT, 1.1F).sound(17, SoundEvents.WOOD_HIT, 1.3F)
+		TOYS.put(Toy.DICE, Anim.of().sound(0, SoundEvents.WOOD.hitSound().orElseThrow().value(), 1.5F).key(4, 0, 0.6F, 0, 90, 0, 45).key(8, 0, 0.8F, 0, 200, 0, 120)
+			.key(12, 0, 0.4F, 0, 300, 0, 200).key(15, 0, 0, 0, 360, 0, 360).sound(15, SoundEvents.WOOD.hitSound().orElseThrow().value(), 1.1F).sound(17, SoundEvents.WOOD.hitSound().orElseThrow().value(), 1.3F)
 			.key(18, 0, 0.08F, 0, 360, 0, 360).key(20, 0, 0, 0, 360, 0, 360).rest(24));
 		// Dominoes: a wobble, a tip and a clatter of clacks, and back.
 		Anim dominoes = Anim.of().key(3, 0, 0, 0, 0, 0, 6).key(6, 0, 0, 0, 0, 0, -6).key(10, 0, 0, 0, 0, 0, 14);
-		for (int i = 0; i < 4; i++) dominoes.sound(10 + i * 2, SoundEvents.WOOD_HIT, 1.0F + i * 0.15F);
+		for (int i = 0; i < 4; i++) dominoes.sound(10 + i * 2, SoundEvents.WOOD.hitSound().orElseThrow().value(), 1.0F + i * 0.15F);
 		TOYS.put(Toy.DOMINOES, dominoes.key(20, 0, 0, 0, 0, 0, 14).key(26, 0, 0, 0, 0, 0, 0).rest(28));
 		// Shape sorter: shakes, a plonk as a shape drops in, and a happy little hop.
 		TOYS.put(Toy.SORTER, Anim.of().key(2, 0, 0, 0, 8, 0, 0).key(4, 0, 0, 0, -8, 0, 0).key(6, 0, 0, 0, 8, 0, 0).key(8, 0, 0, 0, 0, 0, 0)
-			.sound(10, SoundEvents.WOOD_PLACE, 0.9F).squash(12, 1.08F, 0.9F).key(16, 0, 0.25F, 0).sound(16, note(SoundEvents.NOTE_BLOCK_BELL), 1.3F)
+			.sound(10, SoundEvents.WOOD.placeSound().orElseThrow().value(), 0.9F).squash(12, 1.08F, 0.9F).key(16, 0, 0.25F, 0).sound(16, note(SoundEvents.NOTE_BLOCK_BELL), 1.3F)
 			.key(20, 0, 0, 0).rest(24));
 		// Balance scale: rocks one way and the other, balancing, and settles with a ding.
 		Anim scale = Anim.of();
 		for (int i = 0; i < 4; i++) scale.key(3 + i * 6, 0, 0, 0, 0, 0, (i % 2 == 0 ? 8 : -8) * (4 - i) / 4.0F);
 		TOYS.put(Toy.SCALE, scale.key(27, 0, 0, 0, 0, 0, 0).sound(27, note(SoundEvents.NOTE_BLOCK_BELL), 1.5F).rest(30));
 		// The thinking toys. Puzzle pieces: a little jump, a click as they fit, and settle.
-		TOYS.put(Toy.PUZZLE, Anim.of().key(3, 0, 0.2F, 0).key(6, 0, 0, 0).sound(6, SoundEvents.WOOD_PLACE, 1.4F).squash(7, 1.06F, 0.92F)
+		TOYS.put(Toy.PUZZLE, Anim.of().key(3, 0, 0.2F, 0).key(6, 0, 0, 0).sound(6, SoundEvents.WOOD.placeSound().orElseThrow().value(), 1.4F).squash(7, 1.06F, 0.92F)
 			.key(10, 0, 0, 0).sound(10, note(SoundEvents.NOTE_BLOCK_CHIME), 1.5F).rest(14));
 		// Stacking cups: the tower sways and bounces with a clatter of cups, low to high.
 		Anim cups = Anim.of();
-		for (int i = 0; i < 4; i++) cups.sound(i * 4, SoundEvents.WOOD_HIT, 0.9F + i * 0.2F).key(i * 4 + 2, 0, 0.1F, 0, 0, 0, i % 2 == 0 ? 6 : -6);
+		for (int i = 0; i < 4; i++) cups.sound(i * 4, SoundEvents.WOOD.hitSound().orElseThrow().value(), 0.9F + i * 0.2F).key(i * 4 + 2, 0, 0.1F, 0, 0, 0, i % 2 == 0 ? 6 : -6);
 		TOYS.put(Toy.CUPS, cups.key(18, 0, 0, 0, 0, 0, 0).rest(20));
 		// Bead maze: it turns a little one way and back, beads clicking along.
 		Anim maze = Anim.of().key(4, 0, 0, 0, 20, 0, 0).key(12, 0, 0, 0, -20, 0, 0).key(18, 0, 0, 0, 0, 0, 0);
-		for (int i = 0; i < 6; i++) maze.sound(2 + i * 3, SoundEvents.WOOD_HIT, 1.6F + (i % 3) * 0.1F);
+		for (int i = 0; i < 6; i++) maze.sound(2 + i * 3, SoundEvents.WOOD.hitSound().orElseThrow().value(), 1.6F + (i % 3) * 0.1F);
 		TOYS.put(Toy.MAZE, maze.rest(20));
 		// Puzzle cube: a twist, a twist back, a full turn, solved with a ding.
-		TOYS.put(Toy.CUBE, Anim.of().key(4, 0, 0, 0, 90, 0, 0).sound(4, SoundEvents.WOOD_HIT, 1.3F).key(8, 0, 0, 0, 0, 0, 0)
-			.sound(8, SoundEvents.WOOD_HIT, 1.2F).key(14, 0, 0.15F, 0, 360, 0, 0).sound(14, note(SoundEvents.NOTE_BLOCK_BELL), 1.6F)
+		TOYS.put(Toy.CUBE, Anim.of().key(4, 0, 0, 0, 90, 0, 0).sound(4, SoundEvents.WOOD.hitSound().orElseThrow().value(), 1.3F).key(8, 0, 0, 0, 0, 0, 0)
+			.sound(8, SoundEvents.WOOD.hitSound().orElseThrow().value(), 1.2F).key(14, 0, 0.15F, 0, 360, 0, 0).sound(14, note(SoundEvents.NOTE_BLOCK_BELL), 1.6F)
 			.key(17, 0, 0, 0, 360, 0, 0).rest(20));
 		// Toy robot: beeps, a stiff little march on the spot, and a turn.
 		Anim robot = Anim.of();
@@ -175,12 +175,12 @@ public final class Anims {
 			ring.part("ring" + k, 8, bottoms[k], 8)
 				.turn(off, 0, 0, 0, 0, 0, 0).turn(off + 2, 0, up, 0, 0, 0, 0).turn(off + 4, 11, up, 0, 0, 0, 0).turn(off + 6, 11, pile, 0, 0, 0, 0)
 				.turn(on, 11, pile, 0, 0, 0, 0).turn(on + 2, 11, up, 0, 0, 0, 0).turn(on + 4, 0, up, 0, 0, 0, 0).turn(on + 6, 0, 0, 0, 0, 0, 0);
-			ring.sound(off + 6, SoundEvents.WOOD_HIT, 1.3F).sound(on + 6, note(SoundEvents.NOTE_BLOCK_BELL), dings[k]);
+			ring.sound(off + 6, SoundEvents.WOOD.hitSound().orElseThrow().value(), 1.3F).sound(on + 6, note(SoundEvents.NOTE_BLOCK_BELL), dings[k]);
 		}
 		TOYS.put(Toy.RING, ring.key(back + 30, 0, 0, 0).rest(back + 32));
 		// bowling pin: wobbles, tips over with a clatter, and springs back up.
 		TOYS.put(Toy.PIN, Anim.of().key(3, 0, 0, 0, 0, 0, 10).key(6, 0, 0, 0, 0, 0, -10).key(12, 0.2F, 0, 0, 0, 0, 88)
-			.sound(12, SoundEvents.WOOD_HIT, 0.8F).sound(13, SoundEvents.WOOD_HIT, 1.1F).key(20, 0.2F, 0, 0, 0, 0, 88).key(25, 0, 0.15F, 0, 0, 0, -8)
+			.sound(12, SoundEvents.WOOD.hitSound().orElseThrow().value(), 0.8F).sound(13, SoundEvents.WOOD.hitSound().orElseThrow().value(), 1.1F).key(20, 0.2F, 0, 0, 0, 0, 88).key(25, 0, 0.15F, 0, 0, 0, -8)
 			.sound(24, SoundEvents.CHICKEN_EGG, 1.4F).key(28, 0, 0, 0, 0, 0, 4).rest(31));
 		// doll: a little dance, side to side with hops, and a wave.
 		Anim doll = Anim.of().sound(0, note(SoundEvents.NOTE_BLOCK_HARP), 1.2F);
@@ -189,13 +189,13 @@ public final class Anims {
 		TOYS.put(Toy.DOLL, doll.rest(26));
 		// ABC block: tumbles end over end, showing its faces, and lands.
 		Anim block = Anim.of();
-		for (int i = 1; i <= 4; i++) block.key(i * 4, 0, 0.35F * (i % 2), 0, 0, i * 90, 0).sound(i * 4, SoundEvents.WOOD_HIT, 1.2F);
+		for (int i = 1; i <= 4; i++) block.key(i * 4, 0, 0.35F * (i % 2), 0, 0, i * 90, 0).sound(i * 4, SoundEvents.WOOD.hitSound().orElseThrow().value(), 1.2F);
 		TOYS.put(Toy.BLOCK, block.rest(20));
 		// sock puppet: its mouth flaps open and shut as it says its word, bobbing as it talks.
 		Anim sock = Anim.of().pieces("sock").sound(0, SoundEvents.CHICKEN_EGG, 1.7F);
 		sock.part("jaw", 8, 8.4F, 6.5F);
 		for (int i = 0; i < 6; i++) {
-			sock.turn(2 + i * 4, 0, 0, 0, -30, 0, 0).turn(4 + i * 4, 0, 0, 0, 0, 0, 0).sound(2 + i * 4, SoundEvents.WOOL_HIT, 1.4F + (i % 3) * 0.15F);
+			sock.turn(2 + i * 4, 0, 0, 0, -30, 0, 0).turn(4 + i * 4, 0, 0, 0, 0, 0, 0).sound(2 + i * 4, SoundEvents.WOOL.hitSound().orElseThrow().value(), 1.4F + (i % 3) * 0.15F);
 			sock.key(2 + i * 4, 0, 0.06F, 0, 0, 4, 0).key(4 + i * 4, 0, 0, 0);
 		}
 		TOYS.put(Toy.SOCK, sock.rest(28));
@@ -210,7 +210,7 @@ public final class Anims {
 			.puff(10, ParticleTypes.HAPPY_VILLAGER, 3, 1.0F).sound(10, note(SoundEvents.NOTE_BLOCK_CHIME), 1.8F).rest(16));
 		// cap and wig, put down: spin on their stand.
 		for (Toy worn : new Toy[] {Toy.CAP, Toy.WIG}) {
-			Anim spin = Anim.of().sound(0, SoundEvents.WOOL_HIT, 1.4F);
+			Anim spin = Anim.of().sound(0, SoundEvents.WOOL.hitSound().orElseThrow().value(), 1.4F);
 			for (int i = 1; i <= 6; i++) spin.key(i * 3, 0, 0.05F, 0, i * 120, 0, 0);
 			TOYS.put(worn, spin.rest(22));
 		}

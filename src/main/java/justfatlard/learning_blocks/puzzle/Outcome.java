@@ -822,7 +822,7 @@ public sealed interface Outcome {
 		public void run(ServerPlayer player, RoomEffects room) {
 			List<ItemStack> stacks = items.stream().map(id -> new ItemStack(BuiltInRegistries.ITEM.getValue(id))).toList();
 			Holder<SoundEvent> bonk = sound.flatMap(BuiltInRegistries.SOUND_EVENT::get).<Holder<SoundEvent>>map(found -> found)
-				.orElse(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(net.minecraft.sounds.SoundEvents.WOOD_HIT));
+				.orElse(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(net.minecraft.sounds.SoundEvents.WOOD.hitSound().orElseThrow().value()));
 			room.bonk(player, stacks, bonk);
 		}
 	}

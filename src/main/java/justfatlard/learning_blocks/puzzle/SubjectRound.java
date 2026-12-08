@@ -608,7 +608,7 @@ public abstract class SubjectRound {
 		if (at == null) return;
 		Vec3 top = Vec3.atCenterOf(at).add(0, 0.6, 0);
 		level.sendParticles(ParticleTypes.NOTE, top.x, top.y + 0.3, top.z, 3, 0.3, 0.1, 0.3, 1.0);
-		level.playSound(null, at, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.6F, 1.4F);
+		level.playSound(null, at, SoundEvents.WOOD.hitSound().orElseThrow().value(), SoundSource.BLOCKS, 0.6F, 1.4F);
 	}
 
 	void clear() {

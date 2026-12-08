@@ -453,7 +453,7 @@ public final class Dispenser implements RoomEffects {
 						mob.getNavigation().moveTo(wall.x, wall.y, wall.z, 1.4);
 					}
 				});
-				later(player, 40, p -> dizzy(creature, SoundEvents.WOOD_HIT));
+				later(player, 40, p -> dizzy(creature, SoundEvents.WOOD.hitSound().orElseThrow().value()));
 			}
 			case "sneeze" -> later(player, 12, p -> sneeze(creature));
 			case "circle" -> {
@@ -630,7 +630,7 @@ public final class Dispenser implements RoomEffects {
 		}
 		Vec3 centre = Vec3.atCenterOf(at.above());
 		level.sendParticles(ParticleTypes.POOF, centre.x, centre.y, centre.z, 20, 1.0, 0.8, 1.0, 0.02);
-		level.playSound(null, centre.x, centre.y, centre.z, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+		level.playSound(null, centre.x, centre.y, centre.z, SoundEvents.WOOD.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
 		later(player, lasts, p -> {
 			for (BlockPos pos : built) vanishBlock(pos, planks);
 		});

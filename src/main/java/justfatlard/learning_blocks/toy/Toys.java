@@ -14,9 +14,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 /**
  * Toys: one block, {@code toy}, any of the set by its {@code kind}, and an item for each,
  * {@code toy_<name>}. The cap and the wig are worn as well. Their art is made by
@@ -30,7 +30,7 @@ public final class Toys {
 	public static final ToyBlock TOY = new ToyBlock(BlockBehaviour.Properties.of()
 		// Breaks at one punch, like a torch.
 		.instabreak()
-		.sound(SoundType.WOOD)
+		.sound(BlockSoundSets.WOOD)
 		.noOcclusion()
 		.setId(ResourceKey.create(Registries.BLOCK, TOY_ID)));
 

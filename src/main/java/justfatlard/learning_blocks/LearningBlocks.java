@@ -53,11 +53,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 /**
  * Learning Blocks: learning games for young children, in a classroom dimension of their own: Reading, Numbers and Logic.
  *
@@ -82,7 +82,7 @@ public class LearningBlocks implements ModInitializer {
 	 */
 	public static final LetterBlock LETTER = new LetterBlock(BlockBehaviour.Properties.of()
 		.strength(0.2F, 3600000.0F)
-		.sound(SoundType.WOOL)
+		.sound(BlockSoundSets.WOOL)
 		.setId(LETTER_BLOCK_KEY));
 
 	public static final Identifier BOARD_LETTER_ID = id("board_letter");
@@ -90,7 +90,7 @@ public class LearningBlocks implements ModInitializer {
 	/** The letters of the word the board gives, and the gap's underscore: part of the room. */
 	public static final BoardLetterBlock BOARD_LETTER = new BoardLetterBlock(BlockBehaviour.Properties.of()
 		.strength(-1.0F, 3600000.0F)
-		.sound(SoundType.WOOL)
+		.sound(BlockSoundSets.WOOL)
 		.noLootTable()
 		.setId(ResourceKey.create(Registries.BLOCK, BOARD_LETTER_ID)));
 
@@ -102,7 +102,7 @@ public class LearningBlocks implements ModInitializer {
 
 	public static final justfatlard.learning_blocks.numbers.NumberBlock NUMBER = new justfatlard.learning_blocks.numbers.NumberBlock(BlockBehaviour.Properties.of()
 		.strength(0.2F, 3600000.0F)
-		.sound(SoundType.WOOL)
+		.sound(BlockSoundSets.WOOL)
 		.setId(ResourceKey.create(Registries.BLOCK, NUMBER_ID)));
 
 	public static final BlockItem NUMBER_ITEM = new BlockItem(NUMBER, new Item.Properties()
@@ -114,7 +114,7 @@ public class LearningBlocks implements ModInitializer {
 	public static final justfatlard.learning_blocks.plush.PlushBlock PLUSH = new justfatlard.learning_blocks.plush.PlushBlock(BlockBehaviour.Properties.of()
 		// Breaks at one punch, like a torch: a toy is easy to pick back up.
 		.instabreak()
-		.sound(SoundType.WOOL)
+		.sound(BlockSoundSets.WOOL)
 		.noOcclusion()
 		.setId(ResourceKey.create(Registries.BLOCK, PLUSH_ID)));
 

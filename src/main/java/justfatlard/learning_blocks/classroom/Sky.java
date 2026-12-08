@@ -384,12 +384,13 @@ public final class Sky {
 
 	/** Whether the air between these corners is this biome already, in chunks already loaded: a fill would rewrite every one of them to change nothing. */
 	private static boolean painted(ServerLevel level, BlockPos from, BlockPos to, ResourceKey<Biome> biome) {
-		for (int x = net.minecraft.core.QuartPos.fromBlock(from.getX()); x <= net.minecraft.core.QuartPos.fromBlock(to.getX()); x++) {
-			for (int z = net.minecraft.core.QuartPos.fromBlock(from.getZ()); z <= net.minecraft.core.QuartPos.fromBlock(to.getZ()); z++) {
-				var chunk = level.getChunkSource().getChunkNow(net.minecraft.core.QuartPos.toSection(x), net.minecraft.core.QuartPos.toSection(z));
+		// 26.4 keeps a biome per block, not per 4x4x4 cell, so the check walks blocks.
+		for (int x = from.getX(); x <= to.getX(); x++) {
+			for (int z = from.getZ(); z <= to.getZ(); z++) {
+				var chunk = level.getChunkSource().getChunkNow(net.minecraft.core.SectionPos.blockToSectionCoord(x), net.minecraft.core.SectionPos.blockToSectionCoord(z));
 				if (chunk == null) return false;
-				for (int y = net.minecraft.core.QuartPos.fromBlock(from.getY()); y <= net.minecraft.core.QuartPos.fromBlock(to.getY()); y++) {
-					if (!chunk.getNoiseBiome(x, y, z).is(biome)) return false;
+				for (int y = from.getY(); y <= to.getY(); y++) {
+					if (!chunk.getBiome(x, y, z).is(biome)) return false;
 				}
 			}
 		}
