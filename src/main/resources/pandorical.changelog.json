@@ -4,6 +4,9 @@
 		"Press the Learning Blocks button (or /learn) to go in, and walk through the portal to come home with everything you went in with."
 	],
 	"versions": {
+		"0.2.14": [
+			"The letter and number blocks, props, toys and plushies are in the creative Functional Blocks tab: the blocks after the lectern, the props after the decorated pot, the toys and plushies after the copper golem statues."
+		],
 		"0.2.13": [
 			"Toys, plushies and props sit in the middle of their inventory slot and inside it, rather than low or off to one side."
 		],
