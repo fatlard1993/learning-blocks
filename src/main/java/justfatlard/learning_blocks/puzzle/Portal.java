@@ -14,7 +14,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
@@ -125,8 +124,8 @@ final class Portal {
 			Vec3 at = opening().getCenter();
 			level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, at.x, at.y, at.z - 0.5, 40, 0.6, 0.9, 0.3, 0.3);
 			level.sendParticles(ParticleTypes.REVERSE_PORTAL, at.x, at.y, at.z - 0.3, 80, 0.6, 1.0, 0.2, 0.15);
-			level.playSound(null, at.x, at.y, at.z, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 1.0F, 1.2F);
-			level.playSound(null, at.x, at.y, at.z, SoundEvents.PORTAL_TRIGGER, SoundSource.BLOCKS, 0.35F, 1.6F);
+			// Its own chime and whoosh: a beacon's hum or a nether portal's would say one was here.
+			level.playSound(null, at.x, at.y, at.z, justfatlard.learning_blocks.sound.Sounds.composed("fx/portal_open"), SoundSource.BLOCKS, 1.0F, 1.0F);
 		}
 	}
 
@@ -210,7 +209,7 @@ final class Portal {
 				enteredAt.put(id, now);
 				Narrator.note(player, "portal:enter");
 				LearningBlocks.LOGGER.info("[{}] {} walked through the portal home", LearningBlocks.MOD_ID, player.getGameProfile().name());
-				level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PORTAL_TRIGGER, SoundSource.PLAYERS, 0.3F, 1.8F);
+				level.playSound(null, player.getX(), player.getY(), player.getZ(), justfatlard.learning_blocks.sound.Sounds.composed("fx/portal_step"), SoundSource.PLAYERS, 0.6F, 1.0F);
 				Travel.leave(player);
 			}
 			return;

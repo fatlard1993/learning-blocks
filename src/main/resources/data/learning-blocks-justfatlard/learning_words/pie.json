@@ -26,14 +26,14 @@
         "items": [
           "lets-cook-justfatlard:whole_pumpkin_pie"
         ],
-        "sound": "minecraft:entity.slime.squish"
+        "sound": "minecraft:block.slime_block.place"
       },
       {
         "type": "bonk",
         "items": [
           "minecraft:pumpkin_pie"
         ],
-        "sound": "minecraft:entity.slime.squish"
+        "sound": "minecraft:block.slime_block.place"
       }
     ]
   }

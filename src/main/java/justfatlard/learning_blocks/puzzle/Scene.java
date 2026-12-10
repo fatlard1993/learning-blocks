@@ -112,7 +112,7 @@ public record Scene(String line, List<Step> setup, List<Step> solve) {
 	}
 
 	private static boolean known(Optional<Identifier> sound) {
-		return sound.map(BuiltInRegistries.SOUND_EVENT::containsKey).orElse(true);
+		return sound.map(justfatlard.learning_blocks.sound.Sounds::known).orElse(true);
 	}
 
 

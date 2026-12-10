@@ -531,7 +531,7 @@ public final class Dispenser implements RoomEffects {
 		if (!creature.isAlive()) return;
 		Vec3 nose = creature.getEyePosition().add(creature.getLookAngle().scale(0.4));
 		level.sendParticles(ParticleTypes.POOF, nose.x, nose.y, nose.z, 8, 0.1, 0.1, 0.1, 0.02);
-		level.playSound(null, nose.x, nose.y, nose.z, SoundEvents.PANDA_SNEEZE, SoundSource.NEUTRAL, 0.8F, 1.3F);
+		level.playSound(null, nose.x, nose.y, nose.z, justfatlard.learning_blocks.sound.Sounds.composed("fx/sneeze"), SoundSource.NEUTRAL, 0.8F, 1.0F);
 		hop(creature, 0.3);
 	}
 
@@ -578,7 +578,7 @@ public final class Dispenser implements RoomEffects {
 				BlockState now = level.getBlockState(spot);
 				if (now.getBlock() instanceof net.minecraft.world.level.block.LightningRodBlock) level.setBlock(spot, now.setValue(net.minecraft.world.level.block.LightningRodBlock.POWERED, true), FLAGS);
 				level.sendParticles(ParticleTypes.ELECTRIC_SPARK, tip.x, tip.y, tip.z, 40, 0.3, 0.3, 0.3, 0.2);
-				level.playSound(null, tip.x, tip.y, tip.z, SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.BLOCKS, 0.35F, 1.6F);
+				level.playSound(null, tip.x, tip.y, tip.z, justfatlard.learning_blocks.sound.Sounds.composed("fx/zap"), SoundSource.BLOCKS, 0.7F, 1.0F);
 			});
 			if (lasts > 0) later(p, 12 + lasts, q -> vanishBlock(spot, rod));
 		});

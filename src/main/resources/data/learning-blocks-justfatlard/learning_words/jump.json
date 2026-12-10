@@ -21,7 +21,7 @@
         "count": 8,
         "spread": 0.3,
         "at": "player",
-        "sound": "minecraft:entity.goat.long_jump"
+        "sound": "learning-blocks-justfatlard:fx/spring"
       }
     ]
   },

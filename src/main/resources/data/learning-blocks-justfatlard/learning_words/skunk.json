@@ -26,8 +26,7 @@
         "count": 6,
         "spread": 0.4,
         "at": "above",
-        "sound": "minecraft:entity.chicken.egg",
-        "pitch": 1.8
+        "sound": "learning-blocks-justfatlard:fx/plush_pop"
       }
     ]
   },

@@ -12,6 +12,10 @@ import net.minecraft.util.RandomSource;
  * This mod loads, its mixins bind, a world comes up with it installed, and the two things that only
  * exist once a world does are there: the classroom dimension, from the datapack, and the words,
  * from the reload listener, enough of them to make a puzzle.
+ *
+ * <p>At the full level it also checks the room's composed sound effects: each one the code plays is
+ * shipped, each loads on the client as Pandorical's composed sound, and each names only sounds the
+ * game has, since a composed sound naming a missing one plays nothing.
  */
 public final class SmokeTest implements FabricClientGameTest {
 
@@ -47,5 +51,49 @@ public final class SmokeTest implements FabricClientGameTest {
 			}
 			justfatlard.learning_blocks.reward.PrizeConfig.load(server);
 		}));
+		if (Smoke.full()) composedSounds(context);
+	}
+
+	/** The effects the code plays by name (the word files' are checked through EveryWord's usable outcomes). */
+	private static final java.util.List<String> PLAYED = java.util.List.of("fx/squeak", "fx/flutter", "fx/pop", "fx/shiver",
+		"fx/spring", "fx/sneeze", "fx/zap", "fx/dim", "fx/undim", "fx/portal_open", "fx/portal_step");
+
+	private static void composedSounds(ClientGameTestContext context) {
+		java.util.Set<String> shipped = justfatlard.learning_blocks.sound.Sounds.composed();
+		for (String name : PLAYED) {
+			if (!shipped.contains(name)) throw new AssertionError("the code plays " + name + ", which is not a shipped composed sound: " + shipped);
+		}
+		// Pandorical's client classes are not on this test's compile path, so it is asked by name.
+		for (String name : shipped) {
+			var id = justfatlard.learning_blocks.LearningBlocks.id(name);
+			Object composed = context.computeOnClient(client -> call(strands(), null, "composed", id));
+			if (composed == null) throw new AssertionError(name + " was not loaded as a composed sound");
+			java.util.List<?> sounds = (java.util.List<?>) call(composed.getClass(), composed, "sounds");
+			if (sounds.isEmpty()) throw new AssertionError(name + " names no sound at all");
+			for (Object named : sounds) {
+				if (context.computeOnClient(client -> client.getSoundManager().getSoundEvent((net.minecraft.resources.Identifier) named)) == null) {
+					throw new AssertionError(name + " names " + named + ", which the game has no sound for");
+				}
+			}
+		}
+	}
+
+	private static Class<?> strands() {
+		try {
+			return Class.forName("justfatlard.pandorical.client.ambience.Strands");
+		} catch (ClassNotFoundException e) {
+			throw new AssertionError("Pandorical has no Strands to ask for composed sounds", e);
+		}
+	}
+
+	private static Object call(Class<?> type, Object on, String method, Object... args) {
+		try {
+			for (var each : type.getMethods()) {
+				if (each.getName().equals(method) && each.getParameterCount() == args.length) return each.invoke(on, args);
+			}
+		} catch (ReflectiveOperationException e) {
+			throw new AssertionError("could not ask Pandorical's " + type.getSimpleName() + "." + method, e);
+		}
+		throw new AssertionError("Pandorical's " + type.getSimpleName() + " has no " + method);
 	}
 }

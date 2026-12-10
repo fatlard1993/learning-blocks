@@ -1,0 +1,28 @@
+{
+  "sound": "minecraft:block.bubble_column.bubble_pop",
+  "volume": 1.0,
+  "pitch": 0.7,
+  "layers": [
+    {
+      "sound": "minecraft:block.bubble_column.bubble_pop"
+    },
+    {
+      "sound": "minecraft:block.wool.break",
+      "volume": 0.8,
+      "pitch": 1.6
+    },
+    {
+      "sound": "minecraft:item.bundle.drop_contents",
+      "volume": 0.7,
+      "pitch": 1.4,
+      "delay": 3
+    },
+    {
+      "sound": "minecraft:block.amethyst_block.chime",
+      "volume": 0.4,
+      "pitch": 2.1,
+      "delay": 3
+    }
+  ],
+  "subtitle": "subtitles.learning-blocks-justfatlard.fx.burst"
+}

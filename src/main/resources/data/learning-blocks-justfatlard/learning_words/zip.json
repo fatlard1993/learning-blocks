@@ -15,8 +15,7 @@
         "count": 12,
         "spread": 0.3,
         "at": "player",
-        "sound": "minecraft:entity.breeze.jump",
-        "pitch": 1.6
+        "sound": "learning-blocks-justfatlard:fx/spring"
       },
       {
         "type": "push",

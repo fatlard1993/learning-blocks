@@ -21,8 +21,7 @@
         "count": 10,
         "spread": 1.0,
         "at": "above",
-        "sound": "minecraft:entity.chicken.ambient",
-        "pitch": 0.7
+        "sound": "learning-blocks-justfatlard:fx/sunrise"
       }
     ]
   },

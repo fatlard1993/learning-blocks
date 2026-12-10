@@ -42,7 +42,7 @@
         "count": 20,
         "spread": 0.4,
         "at": "player",
-        "sound": "minecraft:entity.breeze.wind_burst"
+        "sound": "learning-blocks-justfatlard:fx/whoosh"
       }
     ]
   },

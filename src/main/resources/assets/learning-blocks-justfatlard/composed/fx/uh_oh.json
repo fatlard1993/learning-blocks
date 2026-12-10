@@ -1,0 +1,28 @@
+{
+  "sound": "minecraft:block.note_block.flute",
+  "volume": 0.4,
+  "pitch": 0.9,
+  "length": 0.3,
+  "release": 0.15,
+  "layers": [
+    {
+      "sound": "minecraft:block.note_block.flute"
+    },
+    {
+      "sound": "minecraft:block.note_block.bass",
+      "volume": 0.5,
+      "pitch": 1.8
+    }
+  ],
+  "pattern": [
+    {
+      "delay": 0
+    },
+    {
+      "delay": 5,
+      "pitch": 0.75,
+      "volume": 0.9
+    }
+  ],
+  "subtitle": "subtitles.learning-blocks-justfatlard.fx.uh_oh"
+}

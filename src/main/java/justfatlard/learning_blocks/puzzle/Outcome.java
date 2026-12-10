@@ -689,7 +689,7 @@ public sealed interface Outcome {
 
 		@Override
 		public boolean usable() {
-			return options() != null && sound.map(BuiltInRegistries.SOUND_EVENT::containsKey).orElse(true);
+			return options() != null && sound.map(justfatlard.learning_blocks.sound.Sounds::known).orElse(true);
 		}
 
 		@Override
@@ -710,10 +710,8 @@ public sealed interface Outcome {
 				default -> player.position().add(0, player.getBbHeight() * 0.6, 0);
 			};
 			level.sendParticles(options, where.x, where.y, where.z, count, spread, spread * 0.6, spread, 0.02);
-			sound.flatMap(BuiltInRegistries.SOUND_EVENT::get).ifPresent(found -> {
-				Holder<SoundEvent> holder = found;
-				level.playSound(null, player.getX(), player.getY(), player.getZ(), holder, SoundSource.PLAYERS, 1.0F, pitch);
-			});
+			sound.flatMap(justfatlard.learning_blocks.sound.Sounds::named).ifPresent(holder ->
+				level.playSound(null, player.getX(), player.getY(), player.getZ(), holder, SoundSource.PLAYERS, 1.0F, pitch));
 		}
 	}
 
@@ -815,13 +813,13 @@ public sealed interface Outcome {
 		@Override
 		public boolean usable() {
 			return items.stream().allMatch(BuiltInRegistries.ITEM::containsKey)
-				&& sound.map(BuiltInRegistries.SOUND_EVENT::containsKey).orElse(true);
+				&& sound.map(justfatlard.learning_blocks.sound.Sounds::known).orElse(true);
 		}
 
 		@Override
 		public void run(ServerPlayer player, RoomEffects room) {
 			List<ItemStack> stacks = items.stream().map(id -> new ItemStack(BuiltInRegistries.ITEM.getValue(id))).toList();
-			Holder<SoundEvent> bonk = sound.flatMap(BuiltInRegistries.SOUND_EVENT::get).<Holder<SoundEvent>>map(found -> found)
+			Holder<SoundEvent> bonk = sound.flatMap(justfatlard.learning_blocks.sound.Sounds::named)
 				.orElse(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(net.minecraft.sounds.SoundEvents.WOOD.hitSound().orElseThrow().value()));
 			room.bonk(player, stacks, bonk);
 		}

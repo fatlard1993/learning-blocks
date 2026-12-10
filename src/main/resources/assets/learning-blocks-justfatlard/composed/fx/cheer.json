@@ -1,0 +1,37 @@
+{
+  "sound": "minecraft:block.note_block.harp",
+  "volume": 0.45,
+  "pitch": 1.0,
+  "treble": 0.6,
+  "layers": [
+    {
+      "sound": "minecraft:block.note_block.harp"
+    },
+    {
+      "sound": "minecraft:block.note_block.chime",
+      "volume": 0.35,
+      "pitch": 1.0
+    }
+  ],
+  "pattern": [
+    {
+      "delay": 0,
+      "volume": 0.8
+    },
+    {
+      "delay": 3,
+      "pitch": 1.26,
+      "volume": 0.85
+    },
+    {
+      "delay": 6,
+      "pitch": 1.5,
+      "volume": 0.9
+    },
+    {
+      "delay": 10,
+      "pitch": 2.0
+    }
+  ],
+  "subtitle": "subtitles.learning-blocks-justfatlard.fx.cheer"
+}

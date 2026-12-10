@@ -22,7 +22,7 @@
         "count": 8,
         "spread": 0.3,
         "at": "player",
-        "sound": "minecraft:entity.slime.squish_small",
+        "sound": "minecraft:block.slime_block.fall",
         "pitch": 1.6
       }
     ]
@@ -32,6 +32,6 @@
     "items": [
       "poopsmith:poop"
     ],
-    "sound": "minecraft:entity.slime.squish"
+    "sound": "minecraft:block.slime_block.place"
   }
 }

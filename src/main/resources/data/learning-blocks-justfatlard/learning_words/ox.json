@@ -24,8 +24,8 @@
         "count": 6,
         "spread": 0.4,
         "at": "above",
-        "sound": "minecraft:entity.chicken.egg",
-        "pitch": 1.8
+        "sound": "minecraft:entity.cow.ambient",
+        "pitch": 0.8
       }
     ]
   },

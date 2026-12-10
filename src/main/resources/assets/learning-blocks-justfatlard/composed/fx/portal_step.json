@@ -1,0 +1,18 @@
+{
+  "sound": "minecraft:item.armor.equip_elytra",
+  "volume": 0.7,
+  "pitch": 0.8,
+  "release": 0.4,
+  "layers": [
+    {
+      "sound": "minecraft:item.armor.equip_elytra"
+    },
+    {
+      "sound": "minecraft:block.amethyst_block.chime",
+      "volume": 0.4,
+      "pitch": 1.6,
+      "delay": 2
+    }
+  ],
+  "subtitle": "subtitles.learning-blocks-justfatlard.fx.portal_step"
+}

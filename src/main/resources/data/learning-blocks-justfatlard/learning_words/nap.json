@@ -41,8 +41,7 @@
         "count": 6,
         "spread": 0.2,
         "at": "face",
-        "sound": "minecraft:entity.fox.sleep",
-        "pitch": 0.6
+        "sound": "learning-blocks-justfatlard:fx/snore"
       },
       {
         "type": "push",

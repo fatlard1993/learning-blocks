@@ -1,0 +1,22 @@
+{
+  "sound": "minecraft:block.bubble_column.bubble_pop",
+  "volume": 0.9,
+  "pitch": 1.6,
+  "layers": [
+    {
+      "sound": "minecraft:block.bubble_column.bubble_pop"
+    },
+    {
+      "sound": "minecraft:block.wool.place",
+      "volume": 0.6,
+      "pitch": 0.8
+    },
+    {
+      "sound": "minecraft:block.amethyst_block.chime",
+      "volume": 0.35,
+      "pitch": 0.95,
+      "delay": 2
+    }
+  ],
+  "subtitle": "subtitles.learning-blocks-justfatlard.fx.plush_pop"
+}

@@ -18,7 +18,7 @@ public enum Toy implements StringRepresentable {
 	PUZZLE(Sound.CLACK), CUPS(Sound.CLACK), MAZE(Sound.CLACK), CUBE(Sound.CLACK), ROBOT(Sound.DING);
 
 	public enum Sound {
-		SQUEAK(SoundEvents.CHICKEN_EGG, 1.9F), TOOT(SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), 1.6F),
+		SQUEAK(justfatlard.learning_blocks.sound.Sounds.composed("fx/squeak"), 1.0F), TOOT(SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), 1.6F),
 		DING(SoundEvents.NOTE_BLOCK_BELL.value(), 1.4F),
 		CLACK(SoundEvents.NOTE_BLOCK_BASEDRUM.value(), 1.6F), DRUM(SoundEvents.NOTE_BLOCK_BASEDRUM.value(), 1.0F),
 		FLUTTER(SoundEvents.WOOL.placeSound().orElseThrow().value(), 1.4F), WHIRR(SoundEvents.NOTE_BLOCK_CHIME.value(), 1.6F),

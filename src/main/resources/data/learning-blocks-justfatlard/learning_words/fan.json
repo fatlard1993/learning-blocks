@@ -23,7 +23,7 @@
         "count": 4,
         "spread": 0.8,
         "at": "player",
-        "sound": "minecraft:entity.wind_charge.wind_burst"
+        "sound": "learning-blocks-justfatlard:fx/whoosh"
       },
       {
         "type": "push",
@@ -41,7 +41,7 @@
         "count": 8,
         "spread": 1.2,
         "at": "player",
-        "sound": "minecraft:entity.wind_charge.wind_burst"
+        "sound": "learning-blocks-justfatlard:fx/whoosh"
       },
       {
         "type": "push",
@@ -86,7 +86,7 @@
         "particle": "minecraft:gust",
         "count": 3,
         "spread": 0.3,
-        "sound": "minecraft:entity.wind_charge.wind_burst"
+        "sound": "learning-blocks-justfatlard:fx/whoosh"
       },
       {
         "type": "burst",

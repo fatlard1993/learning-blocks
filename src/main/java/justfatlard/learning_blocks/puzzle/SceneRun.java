@@ -396,7 +396,7 @@ public final class SceneRun {
 		PandoricalApi.hud().show(player, overlay.build());
 		dimmed = true;
 		everDimmed = true;
-		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 0.4F, 1.4F);
+		level.playSound(null, player.getX(), player.getY(), player.getZ(), justfatlard.learning_blocks.sound.Sounds.composed("fx/dim"), SoundSource.PLAYERS, 0.8F, 1.0F);
 	}
 
 	private void undim(@Nullable ServerPlayer player) {
@@ -404,7 +404,7 @@ public final class SceneRun {
 		dimmed = false;
 		if (player == null) return;
 		PandoricalApi.hud().hide(player, DIM_OVERLAY);
-		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 0.4F, 1.6F);
+		level.playSound(null, player.getX(), player.getY(), player.getZ(), justfatlard.learning_blocks.sound.Sounds.composed("fx/undim"), SoundSource.PLAYERS, 0.8F, 1.0F);
 	}
 
 
@@ -449,7 +449,7 @@ public final class SceneRun {
 				if (options != null) level.sendParticles(options, at.x, at.y, at.z, ambient.count(), spread, ambient.at().equals("over") ? 0.08 : spread * 0.5, spread, 0.0);
 			}
 			if (ambient.sound().isPresent() && ticks % ambient.soundEvery() == 5) {
-				BuiltInRegistries.SOUND_EVENT.get(ambient.sound().get()).ifPresent(sound -> {
+				justfatlard.learning_blocks.sound.Sounds.named(ambient.sound().get()).ifPresent(sound -> {
 					Vec3 at = base();
 					level.playSound(null, at.x, at.y, at.z, sound, SoundSource.NEUTRAL, 0.6F, ambient.pitch());
 				});
@@ -544,7 +544,7 @@ public final class SceneRun {
 				ParticleOptions options = Outcome.particleOf(burst.particle());
 				Vec3 at = where("body");
 				if (options != null) level.sendParticles(options, at.x, at.y, at.z, burst.count(), burst.spread(), burst.spread(), burst.spread(), 0.05);
-				burst.sound().flatMap(BuiltInRegistries.SOUND_EVENT::get).ifPresent(sound ->
+				burst.sound().flatMap(justfatlard.learning_blocks.sound.Sounds::named).ifPresent(sound ->
 					level.playSound(null, at.x, at.y, at.z, sound, SoundSource.NEUTRAL, 1.0F, burst.pitch()));
 			}
 			case Scene.Bubble bubble -> bubble(bubble);
@@ -653,7 +653,7 @@ public final class SceneRun {
 					if (who != null) {
 						Vec3 home = homes.get(who);
 						acts.put(who, "still");
-						level.playSound(null, at.x, at.y, at.z, SoundEvents.CHICKEN_EGG, SoundSource.NEUTRAL, 1.0F, 0.8F);
+						level.playSound(null, at.x, at.y, at.z, justfatlard.learning_blocks.sound.Sounds.composed("fx/pop"), SoundSource.NEUTRAL, 1.0F, 0.8F);
 						for (int i = 1; i <= 10; i++) {
 							double y = home.y - 0.9 + 0.9 * i / 10.0 + Math.sin(Math.PI * i / 10.0) * 0.5;
 							room.later(p, i, q -> who.snapTo(home.x, y, home.z, who.getYRot(), 0.0F));

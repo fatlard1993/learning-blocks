@@ -15,8 +15,7 @@
         "count": 8,
         "spread": 0.5,
         "at": "above",
-        "sound": "minecraft:entity.villager.celebrate",
-        "pitch": 1.6
+        "sound": "learning-blocks-justfatlard:fx/cheer"
       },
       {
         "type": "creatures_do",

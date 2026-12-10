@@ -145,8 +145,8 @@ public final class Anims {
 		TOYS.put(Toy.ROBOT, robot.key(24, 0, 0, 0, 180, 0, 0).key(30, 0, 0, 0, 360, 0, 0).sound(30, note(SoundEvents.NOTE_BLOCK_BIT), 1.8F).rest(32));
 		// kite: it lifts off its reel and flies up and back on its string, the sail fluttering and
 		// the tail waving under it, and settles back onto the reel.
-		Anim kite = Anim.of().pieces("kite").sound(0, SoundEvents.PHANTOM_FLAP, 1.6F).sound(16, SoundEvents.PHANTOM_FLAP, 1.8F)
-			.sound(30, SoundEvents.PHANTOM_FLAP, 1.7F);
+		Anim kite = Anim.of().pieces("kite").sound(0, justfatlard.learning_blocks.sound.Sounds.composed("fx/flutter"), 1.0F).sound(16, justfatlard.learning_blocks.sound.Sounds.composed("fx/flutter"), 1.1F)
+			.sound(30, justfatlard.learning_blocks.sound.Sounds.composed("fx/flutter"), 1.05F);
 		float upY = 18, backZ = 6;
 		kite.part("sail", 8, 9, 8.6F).turn(10, 0, upY, backZ, 0, 0, 0);
 		for (int i = 0; i < 7; i++) kite.turn(14 + i * 4, 0, upY, backZ, 0, 0, i % 2 == 0 ? 8 : -8);
@@ -181,7 +181,7 @@ public final class Anims {
 		// bowling pin: wobbles, tips over with a clatter, and springs back up.
 		TOYS.put(Toy.PIN, Anim.of().key(3, 0, 0, 0, 0, 0, 10).key(6, 0, 0, 0, 0, 0, -10).key(12, 0.2F, 0, 0, 0, 0, 88)
 			.sound(12, SoundEvents.WOOD.hitSound().orElseThrow().value(), 0.8F).sound(13, SoundEvents.WOOD.hitSound().orElseThrow().value(), 1.1F).key(20, 0.2F, 0, 0, 0, 0, 88).key(25, 0, 0.15F, 0, 0, 0, -8)
-			.sound(24, SoundEvents.CHICKEN_EGG, 1.4F).key(28, 0, 0, 0, 0, 0, 4).rest(31));
+			.sound(24, justfatlard.learning_blocks.sound.Sounds.composed("fx/pop"), 1.0F).key(28, 0, 0, 0, 0, 0, 4).rest(31));
 		// doll: a little dance, side to side with hops, and a wave.
 		Anim doll = Anim.of().sound(0, note(SoundEvents.NOTE_BLOCK_HARP), 1.2F);
 		for (int i = 0; i < 4; i++) doll.key(3 + i * 5, 0, 0.15F, 0, i % 2 == 0 ? 30 : -30, 0, i % 2 == 0 ? 6 : -6).key(5 + i * 5, 0, 0, 0, 0, 0, 0)
@@ -192,7 +192,7 @@ public final class Anims {
 		for (int i = 1; i <= 4; i++) block.key(i * 4, 0, 0.35F * (i % 2), 0, 0, i * 90, 0).sound(i * 4, SoundEvents.WOOD.hitSound().orElseThrow().value(), 1.2F);
 		TOYS.put(Toy.BLOCK, block.rest(20));
 		// sock puppet: its mouth flaps open and shut as it says its word, bobbing as it talks.
-		Anim sock = Anim.of().pieces("sock").sound(0, SoundEvents.CHICKEN_EGG, 1.7F);
+		Anim sock = Anim.of().pieces("sock").sound(0, justfatlard.learning_blocks.sound.Sounds.composed("fx/squeak"), 1.0F);
 		sock.part("jaw", 8, 8.4F, 6.5F);
 		for (int i = 0; i < 6; i++) {
 			sock.turn(2 + i * 4, 0, 0, 0, -30, 0, 0).turn(4 + i * 4, 0, 0, 0, 0, 0, 0).sound(2 + i * 4, SoundEvents.WOOL.hitSound().orElseThrow().value(), 1.4F + (i % 3) * 0.15F);

@@ -14,7 +14,7 @@
     "items": [
       "minecraft:bread"
     ],
-    "sound": "minecraft:entity.slime.squish_small"
+    "sound": "minecraft:block.slime_block.fall"
   },
   "scene": {
     "line": "Somebody's tummy is rumbling!",
@@ -39,8 +39,7 @@
         "count": 3,
         "spread": 0.2,
         "every": 15,
-        "sound": "minecraft:entity.cat.purr",
-        "pitch": 0.5,
+        "sound": "learning-blocks-justfatlard:fx/rumble",
         "sound_every": 30
       }
     ],

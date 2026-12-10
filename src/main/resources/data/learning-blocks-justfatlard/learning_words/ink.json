@@ -14,7 +14,7 @@
         "count": 20,
         "spread": 0.3,
         "at": "face",
-        "sound": "minecraft:entity.squid.squirt"
+        "sound": "minecraft:item.ink_sac.use"
       },
       {
         "type": "give_item",

@@ -1,0 +1,33 @@
+{
+  "sound": "minecraft:block.bubble_column.bubble_pop",
+  "volume": 0.7,
+  "pitch": 0.45,
+  "bass": 1.0,
+  "treble": 0.4,
+  "layers": [
+    {
+      "sound": "minecraft:block.bubble_column.bubble_pop"
+    },
+    {
+      "sound": "minecraft:block.honey_block.slide",
+      "volume": 0.5,
+      "pitch": 0.75
+    }
+  ],
+  "pattern": [
+    {
+      "delay": 0
+    },
+    {
+      "delay": 4,
+      "pitch": 0.9,
+      "volume": 0.8
+    },
+    {
+      "delay": 9,
+      "pitch": 1.1,
+      "volume": 0.6
+    }
+  ],
+  "subtitle": "subtitles.learning-blocks-justfatlard.fx.rumble"
+}

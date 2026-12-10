@@ -35,7 +35,6 @@
     "count": 30,
     "spread": 0.6,
     "at": "player",
-    "sound": "minecraft:entity.player.hurt_freeze",
-    "pitch": 1.3
+    "sound": "learning-blocks-justfatlard:fx/shiver"
   }
 }

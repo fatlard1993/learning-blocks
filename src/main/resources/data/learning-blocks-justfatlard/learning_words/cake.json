@@ -33,6 +33,6 @@
     "items": [
       "minecraft:cake"
     ],
-    "sound": "minecraft:entity.slime.squish"
+    "sound": "minecraft:block.slime_block.place"
   }
 }

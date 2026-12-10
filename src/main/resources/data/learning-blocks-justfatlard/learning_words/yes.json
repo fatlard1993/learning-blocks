@@ -12,8 +12,7 @@
     "count": 20,
     "spread": 0.6,
     "at": "above",
-    "sound": "minecraft:entity.villager.yes",
-    "pitch": 1.2
+    "sound": "learning-blocks-justfatlard:fx/yes"
   },
   "wrong": {
     "type": "particles",
@@ -21,7 +20,6 @@
     "count": 6,
     "spread": 0.4,
     "at": "above",
-    "sound": "minecraft:entity.villager.ambient",
-    "pitch": 1.4
+    "sound": "learning-blocks-justfatlard:fx/huh"
   }
 }

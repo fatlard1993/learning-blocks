@@ -64,6 +64,6 @@
       "minecraft:bone",
       "minecraft:bone"
     ],
-    "sound": "minecraft:entity.skeleton.step"
+    "sound": "minecraft:block.bone_block.hit"
   }
 }

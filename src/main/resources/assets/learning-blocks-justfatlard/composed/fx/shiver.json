@@ -1,0 +1,44 @@
+{
+  "sound": "minecraft:block.note_block.hat",
+  "volume": 0.4,
+  "pitch": 1.8,
+  "layers": [
+    {
+      "sound": "minecraft:block.note_block.hat"
+    },
+    {
+      "sound": "minecraft:block.powder_snow.step",
+      "volume": 0.6,
+      "pitch": 1.5
+    }
+  ],
+  "pattern": [
+    {
+      "delay": 0
+    },
+    {
+      "delay": 1,
+      "pitch": 1.1,
+      "volume": 0.9
+    },
+    {
+      "delay": 2,
+      "volume": 0.8
+    },
+    {
+      "delay": 3,
+      "pitch": 1.1,
+      "volume": 0.65
+    },
+    {
+      "delay": 4,
+      "volume": 0.5
+    },
+    {
+      "delay": 5,
+      "pitch": 1.1,
+      "volume": 0.35
+    }
+  ],
+  "subtitle": "subtitles.learning-blocks-justfatlard.fx.shiver"
+}

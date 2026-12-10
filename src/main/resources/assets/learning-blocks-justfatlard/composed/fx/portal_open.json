@@ -1,0 +1,46 @@
+{
+  "sound": "minecraft:block.amethyst_block.chime",
+  "volume": 0.8,
+  "pitch": 1.0,
+  "layers": [
+    {
+      "sound": "minecraft:block.amethyst_block.chime"
+    },
+    {
+      "sound": "minecraft:block.note_block.chime",
+      "volume": 0.4,
+      "pitch": 1.0
+    },
+    {
+      "sound": "minecraft:item.armor.equip_elytra",
+      "volume": 0.6,
+      "pitch": 0.7,
+      "attack": 0.2,
+      "release": 0.4
+    }
+  ],
+  "pattern": [
+    {
+      "delay": 0,
+      "volume": 0.7
+    },
+    {
+      "delay": 3,
+      "pitch": 1.12
+    },
+    {
+      "delay": 6,
+      "pitch": 1.26
+    },
+    {
+      "delay": 9,
+      "pitch": 1.5
+    },
+    {
+      "delay": 13,
+      "pitch": 2.0,
+      "volume": 0.8
+    }
+  ],
+  "subtitle": "subtitles.learning-blocks-justfatlard.fx.portal_open"
+}

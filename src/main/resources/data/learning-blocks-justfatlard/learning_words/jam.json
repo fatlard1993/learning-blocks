@@ -19,7 +19,7 @@
     "count": 30,
     "spread": 0.25,
     "at": "face",
-    "sound": "minecraft:entity.slime.squish_small"
+    "sound": "minecraft:block.slime_block.fall"
   },
   "icon": "minecraft:honey_bottle"
 }

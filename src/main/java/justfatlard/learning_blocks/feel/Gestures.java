@@ -160,7 +160,7 @@ public final class Gestures {
 			}
 			case STOMP -> level.sendParticles(ParticleTypes.ANGRY_VILLAGER, head.x, head.y, head.z, 2, 0.2, 0.1, 0.2, 0.0);
 			case DANCE -> level.sendParticles(ParticleTypes.NOTE, head.x, head.y + 0.3, head.z, 0, 0.3, 0, 0, 1.0);
-			case SHIVER -> sound(who, SoundEvents.PLAYER_HURT_FREEZE, 1.4F);
+			case SHIVER -> sound(who, justfatlard.learning_blocks.sound.Sounds.composed("fx/shiver"), 1.0F);
 			default -> { }
 		}
 	}
@@ -266,7 +266,7 @@ public final class Gestures {
 					}
 				}
 				case JUMP -> {
-					if (t == 9 || t == 19) sound(who, SoundEvents.SLIME_JUMP_SMALL, 1.4F);
+					if (t == 9 || t == 19) sound(who, justfatlard.learning_blocks.sound.Sounds.composed("fx/spring"), 1.0F);
 				}
 				case HIDE -> {
 					if (t == 28) sound(who, SoundEvents.AZALEA_LEAVES.stepSound().orElseThrow().value(), 1.2F);

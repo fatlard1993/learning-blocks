@@ -1,0 +1,38 @@
+{
+  "sound": "minecraft:block.note_block.bell",
+  "volume": 0.35,
+  "pitch": 0.75,
+  "attack": 0.1,
+  "release": 1.0,
+  "layers": [
+    {
+      "sound": "minecraft:block.note_block.bell"
+    },
+    {
+      "sound": "minecraft:block.amethyst_block.chime",
+      "volume": 0.5,
+      "pitch": 1.0
+    }
+  ],
+  "pattern": [
+    {
+      "delay": 0,
+      "volume": 0.7
+    },
+    {
+      "delay": 4,
+      "pitch": 1.26,
+      "volume": 0.8
+    },
+    {
+      "delay": 8,
+      "pitch": 1.5,
+      "volume": 0.9
+    },
+    {
+      "delay": 12,
+      "pitch": 2.0
+    }
+  ],
+  "subtitle": "subtitles.learning-blocks-justfatlard.fx.sunrise"
+}

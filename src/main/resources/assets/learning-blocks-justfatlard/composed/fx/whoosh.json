@@ -1,0 +1,19 @@
+{
+  "sound": "minecraft:item.armor.equip_elytra",
+  "volume": 0.8,
+  "pitch": 0.6,
+  "attack": 0.1,
+  "release": 0.5,
+  "treble": 0.5,
+  "layers": [
+    {
+      "sound": "minecraft:item.armor.equip_elytra"
+    },
+    {
+      "sound": "minecraft:entity.player.attack.sweep",
+      "volume": 0.35,
+      "pitch": 0.7
+    }
+  ],
+  "subtitle": "subtitles.learning-blocks-justfatlard.fx.whoosh"
+}

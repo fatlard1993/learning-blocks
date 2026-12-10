@@ -36,7 +36,6 @@
     "count": 40,
     "spread": 0.2,
     "at": "face",
-    "sound": "minecraft:block.beacon.activate",
-    "pitch": 1.6
+    "sound": "learning-blocks-justfatlard:fx/sunrise"
   }
 }

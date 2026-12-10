@@ -26,7 +26,7 @@
         "count": 10,
         "spread": 0.4,
         "at": "player",
-        "sound": "minecraft:entity.slime.jump",
+        "sound": "minecraft:block.slime_block.place",
         "pitch": 1.4
       },
       {

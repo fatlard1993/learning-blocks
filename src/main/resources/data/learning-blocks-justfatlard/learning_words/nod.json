@@ -18,7 +18,6 @@
     "count": 8,
     "spread": 0.4,
     "at": "above",
-    "sound": "minecraft:entity.villager.yes",
-    "pitch": 1.4
+    "sound": "learning-blocks-justfatlard:fx/yes"
   }
 }

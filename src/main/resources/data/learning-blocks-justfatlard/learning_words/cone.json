@@ -25,6 +25,6 @@
     "items": [
       "lets-cook-justfatlard:ice_cream"
     ],
-    "sound": "minecraft:entity.slime.squish"
+    "sound": "minecraft:block.slime_block.place"
   }
 }

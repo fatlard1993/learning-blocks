@@ -59,6 +59,10 @@ public final class Sounds {
 
 	private static Set<String> recorded = Set.of();
 
+	private static final String COMPOSED_DIR = "assets/" + LearningBlocks.MOD_ID + "/composed";
+	/** The mod's composed sounds, by path ({@code fx/pop}): made on a Pandorical client from the game's own. */
+	private static Set<String> composed = Set.of();
+
 	/**
 	 * Find the recordings, and write and register the {@code sounds.json} that names them. Call
 	 * after {@code registerModAssets}, so a generated file is never mistaken for a shipped one.
@@ -91,6 +95,22 @@ public final class Sounds {
 			}
 		}
 
+		Set<String> made = new TreeSet<>();
+		for (Path root : mod.getRootPaths()) {
+			Path dir = root.resolve(COMPOSED_DIR);
+			if (!Files.isDirectory(dir)) continue;
+			try (Stream<Path> walk = Files.walk(dir)) {
+				walk.filter(Files::isRegularFile)
+					.map(file -> dir.relativize(file).toString().replace('\\', '/'))
+					.filter(path -> path.endsWith(".json"))
+					.map(path -> path.substring(0, path.length() - ".json".length()))
+					.forEach(made::add);
+			} catch (IOException e) {
+				LearningBlocks.LOGGER.warn("[{}] Could not look through {}: {}", LearningBlocks.MOD_ID, COMPOSED_DIR, e.getMessage());
+			}
+		}
+		composed = Set.copyOf(made);
+
 		if (shipped != null) {
 			recorded = Set.copyOf(shipped.keySet());
 		} else if (!found.isEmpty()) {
@@ -106,7 +126,7 @@ public final class Sounds {
 			recorded = Set.copyOf(found);
 		}
 		findVariants();
-		LearningBlocks.LOGGER.info("[{}] {} recorded sounds; everything else plays a placeholder", LearningBlocks.MOD_ID, recorded.size());
+		LearningBlocks.LOGGER.info("[{}] {} recorded sounds, {} composed; everything else plays a placeholder", LearningBlocks.MOD_ID, recorded.size(), composed.size());
 	}
 
 	private static final java.util.regex.Pattern VARIANT = java.util.regex.Pattern.compile("^(phrase/.+)_v(\\d+)$");
@@ -174,6 +194,38 @@ public final class Sounds {
 
 	public static boolean isRecorded(String key) {
 		return recorded.contains(key);
+	}
+
+	public static Set<String> composed() {
+		return composed;
+	}
+
+	/**
+	 * One of the mod's composed sounds ({@code assets/learning-blocks-justfatlard/composed/<name>.json}),
+	 * as a sound to play: a Pandorical client makes it from the game's own sounds, any other hears
+	 * nothing. The room's sound effects are these wherever a borrowed vanilla sound would claim
+	 * something that isn't there (a chicken laying, a beacon, a portal, a villager who isn't in the room).
+	 */
+	public static SoundEvent composed(String name) {
+		return SoundEvent.createVariableRangeEvent(LearningBlocks.id(name));
+	}
+
+	/**
+	 * A sound a word's data names: one of the game's, or one of this mod's own, composed ({@code
+	 * learning-blocks-justfatlard:fx/pop}) or recorded ({@code learning-blocks-justfatlard:sfx/plush_squish}).
+	 * Empty for anything else, which makes the word unusable.
+	 */
+	public static java.util.Optional<Holder<SoundEvent>> named(net.minecraft.resources.Identifier id) {
+		var vanilla = BuiltInRegistries.SOUND_EVENT.get(id);
+		if (vanilla.isPresent()) return vanilla.map(found -> found);
+		if (id.getNamespace().equals(LearningBlocks.MOD_ID) && (composed.contains(id.getPath()) || isRecorded(id.getPath()))) {
+			return java.util.Optional.of(Holder.direct(SoundEvent.createVariableRangeEvent(id)));
+		}
+		return java.util.Optional.empty();
+	}
+
+	public static boolean known(net.minecraft.resources.Identifier id) {
+		return named(id).isPresent();
 	}
 
 	public static void phoneme(ServerPlayer player, String grapheme) {

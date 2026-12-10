@@ -1,0 +1,27 @@
+{
+  "sound": "minecraft:block.note_block.chime",
+  "volume": 0.35,
+  "pitch": 0.75,
+  "treble": 0.6,
+  "release": 0.4,
+  "pattern": [
+    {
+      "delay": 0,
+      "volume": 0.7
+    },
+    {
+      "delay": 2,
+      "pitch": 1.26,
+      "volume": 0.85
+    },
+    {
+      "delay": 4,
+      "pitch": 1.5
+    },
+    {
+      "delay": 6,
+      "pitch": 2.0
+    }
+  ],
+  "subtitle": "subtitles.learning-blocks-justfatlard.fx.undim"
+}

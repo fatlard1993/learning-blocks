@@ -15,6 +15,6 @@
     "items": [
       "minecraft:slime_ball"
     ],
-    "sound": "minecraft:entity.slime.squish"
+    "sound": "minecraft:block.slime_block.place"
   }
 }

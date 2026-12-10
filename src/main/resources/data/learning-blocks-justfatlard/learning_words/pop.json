@@ -49,8 +49,7 @@
         },
         "count": 40,
         "spread": 0.8,
-        "sound": "minecraft:entity.firework_rocket.blast",
-        "pitch": 1.2
+        "sound": "learning-blocks-justfatlard:fx/burst"
       },
       {
         "type": "burst",

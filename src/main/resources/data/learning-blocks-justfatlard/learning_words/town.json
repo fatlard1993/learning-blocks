@@ -20,8 +20,7 @@
         "count": 10,
         "spread": 0.6,
         "at": "above",
-        "sound": "minecraft:block.bell.use",
-        "pitch": 1.2
+        "sound": "learning-blocks-justfatlard:fx/cheer"
       }
     ]
   },
