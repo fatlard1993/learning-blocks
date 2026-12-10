@@ -14,7 +14,7 @@ Children get in from the action menu: press **J** (Pandorical's "Open action men
 
 Each child gets a small room of their own with a green chalkboard, open to the sky, far from everyone else's. Nothing in it can get hurt and nobody gets hungry. The only blocks that break are letter tiles, and nothing a word puts in the room can be opened, slept in or taken. Step off the edge and you're back on the floor.
 
-Your things, experience, game mode and potion effects are put aside on the way in and handed back on the way out, exactly as they were. Nothing from the classroom comes home except prizes.
+Your things (what's on the pointer and in the crafting grid too), the slots other mods add to the inventory (Map Plus Plus's map and compass), experience, game mode and potion effects are put aside on the way in and handed back on the way out, exactly as they were. Nothing from the classroom comes home except prizes.
 
 To go home, walk into the portal behind you, or press **Go home** on the action menu (`/learn leave`). While a child still has lessons to do, the portal is dark with the number left over it; when the last is done it lights up. `/tp` won't take anybody into or out of the classroom; it is refused and names the right command.
 

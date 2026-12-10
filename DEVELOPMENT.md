@@ -79,6 +79,7 @@ The test mod's `TestDefaults` starts new readers on words, and `TestClientDefaul
 | `LogicCourseTest` | The Logic course: bands, gates, review and the parent view. |
 | `Tending` | Milestones across subjects, stuck rounds, join requests, /learn give, plots, and a relog through the real disconnect handler. |
 | `TeleportGuard` | Another mod's teleport neither takes a child out of the classroom nor brings anyone in. |
+| `PocketsAside` | Another mod's added inventory slot, the pointer and the crafting grid go aside at the classroom door and come home. |
 | `ClickReach` | Animals, pens, tiles and pictures clicked by the client from where the child stands: reach and box sizes as a child gets them. |
 | `MissingTile` | A tile knocked loose goes into the hand, and one left out of hand goes back to the floor. |
 | `Pointing` | The reader whose turn it isn't points: a puff where they click, rate-limited, and nothing in the round changes. |
@@ -300,7 +301,7 @@ A word's optional `scene` (`puzzle/Scene.java`) is its setup and solve steps. `R
 
 ## Getting in and out
 
-One way in (`Travel.enter`) and one way out (`Travel.leave`); the command and the portal both use them. The `Visit` attachment on the player - persistent, copied on death - holds home, the pack slot by slot, experience, game mode and effects, and is written before anything is taken. The backstops:
+One way in (`Travel.enter`) and one way out (`Travel.leave`); the command and the portal both use them. The `Visit` attachment on the player - persistent, copied on death - holds home and a Pandorical `Pack` (the inventory slot by slot, pointer and crafting grid, other mods' added slots, experience, effects, vitals and game mode), saved under the field names it always had (`kit`, `experience`, ...), written in the tick the pack is taken. The backstops:
 
 - **Login**: logged out inside with a visit, they carry on in a fresh room; with a visit but somewhere else, they get their things back where they stand; inside with no visit, they go to spawn.
 - **Respawn**: a death inside ends the visit at the respawn.

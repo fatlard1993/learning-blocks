@@ -1,91 +1,46 @@
 package justfatlard.learning_blocks.classroom;
 
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import justfatlard.learning_blocks.LearningBlocks;
+import justfatlard.pandorical.api.Home;
+import justfatlard.pandorical.api.Pack;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.minecraft.network.protocol.game.ClientboundSetExperiencePacket;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.GameType;
-import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
 /**
  * A child's time in the classroom, kept on the player: where they came from, and everything that
- * was set aside on the way in so it could be handed back on the way out.
+ * was set aside on the way in so it could be handed back on the way out, as a Pandorical
+ * {@link Pack}: the pack, the pointer and the little crafting grid, the slots other mods add,
+ * experience, effects, health and hunger, and the game mode.
  *
  * <p>On the player, persistent and carried through deaths, because the pack and its stash must
  * never disagree: the player's own save holds both, written together, so a crash between the two
- * doors can lose neither and double neither. It is written before anything is taken, so a visit
- * that exists is always a visit with somewhere to put things back from.
+ * doors can lose neither and double neither.
  *
- * <p>Effects are part of it: a child who went in with a potion running comes out with it still
- * running.
+ * <p>Saved with the field names this mod always used ({@code kit}, {@code experience},
+ * {@code game_mode}, {@code effects}, {@code vitals}), which the pack reads, so a visit begun before
+ * the pack moved to Pandorical comes home the same.
  *
  * <p>Prizes earned inside wait here too, never in the classroom inventory: they are saved in the
  * same record as the stash, so there is no moment at which a prize exists in two places or none.
  * They are handed over only after the stash is back, at home, by whichever way the visit ends.
  */
-public record Visit(Home home, List<Slot> kit, Experience experience, String gameMode, List<MobEffectInstance> effects,
-		List<ItemStack> prizes, int prizeXp, int lessons, Vitals vitals) {
+public record Visit(Home home, Pack pack, List<ItemStack> prizes, int prizeXp, int lessons) {
 
-	/** The cursor's slot in a kit: what was held on the pointer on the way in. */
-	public static final int CURSOR = -1;
-	/** The 2x2 crafting grid's first slot in a kit; the other three follow, downwards. */
-	public static final int CRAFTING = -2;
-
-	/**
-	 * Health, hunger, air and burning on the way in, handed back on the way out, so a visit is not
-	 * a free heal. A negative health is "not saved": visits begun before this was kept.
-	 */
-	public record Vitals(float health, int food, float saturation, int air, int fire) {
-		public static final Vitals NONE = new Vitals(-1, 20, 5, 300, 0);
-		static final Codec<Vitals> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-			Codec.FLOAT.fieldOf("health").forGetter(Vitals::health),
-			Codec.INT.fieldOf("food").forGetter(Vitals::food),
-			Codec.FLOAT.fieldOf("saturation").forGetter(Vitals::saturation),
-			Codec.INT.fieldOf("air").forGetter(Vitals::air),
-			Codec.INT.fieldOf("fire").forGetter(Vitals::fire)
-		).apply(instance, Vitals::new));
-
-		public static Vitals of(ServerPlayer player) {
-			return new Vitals(player.getHealth(), player.getFoodData().getFoodLevel(), player.getFoodData().getSaturationLevel(),
-				player.getAirSupply(), player.getRemainingFireTicks());
-		}
-
-		public void restore(ServerPlayer player) {
-			if (health < 0) return;
-			player.setHealth(Math.max(1.0F, Math.min(health, player.getMaxHealth())));
-			player.getFoodData().setFoodLevel(food);
-			player.getFoodData().setSaturation(saturation);
-			player.setAirSupply(air);
-			player.setRemainingFireTicks(fire);
-		}
-	}
-
-	public record Home(ResourceKey<Level> dimension, double x, double y, double z, float yaw, float pitch) {
-		static final Codec<Home> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-			Level.RESOURCE_KEY_CODEC.fieldOf("dimension").forGetter(Home::dimension),
-			Codec.DOUBLE.fieldOf("x").forGetter(Home::x),
-			Codec.DOUBLE.fieldOf("y").forGetter(Home::y),
-			Codec.DOUBLE.fieldOf("z").forGetter(Home::z),
-			Codec.FLOAT.fieldOf("yaw").forGetter(Home::yaw),
-			Codec.FLOAT.fieldOf("pitch").forGetter(Home::pitch)
-		).apply(instance, Home::new));
-
-		public static Home of(ServerPlayer player) {
-			return new Home(player.level().dimension(), player.getX(), player.getY(), player.getZ(),
-				player.getYRot(), player.getXRot());
-		}
-	}
+	/** What the way in puts aside. */
+	public static final Set<Pack.Part> PARTS = Set.copyOf(EnumSet.of(Pack.Part.INVENTORY, Pack.Part.HANDS, Pack.Part.ADDED_SLOTS,
+		Pack.Part.XP, Pack.Part.EFFECTS, Pack.Part.VITALS, Pack.Part.GAME_MODE));
 
 	/** One inventory slot and what was in it, armour and off hand included. */
 	public record Slot(int slot, ItemStack stack) {
@@ -96,42 +51,14 @@ public record Visit(Home home, List<Slot> kit, Experience experience, String gam
 		).apply(instance, Slot::new));
 	}
 
-	public record Experience(int levels, float progress, int total) {
-		static final Codec<Experience> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-			Codec.INT.fieldOf("levels").forGetter(Experience::levels),
-			Codec.FLOAT.fieldOf("progress").forGetter(Experience::progress),
-			Codec.INT.fieldOf("total").forGetter(Experience::total)
-		).apply(instance, Experience::new));
-
-		public static Experience of(ServerPlayer player) {
-			return new Experience(player.experienceLevel, player.experienceProgress, player.totalExperience);
-		}
-
-		/**
-		 * Set outright rather than given, and sent outright: the game only resends experience when
-		 * the total changes, and a restore that lands on the same total as the room's (nought, for
-		 * somebody who went in with a fraction of a level) would otherwise leave the bar wrong.
-		 */
-		public void restore(ServerPlayer player) {
-			player.experienceLevel = levels;
-			player.experienceProgress = progress;
-			player.totalExperience = total;
-			player.connection.send(new ClientboundSetExperiencePacket(progress, total, levels));
-		}
-	}
-
 	public static final Codec<Visit> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 		Home.CODEC.fieldOf("home").forGetter(Visit::home),
-		Slot.CODEC.listOf().fieldOf("kit").forGetter(Visit::kit),
-		Experience.CODEC.fieldOf("experience").forGetter(Visit::experience),
-		Codec.STRING.fieldOf("game_mode").forGetter(Visit::gameMode),
-		LenientItems.dropping(MobEffectInstance.CODEC, "An effect put aside on the way in").fieldOf("effects").forGetter(Visit::effects),
+		Pack.mapCodec("kit").forGetter(Visit::pack),
 		// Absent on visits begun before prizes existed, which have none waiting.
 		LenientItems.CODEC.listOf().optionalFieldOf("prizes", List.of()).forGetter(Visit::prizes),
 		Codec.INT.optionalFieldOf("prize_xp", 0).forGetter(Visit::prizeXp),
 		// Lessons an operator sent this child for, still to do before the portal opens.
-		Codec.INT.optionalFieldOf("lessons", 0).forGetter(Visit::lessons),
-		Vitals.CODEC.optionalFieldOf("vitals", Vitals.NONE).forGetter(Visit::vitals)
+		Codec.INT.optionalFieldOf("lessons", 0).forGetter(Visit::lessons)
 	).apply(instance, Visit::new));
 
 	public static final AttachmentType<Visit> ATTACHMENT = AttachmentRegistry.<Visit>builder()
@@ -151,49 +78,48 @@ public record Visit(Home home, List<Slot> kit, Experience experience, String gam
 		else player.setAttached(ATTACHMENT, visit);
 	}
 
+	/** Everything the way in takes, put aside, and those parts emptied: the visit to write. */
+	public static Visit take(ServerPlayer player) {
+		Home home = Home.of(player);
+		return new Visit(home, Pack.take(player, PARTS), List.of(), 0, 0);
+	}
+
+	/**
+	 * A visit recording what the player has now, taking nothing: for tests that stand a visit up
+	 * around a player who keeps what they hold.
+	 */
 	public static Visit snapshot(ServerPlayer player) {
-		List<Slot> kit = new ArrayList<>();
+		List<Pack.Slot> items = new ArrayList<>();
 		Inventory inventory = player.getInventory();
 		for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
 			ItemStack stack = inventory.getItem(slot);
-			if (!stack.isEmpty()) kit.add(new Slot(slot, stack.copy()));
+			if (!stack.isEmpty()) items.add(new Pack.Slot(slot, stack.copy()));
 		}
-		// What is on the pointer, and in the little crafting grid, is theirs too.
 		ItemStack carried = player.containerMenu.getCarried();
-		if (!carried.isEmpty()) kit.add(new Slot(CURSOR, carried.copy()));
+		if (!carried.isEmpty()) items.add(new Pack.Slot(Pack.CURSOR, carried.copy()));
 		var grid = player.inventoryMenu.getCraftSlots();
 		for (int i = 0; i < grid.getContainerSize(); i++) {
-			ItemStack stack = grid.getItem(i);
-			if (!stack.isEmpty()) kit.add(new Slot(CRAFTING - i, stack.copy()));
+			if (!grid.getItem(i).isEmpty()) items.add(new Pack.Slot(Pack.CRAFTING - i, grid.getItem(i).copy()));
 		}
 		List<MobEffectInstance> effects = new ArrayList<>();
 		for (MobEffectInstance effect : player.getActiveEffects()) effects.add(new MobEffectInstance(effect));
-		return new Visit(Home.of(player), List.copyOf(kit), Experience.of(player),
-			player.gameMode().getName(), List.copyOf(effects), List.of(), 0, 0, Vitals.of(player));
+		Pack pack = new Pack(PARTS, items, List.of(), Pack.Experience.of(player), effects, Pack.Vitals.of(player),
+			player.gameMode().getName(), Pack.Flight.NONE);
+		return new Visit(Home.of(player), pack, List.of(), 0, 0);
 	}
 
 	public Visit withPrizes(List<ItemStack> more, int moreXp) {
 		List<ItemStack> all = new ArrayList<>(prizes);
 		for (ItemStack stack : more) if (!stack.isEmpty()) all.add(stack.copy());
-		return new Visit(home, kit, experience, gameMode, effects, List.copyOf(all), prizeXp + moreXp, lessons, vitals);
+		return new Visit(home, pack, List.copyOf(all), prizeXp + moreXp, lessons);
 	}
 
 	public Visit withLessons(int remaining) {
-		return new Visit(home, kit, experience, gameMode, effects, prizes, prizeXp, Math.max(0, remaining), vitals);
+		return new Visit(home, pack, prizes, prizeXp, Math.max(0, remaining));
 	}
 
 	public boolean hasPrizes() {
 		return !prizes.isEmpty() || prizeXp > 0;
-	}
-
-	/** The game mode to hand back, or survival if the saved name no longer means anything. */
-	public GameType savedGameMode() {
-		return GameType.byName(gameMode, GameType.SURVIVAL);
-	}
-
-	/** Lay the kit back where it came from; whatever finds its slot taken goes wherever there is room. */
-	public void giveKitBack(ServerPlayer player) {
-		lay(player, kit);
 	}
 
 	public static List<Slot> pack(ServerPlayer player) {

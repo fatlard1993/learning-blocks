@@ -153,9 +153,9 @@ public final class Hardening implements FabricClientGameTest {
 				slot.put("item", missing);
 				((ListTag) ((CompoundTag) saved).get("kit")).add(slot);
 				Visit read = Visit.CODEC.parse(ops, saved).getOrThrow();
-				ItemStack standIn = read.kit().stream().filter(s -> s.slot() == 7).findFirst().orElseThrow().stack();
+				ItemStack standIn = read.pack().items().stream().filter(s -> s.slot() == 7).findFirst().orElseThrow().stack();
 				check(standIn.getHoverName().getString().equals("Missing item: nomod:thing"), "the missing item is not a named stand-in: " + standIn);
-				check(read.kit().stream().anyMatch(s -> s.stack().is(Items.EMERALD)), "the emeralds were lost with the missing item");
+				check(read.pack().items().stream().anyMatch(s -> s.stack().is(Items.EMERALD)), "the emeralds were lost with the missing item");
 				Tag again = Visit.CODEC.encodeStart(ops, read).getOrThrow();
 				check(((ListTag) ((CompoundTag) again).get("kit")).stream().anyMatch(tag -> tag.equals(slot)),
 					"the missing item did not save back as it was");

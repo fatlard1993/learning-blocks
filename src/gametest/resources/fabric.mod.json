@@ -8,7 +8,8 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "justfatlard.learning_blocks.gametest.TestDefaults"
+      "justfatlard.learning_blocks.gametest.TestDefaults",
+      "justfatlard.learning_blocks.gametest.HeldWorlds"
     ],
     "client": [
       "justfatlard.learning_blocks.gametest.TestClientDefaults"
@@ -71,6 +72,7 @@
       "justfatlard.learning_blocks.gametest.LogicCourseTest",
       "justfatlard.learning_blocks.gametest.Tending",
       "justfatlard.learning_blocks.gametest.TeleportGuard",
+      "justfatlard.learning_blocks.gametest.PocketsAside",
       "justfatlard.learning_blocks.gametest.ClickReach",
       "justfatlard.learning_blocks.gametest.MissingTile",
       "justfatlard.learning_blocks.gametest.Pointing",

@@ -110,11 +110,11 @@ public final class ArenaLessons implements FabricClientGameTest {
 			Visit visit = Visit.of(player);
 			check(visit.home().dimension().equals(Level.OVERWORLD) && Math.abs(visit.home().x() - HOME_X) < 1.5
 				&& Math.abs(visit.home().z() - HOME_Z) < 1.5, "home is not where they stood before the arena: " + visit.home());
-			check(visit.kit().stream().anyMatch(slot -> slot.slot() == 3 && slot.stack().is(Items.DIAMOND_PICKAXE))
-				&& visit.kit().stream().anyMatch(slot -> slot.slot() == 12 && slot.stack().is(Items.EMERALD) && slot.stack().getCount() == 7),
-				"what was put aside at the classroom door is not the child's own things: " + visit.kit());
-			check(visit.kit().size() == 2, "the arena's kit was put aside as theirs: " + visit.kit());
-			check(visit.savedGameMode() == GameType.SURVIVAL, "the arena's game mode was put aside as theirs: " + visit.gameMode());
+			check(visit.pack().items().stream().anyMatch(slot -> slot.slot() == 3 && slot.stack().is(Items.DIAMOND_PICKAXE))
+				&& visit.pack().items().stream().anyMatch(slot -> slot.slot() == 12 && slot.stack().is(Items.EMERALD) && slot.stack().getCount() == 7),
+				"what was put aside at the classroom door is not the child's own things: " + visit.pack().items());
+			check(visit.pack().items().size() == 2, "the arena's kit was put aside as theirs: " + visit.pack().items());
+			check(visit.pack().savedGameMode() == GameType.SURVIVAL, "the arena's game mode was put aside as theirs: " + visit.pack().gameMode());
 			Schedules.set(id[0], name[0], 0);
 			Travel.setLessons(player, 0);
 		});

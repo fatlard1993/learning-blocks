@@ -18,7 +18,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Prediction;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.portal.TeleportTransition;
@@ -188,19 +187,15 @@ public final class Travel {
 		// classroom's empty pack, to be cleared on the way out: closed first, it goes home in the stash.
 		player.closeContainer();
 
-		Visit.set(player, teaching ? Visit.snapshot(player).withLessons(0) : Visit.snapshot(player));
+		// Everything they carry goes aside in one step, written in the same tick as it is taken: the
+		// pack, the pointer and crafting grid, other mods' added slots, experience, effects, health
+		// and hunger, and the game mode.
+		Visit taken = Visit.take(player);
+		Visit.set(player, teaching ? taken.withLessons(0) : taken);
 
 		// From here, anything going wrong puts everything back: no child is left half in.
 		try {
-			player.getInventory().clearContent();
-			Visit.clearHands(player);
-			new Visit.Experience(0, 0, 0).restore(player);
-			player.removeAllEffects();
 			player.setGameMode(GameType.SURVIVAL);
-			player.setHealth(player.getMaxHealth());
-			player.getFoodData().setFoodLevel(20);
-			player.getFoodData().setSaturation(5);
-			player.setRemainingFireTicks(0);
 			player.containerMenu.broadcastChanges();
 
 			Room room;
@@ -372,16 +367,7 @@ public final class Travel {
 	static void giveBack(ServerPlayer player, Visit visit) {
 		Rooms.close(player);
 
-		player.getInventory().clearContent();
-		Visit.clearHands(player);
-		visit.giveKitBack(player);
-		visit.experience().restore(player);
-		player.removeAllEffects();
-		for (MobEffectInstance effect : visit.effects()) player.addEffect(new MobEffectInstance(effect));
-		visit.vitals().restore(player);
-		GameType before = visit.savedGameMode();
-		if (player.gameMode() != before) player.setGameMode(before);
-		player.containerMenu.broadcastChanges();
+		visit.pack().restore(player, true);
 	}
 
 	/**
@@ -407,7 +393,7 @@ public final class Travel {
 		settle(player);
 	}
 
-	private static TeleportTransition home(MinecraftServer server, Visit.Home home) {
+	private static TeleportTransition home(MinecraftServer server, justfatlard.pandorical.api.Home home) {
 		ServerLevel level = server.getLevel(home.dimension());
 		if (level == null || Places.isClassroom(home.dimension())) return spawnTrip(server);
 		return new TeleportTransition(level, new Vec3(home.x(), home.y(), home.z()), Vec3.ZERO,
