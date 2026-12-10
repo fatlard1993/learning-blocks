@@ -73,6 +73,7 @@
       "justfatlard.learning_blocks.gametest.Tending",
       "justfatlard.learning_blocks.gametest.TeleportGuard",
       "justfatlard.learning_blocks.gametest.PocketsAside",
+      "justfatlard.learning_blocks.gametest.HeldElsewhereLeaves",
       "justfatlard.learning_blocks.gametest.ClickReach",
       "justfatlard.learning_blocks.gametest.MissingTile",
       "justfatlard.learning_blocks.gametest.Pointing",

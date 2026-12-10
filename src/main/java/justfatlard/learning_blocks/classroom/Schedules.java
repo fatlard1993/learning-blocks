@@ -22,6 +22,9 @@ import justfatlard.learning_blocks.editor.Admins;
 import justfatlard.learning_blocks.puzzle.Room;
 import justfatlard.learning_blocks.puzzle.Rooms;
 import justfatlard.learning_blocks.reward.Progress;
+import justfatlard.pandorical.api.PandoricalApi;
+import justfatlard.pandorical.api.RealmApi;
+import justfatlard.pandorical.api.VisitApi;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -72,7 +75,7 @@ public final class Schedules {
 	private static final Map<UUID, String> waiting = new HashMap<>();
 	/** Who was sent in for the day's lessons and is waiting on their room: sent once, not again. */
 	private static final java.util.Set<UUID> sending = new java.util.HashSet<>();
-	/** How long a child in a PvP Dimensions arena is warned before learning time takes them out of it. */
+	/** How long a child held by another mod's visit (an arena, a workshop) is warned before learning time takes them out of it. */
 	public static final int ARENA_WARNING_TICKS = 20 * 10;
 
 	public static Path file() {
@@ -346,13 +349,15 @@ public final class Schedules {
 	}
 
 	/**
-	 * The same, with the child already told learning time is coming ({@code warned}): in a PvP
-	 * Dimensions arena, taken out of it at once rather than warned first.
+	 * The same, with the child already told learning time is coming ({@code warned}): held by
+	 * another mod's visit, taken out of it at once rather than warned first.
 	 *
-	 * <p>In an arena, a child is told it is coming and taken out ten seconds later, by the arena's
-	 * own way out, so it hands back their own things and counts them gone from the game as a leave
-	 * would. That sets them down where they stood before the arena, so the way into the classroom
-	 * remembers that spot as home, and the lessons end there.
+	 * <p>Held by another mod's visit (a PvP Dimensions arena, a Minicraft workshop, a dream), a child
+	 * is told it is coming and taken out ten seconds later through {@code PandoricalApi.visits().leave},
+	 * by that mod's own way out, so it hands back their own things and, in an arena, counts them gone
+	 * from the game as a leave would. That sets them down where they stood before, so the way into the
+	 * classroom remembers that spot as home, and the lessons end there. A visit that will not let them
+	 * go keeps them, and the lessons wait for them.
 	 */
 	private static boolean enforce(ServerPlayer player, boolean warned) {
 		UUID id = player.getUUID();
@@ -369,21 +374,24 @@ public final class Schedules {
 			waiting.put(id, Progress.today());
 			return false;
 		}
-		if (justfatlard.learning_blocks.integration.Arenas.holding(player)) {
+		String heldIn = heldIn(player);
+		if (heldIn != null) {
 			if (!warned) {
 				if (!pending.add(id)) return false;
 				player.sendSystemMessage(Component.literal("Learning time in " + ARENA_WARNING_TICKS / 20
-					+ " seconds: you'll be taken out of the arena."));
+					+ " seconds: you'll be taken out of " + heldIn + "."));
 				Later.after(player, ARENA_WARNING_TICKS, p -> {
 					pending.remove(p.getUUID());
 					enforce(p, true);
 				});
 				return false;
 			}
-			if (justfatlard.learning_blocks.integration.Arenas.takeOut(player)) {
-				player.sendSystemMessage(Component.literal("Learning time: you've been taken out of the arena."));
-				LearningBlocks.LOGGER.info("[{}] {} was taken out of a pvp arena for daily lessons", LearningBlocks.MOD_ID,
-					player.getGameProfile().name());
+			// Out by whichever mod holds them, its own way: their things back, home where they stood.
+			// One that refuses (or a death) leaves them held, and the lessons wait below.
+			if (PandoricalApi.visits().leave(player, VisitApi.Reason.OUTRANKED) == VisitApi.Result.LEFT) {
+				player.sendSystemMessage(Component.literal("Learning time: you've been taken out of " + heldIn + "."));
+				LearningBlocks.LOGGER.info("[{}] {} was taken out of {} for daily lessons", LearningBlocks.MOD_ID,
+					player.getGameProfile().name(), heldIn);
 			}
 		}
 		String refused = Travel.send(player, left, in -> {
@@ -433,7 +441,7 @@ public final class Schedules {
 			if (seen == null || seen.equals(today) || !enforceOnRollover) continue;
 			if (remaining(player) <= 0 || Visit.of(player) != null || !pending.add(player.getUUID())) continue;
 			player.sendSystemMessage(Component.literal("It's a new day! Learning time starts in a minute"
-				+ (justfatlard.learning_blocks.integration.Arenas.holding(player) ? ": you'll be taken out of the arena." : ".")));
+				+ (heldIn(player) instanceof String heldIn ? ": you'll be taken out of " + heldIn + "." : ".")));
 			Later.after(player, 20 * 60, p -> {
 				pending.remove(p.getUUID());
 				enforce(p, true);
@@ -466,6 +474,18 @@ public final class Schedules {
 	/** Whether this player's daily lessons were refused for now and are waiting to start. */
 	public static boolean waiting(ServerPlayer player) {
 		return waiting.containsKey(player.getUUID());
+	}
+
+	/**
+	 * Where another mod's visit holds this player (an arena, a workshop, a dream), named for them, or
+	 * null when nobody but the classroom does: by Pandorical's keepers, so any mod's visit is left
+	 * the same way.
+	 */
+	static @Nullable String heldIn(ServerPlayer player) {
+		VisitApi.Keeper keeper = PandoricalApi.visits().heldBy(player);
+		if (keeper == null || keeper.id().equals(ClassroomKeeper.ID)) return null;
+		RealmApi.Realm realm = PandoricalApi.realms().of(player.level().dimension());
+		return realm != null ? realm.name().getString() : "the world you're visiting";
 	}
 
 	public static boolean mayLeave(ServerPlayer player) {

@@ -100,7 +100,7 @@ public final class ArenaLessons implements FabricClientGameTest {
 		});
 
 		Waits.inside(session);
-		check(said("you've been taken out of the arena") == 1, "never told they were taken out of the arena: " + heard);
+		check(said("you've been taken out of an arena") == 1, "never told they were taken out of the arena: " + heard);
 		check(said("Learning time is waiting") == 0, "told learning time waits, as if the arena still held them: " + heard);
 		check(said("Learning time in") == 1, "warned more than once: " + heard);
 		session.onServer(server -> {

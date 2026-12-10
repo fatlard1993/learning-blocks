@@ -80,6 +80,7 @@ The test mod's `TestDefaults` starts new readers on words, and `TestClientDefaul
 | `Tending` | Milestones across subjects, stuck rounds, join requests, /learn give, plots, and a relog through the real disconnect handler. |
 | `TeleportGuard` | Another mod's teleport or an operator's `/tp` neither takes a child kept for lessons out of the classroom (refused, not offered) nor brings anyone in. |
 | `PocketsAside` | Another mod's added inventory slot, the pointer and the crafting grid go aside at the classroom door and come home; a `/tp` out offers leaving. |
+| `HeldElsewhereLeaves` | Learning time takes a child out of any mod's visit (a stand-in keeper's) by its own way out, naming the world, and sends them in. |
 | `ClickReach` | Animals, pens, tiles and pictures clicked by the client from where the child stands: reach and box sizes as a child gets them. |
 | `MissingTile` | A tile knocked loose goes into the hand, and one left out of hand goes back to the floor. |
 | `Pointing` | The reader whose turn it isn't points: a puff where they click, rate-limited, and nothing in the round changes. |
@@ -307,6 +308,7 @@ One way in (`Travel.enter`) and one way out (`Travel.leave`); the command and th
 - **Respawn**: a death inside ends the visit at the respawn.
 - **Crossings**: moved out by another mod's door, they get their things back; moved in without a visit, they are sent to spawn. Told by Pandorical's `onLeftRealm`/`onEnteredRealm` a tick after the move, never inside it, where turning a player round recurses without end.
 - **`/tp` and other mods' teleports**: refused across the border either way by Pandorical's crossing guard; the classroom's own trips go through `visits().throughDoor`. `ClassroomKeeper.refuseTeleport` names `/learn` for a teleport in; a teleport out is offered to the child as leaving (Pandorical's leave dialog) where `ClassroomKeeper.mayLeave(player, PLAYER)` (`Travel.mayLeaveByChoice`: no lessons keep them) lets them go, and refused where it does not.
+- **Daily lessons in another mod's visit**: `Schedules` warns, then asks `PandoricalApi.visits().leave(player, OUTRANKED)`, for any keeper (an arena, a workshop, a dream); one that refuses leaves the lessons waiting.
 - **Forced**: `Travel.forceHome` (`/learn home`, and the stuck detector) is `goHome` with the visit's lessons cleared and the prize line skipped. `Travel.leave` records each try (`triedToLeave`); `Travel.checkStuck`, from `Classroom.care` each tick, sends home a child not kept with three tries in thirty seconds and none for ten, logging `STUCK:` with `Rooms.stateForLog` (round, busy, leaving and for how long, portal, readers, lessons, prizes, narration, where). `Room.strandedLessons` logs the same way. `Travel.wedgedForTests` makes every ordinary way home do nothing. The portal also takes a child wholly inside its opening for `Portal.SETTLED_IN` ticks who walked there themselves (any movement key held), any way round.
 
 ## Key Files
