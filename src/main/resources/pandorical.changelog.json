@@ -4,6 +4,14 @@
 		"Press the Learning Blocks button (or /learn) to go in, and walk through the portal to come home with everything you went in with."
 	],
 	"versions": {
+		"0.2.16": [
+			"Daily lessons that can't start just now (in a pvp arena or a minicraft world, or with another mod's pack on loan) wait for the child, who is told learning time is waiting, and start as soon as nothing is in the way that day, instead of being lost.",
+			"Learning time takes a child out of a pvp arena after a ten-second warning, the way leaving it does, with their own things back, says so, and sends them home after their lessons to where they stood before the arena.",
+			"The classroom puts aside the slots other mods add to the inventory (Map Plus Plus's map and compass) with the rest of what a child carries, and hands them back on the way out; visits begun before come home the same.",
+			"No teleport, command or other mod's, crosses the classroom's edge: a child free to go is asked whether to leave the classroom and go, one kept for lessons stays and the teleport is refused, and nobody is teleported in.",
+			"Learning time takes a child out of any world that holds their things, an arena, a workshop or a dream, the way leaving it does, after a warning that names where they are; one that won't let them go keeps the lessons waiting.",
+			"Needs Pandorical 15.46.0, for its map of worlds, the shared pack and the way out of any visit."
+		],
 		"0.2.15": [
 			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin; /learn teach now shows for every player and refuses anyone who is not an operator or a named teacher, since 26.4 commands can only hide behind fixed permission levels."
 		],
