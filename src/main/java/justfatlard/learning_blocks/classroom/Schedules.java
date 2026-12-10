@@ -70,6 +70,10 @@ public final class Schedules {
 	 * lost. By the day they were refused on: a new day is the rollover's to enforce, or not.
 	 */
 	private static final Map<UUID, String> waiting = new HashMap<>();
+	/** Who was sent in for the day's lessons and is waiting on their room: sent once, not again. */
+	private static final java.util.Set<UUID> sending = new java.util.HashSet<>();
+	/** How long a child in a PvP Dimensions arena is warned before learning time takes them out of it. */
+	public static final int ARENA_WARNING_TICKS = 20 * 10;
 
 	public static Path file() {
 		return FabricLoader.getInstance().getConfigDir().resolve("learning-blocks").resolve("schedules.json");
@@ -338,15 +342,52 @@ public final class Schedules {
 	 * ordinary way in, and "Learning time first!" before the first word. True if they were.
 	 */
 	public static boolean enforce(ServerPlayer player) {
-		seenDay.put(player.getUUID(), Progress.today());
-		boolean wasWaiting = waiting.remove(player.getUUID()) != null;
+		return enforce(player, false);
+	}
+
+	/**
+	 * The same, with the child already told learning time is coming ({@code warned}): in a PvP
+	 * Dimensions arena, taken out of it at once rather than warned first.
+	 *
+	 * <p>In an arena, a child is told it is coming and taken out ten seconds later, by the arena's
+	 * own way out, so it hands back their own things and counts them gone from the game as a leave
+	 * would. That sets them down where they stood before the arena, so the way into the classroom
+	 * remembers that spot as home, and the lessons end there.
+	 */
+	private static boolean enforce(ServerPlayer player, boolean warned) {
+		UUID id = player.getUUID();
+		seenDay.put(id, Progress.today());
+		boolean wasWaiting = waiting.remove(id) != null;
 		int left = remaining(player);
 		if (left <= 0 || Visit.of(player) != null) return false;
+		// Already sent, their room still going up: this is the same trip, not another.
+		if (sending.contains(id)) {
+			if (justfatlard.learning_blocks.puzzle.RoomBuilds.waiting(player)) return false;
+			sending.remove(id);
+		}
 		if (player.isDeadOrDying()) {
-			waiting.put(player.getUUID(), Progress.today());
+			waiting.put(id, Progress.today());
 			return false;
 		}
+		if (justfatlard.learning_blocks.integration.Arenas.holding(player)) {
+			if (!warned) {
+				if (!pending.add(id)) return false;
+				player.sendSystemMessage(Component.literal("Learning time in " + ARENA_WARNING_TICKS / 20
+					+ " seconds: you'll be taken out of the arena."));
+				Later.after(player, ARENA_WARNING_TICKS, p -> {
+					pending.remove(p.getUUID());
+					enforce(p, true);
+				});
+				return false;
+			}
+			if (justfatlard.learning_blocks.integration.Arenas.takeOut(player)) {
+				player.sendSystemMessage(Component.literal("Learning time: you've been taken out of the arena."));
+				LearningBlocks.LOGGER.info("[{}] {} was taken out of a pvp arena for daily lessons", LearningBlocks.MOD_ID,
+					player.getGameProfile().name());
+			}
+		}
 		String refused = Travel.send(player, left, in -> {
+			sending.remove(in.getUUID());
 			// Paired for daily lessons: in with their partner, if they are already learning.
 			UUID with = together(in.getUUID());
 			ServerPlayer partner = with == null ? null : in.level().getServer().getPlayerList().getPlayer(with);
@@ -361,6 +402,7 @@ public final class Schedules {
 			LearningBlocks.LOGGER.info("[{}] {} has {} of today's {} lessons to read first", LearningBlocks.MOD_ID, in.getGameProfile().name(), left,
 				requiredToday(in));
 		});
+		if (refused == null && Visit.of(player) == null) sending.add(id);
 		if (refused != null) {
 			waiting.put(player.getUUID(), Progress.today());
 			if (!wasWaiting) {
@@ -390,10 +432,11 @@ public final class Schedules {
 			String seen = seenDay.put(player.getUUID(), today);
 			if (seen == null || seen.equals(today) || !enforceOnRollover) continue;
 			if (remaining(player) <= 0 || Visit.of(player) != null || !pending.add(player.getUUID())) continue;
-			player.sendSystemMessage(Component.literal("It's a new day! Learning time starts in a minute."));
+			player.sendSystemMessage(Component.literal("It's a new day! Learning time starts in a minute"
+				+ (justfatlard.learning_blocks.integration.Arenas.holding(player) ? ": you'll be taken out of the arena." : ".")));
 			Later.after(player, 20 * 60, p -> {
 				pending.remove(p.getUUID());
-				enforce(p);
+				enforce(p, true);
 			});
 		}
 	}
@@ -406,6 +449,7 @@ public final class Schedules {
 		seenDay.remove(player);
 		pending.remove(player);
 		waiting.remove(player);
+		sending.remove(player);
 	}
 
 	/**
@@ -416,6 +460,7 @@ public final class Schedules {
 		seenDay.clear();
 		pending.clear();
 		waiting.clear();
+		sending.clear();
 	}
 
 	/** Whether this player's daily lessons were refused for now and are waiting to start. */

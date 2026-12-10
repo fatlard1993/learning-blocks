@@ -28,7 +28,8 @@
 	"suggests": {
 		"chest-utils": "*",
 		"lets-cook-justfatlard": "*",
-		"poopsmith": "*"
+		"poopsmith": "*",
+		"pvp-dimensions-justfatlard": "*"
 	},
 	"contact": {
 		"homepage": "https://github.com/fatlard1993/learning-blocks",

@@ -24,14 +24,15 @@ import net.minecraft.world.level.Level;
 
 /**
  * Daily lessons that cannot start just now wait for the child rather than being lost. Joining in
- * another mod's world (a stand-in for a pvp arena, by its namespace): told once that learning time
- * waits until they leave, kept waiting while they stay, and sent in as they come out. Joining with
+ * another mod's world (a stand-in for a minicraft world, by its namespace): told once that learning
+ * time waits until they leave, kept waiting while they stay, and sent in as they come out. (A pvp
+ * arena is left for them: {@link ArenaLessons}.) Joining with
  * a pack on loan: told it waits, and sent in once the loan ends, with no trip between worlds to
  * set it off.
  */
 public final class LessonsWait implements FabricClientGameTest {
 	private static final ResourceKey<Level> HELD = ResourceKey.create(Registries.DIMENSION,
-		Identifier.fromNamespaceAndPath("pvp-dimensions-justfatlard", "held_test"));
+		Identifier.fromNamespaceAndPath("minicraft-justfatlard", "held_test"));
 	private static final List<String> heard = new CopyOnWriteArrayList<>();
 	private static volatile boolean lending;
 	private static boolean registered;

@@ -26,6 +26,29 @@ loom {
     }
 }
 
+// A sibling mod's jar, by the version its own gradle.properties declares rather than one written
+// down here: a pinned name kept compiling green against the jar an old build left behind. One that
+// is not checked out, or not built, stops the build, naming what to build.
+//
+// Each is called with its gradle.properties path written out in full: the suite's release script
+// finds which siblings to clone and build by searching this file for those paths.
+def siblingJar = { String path ->
+    def properties = file(path)
+    def name = properties.parentFile.name
+    if (!properties.exists()) {
+        throw new GradleException("${name} is not checked out beside this mod. Clone it into ../${name}, then `mc-build ${name}`.")
+    }
+    def props = new Properties()
+    properties.withInputStream { props.load(it) }
+    def jarName = props.getProperty("mod_id") ?: props.getProperty("archives_base_name")
+    def version = props.getProperty("mod_version")
+    def jar = file("../${name}/build/libs/${jarName}-${version}.jar")
+    if (!jar.exists()) {
+        throw new GradleException("${name} ${version} is not built. Run `mc-build ${name}` (or ./gradlew build in ../${name}) first.")
+    }
+    return jar
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
@@ -100,6 +123,15 @@ publishing {
 
 // Smoke and full gametests, configured once for the whole suite in Pandorical.
 apply from: file("../pandorical/gametest.gradle")
+
+// Learning time takes a child out of a PvP Dimensions arena through its own way out. The mod reaches
+// it by reflection and needs nothing of it; the tests stand a child in a real arena, so they compile
+// and run against it.
+dependencies {
+    def pvpDimensions = siblingJar("../pvp-dimensions/gradle.properties")
+    gametestCompileOnly files(pvpDimensions)
+    gametestRuntimeOnly files(pvpDimensions)
+}
 
 // EveryWord plays a third of the words each run, turn about by the day: -Peveryword=all plays
 // them all (before a release), -Peveryword=0, 1 or 2 one third.
