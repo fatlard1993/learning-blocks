@@ -64,6 +64,12 @@ public final class Schedules {
 	private static final Map<UUID, String> seenDay = new HashMap<>();
 	/** Whose rollover send is on its way, so it is not queued twice. */
 	private static final java.util.Set<UUID> pending = new java.util.HashSet<>();
+	/**
+	 * Whose daily lessons were refused for now (in another mod's world, on loan, dead): tried again
+	 * every few seconds that day until they can start, so the day's lessons wait rather than being
+	 * lost. By the day they were refused on: a new day is the rollover's to enforce, or not.
+	 */
+	private static final Map<UUID, String> waiting = new HashMap<>();
 
 	public static Path file() {
 		return FabricLoader.getInstance().getConfigDir().resolve("learning-blocks").resolve("schedules.json");
@@ -333,8 +339,13 @@ public final class Schedules {
 	 */
 	public static boolean enforce(ServerPlayer player) {
 		seenDay.put(player.getUUID(), Progress.today());
+		boolean wasWaiting = waiting.remove(player.getUUID()) != null;
 		int left = remaining(player);
-		if (left <= 0 || Visit.of(player) != null || player.isDeadOrDying()) return false;
+		if (left <= 0 || Visit.of(player) != null) return false;
+		if (player.isDeadOrDying()) {
+			waiting.put(player.getUUID(), Progress.today());
+			return false;
+		}
 		String refused = Travel.send(player, left, in -> {
 			// Paired for daily lessons: in with their partner, if they are already learning.
 			UUID with = together(in.getUUID());
@@ -351,7 +362,14 @@ public final class Schedules {
 				requiredToday(in));
 		});
 		if (refused != null) {
-			LearningBlocks.LOGGER.warn("[{}] {}'s daily lessons could not start: {}", LearningBlocks.MOD_ID, player.getGameProfile().name(), refused);
+			waiting.put(player.getUUID(), Progress.today());
+			if (!wasWaiting) {
+				// Told once, plainly, and tried again until it can start: the day's lessons wait for them.
+				player.sendSystemMessage(Component.literal(Places.heldElsewhere(player.level())
+					? "Learning time is waiting for you: it starts when you leave this world."
+					: "Learning time is waiting for you (" + refused + "): it starts as soon as it can."));
+				LearningBlocks.LOGGER.info("[{}] {}'s daily lessons wait: {}", LearningBlocks.MOD_ID, player.getGameProfile().name(), refused);
+			}
 			return false;
 		}
 		return true;
@@ -365,6 +383,10 @@ public final class Schedules {
 		if (server.getTickCount() % 100 != 0) return;
 		String today = Progress.today();
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+			// Refused before: tried again, and in they go once nothing stands in the way.
+			String refusedOn = waiting.get(player.getUUID());
+			if (refusedOn != null && !refusedOn.equals(today)) waiting.remove(player.getUUID());
+			else if (refusedOn != null && !pending.contains(player.getUUID())) enforce(player);
 			String seen = seenDay.put(player.getUUID(), today);
 			if (seen == null || seen.equals(today) || !enforceOnRollover) continue;
 			if (remaining(player) <= 0 || Visit.of(player) != null || !pending.add(player.getUUID())) continue;
@@ -383,6 +405,7 @@ public final class Schedules {
 	public static void forget(UUID player) {
 		seenDay.remove(player);
 		pending.remove(player);
+		waiting.remove(player);
 	}
 
 	/**
@@ -392,6 +415,12 @@ public final class Schedules {
 	public static void clearSeen() {
 		seenDay.clear();
 		pending.clear();
+		waiting.clear();
+	}
+
+	/** Whether this player's daily lessons were refused for now and are waiting to start. */
+	public static boolean waiting(ServerPlayer player) {
+		return waiting.containsKey(player.getUUID());
 	}
 
 	public static boolean mayLeave(ServerPlayer player) {
