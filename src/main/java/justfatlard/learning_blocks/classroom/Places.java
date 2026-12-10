@@ -38,18 +38,13 @@ public final class Places {
 	}
 
 	/**
-	 * Mods whose dimensions hold a visit of their own: what a player carried, set aside at that
-	 * mod's door and handed back when they cross out of it, by whatever means.
-	 */
-	private static final java.util.Set<String> HELD_ELSEWHERE = java.util.Set.of("pvp-dimensions-justfatlard", "minicraft-justfatlard");
-
-	/**
-	 * Whether this level belongs to a mod holding the player's own things. Going in from there would
-	 * put that mod's pack aside as theirs, and the trip out of its dimension would make it hand the
-	 * real one back inside the classroom, for the way out to clear.
+	 * Whether this level is another mod's world holding the player's own things (an arena, a
+	 * workshop, a dream), by Pandorical's map of realms. Going in from there would put that mod's
+	 * pack aside as theirs, and the trip out of its dimension would make it hand the real one back
+	 * inside the classroom, for the way out to clear.
 	 */
 	public static boolean heldElsewhere(Level level) {
-		return HELD_ELSEWHERE.contains(level.dimension().identifier().getNamespace());
+		return !isClassroom(level) && justfatlard.pandorical.api.PandoricalApi.realms().has(level, justfatlard.pandorical.api.RealmApi.Trait.HOLDS_PACK);
 	}
 
 	/**

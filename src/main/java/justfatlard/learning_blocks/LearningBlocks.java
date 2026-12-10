@@ -235,7 +235,8 @@ public class LearningBlocks implements ModInitializer {
 		ServerPlayerEvents.JOIN.register(Travel::loggedIn);
 		ServerPlayerEvents.JOIN.register(PrizeSessions::loggedIn);
 		ServerPlayerEvents.AFTER_RESPAWN.register((old, fresh, alive) -> Travel.respawned(fresh));
-		ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register(Travel::changedLevel);
+		// The classroom realm and its keeper: Pandorical keeps its edge and tells us who crossed it.
+		justfatlard.learning_blocks.classroom.ClassroomKeeper.register();
 		// A local connection reports its disconnect on its network thread, and a room closing touches
 		// the world, which only the server thread may: from anywhere else it can wait on the server
 		// for a chunk while the server waits on something else, for good. So it is handed over.

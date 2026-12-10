@@ -58,8 +58,8 @@ public final class Hardening implements FabricClientGameTest {
 			// The refusals, and the backstops handing things back wherever the child stands.
 			world.getServer().runOnServer(server -> {
 				ServerPlayer player = player(world);
-				check(Travel.refuse(player, server.getLevel(Places.CLASSROOM)) != null, "a teleport into the classroom was not refused");
-				check(Travel.refuse(player, server.overworld()) == null, "a teleport within the overworld was refused");
+				check(justfatlard.pandorical.api.PandoricalApi.visits().teleportRefusal(player, server.getLevel(Places.CLASSROOM), net.minecraft.world.phys.Vec3.ZERO) != null, "a teleport into the classroom was not refused");
+				check(justfatlard.pandorical.api.PandoricalApi.visits().teleportRefusal(player, server.overworld(), net.minecraft.world.phys.Vec3.ZERO) == null, "a teleport within the overworld was refused");
 				for (String backstop : List.of("login", "respawn")) {
 					player.getInventory().clearContent();
 					player.getInventory().setItem(3, new ItemStack(Items.DIAMOND, 2));
@@ -79,7 +79,7 @@ public final class Hardening implements FabricClientGameTest {
 			world.getServer().runOnServer(server -> {
 				ServerPlayer player = player(world);
 				check(Places.isClassroom(player.level()), "never went in");
-				check(Travel.refuse(player, server.overworld()) != null, "a teleport out of the classroom was not refused");
+				check(justfatlard.pandorical.api.PandoricalApi.visits().teleportRefusal(player, server.overworld(), net.minecraft.world.phys.Vec3.ZERO) != null, "a teleport out of the classroom was not refused");
 				// Dying: nothing is handed to a body that is about to respawn.
 				player.setHealth(0);
 				Travel.goHomeNow(player);

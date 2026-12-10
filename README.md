@@ -16,7 +16,7 @@ Each child gets a small room of their own with a green chalkboard, open to the s
 
 Your things (what's on the pointer and in the crafting grid too), the slots other mods add to the inventory (Map Plus Plus's map and compass), experience, game mode and potion effects are put aside on the way in and handed back on the way out, exactly as they were. Nothing from the classroom comes home except prizes.
 
-To go home, walk into the portal behind you, or press **Go home** on the action menu (`/learn leave`). While a child still has lessons to do, the portal is dark with the number left over it; when the last is done it lights up. `/tp` won't take anybody into or out of the classroom; it is refused and names the right command.
+To go home, walk into the portal behind you, or press **Go home** on the action menu (`/learn leave`). While a child still has lessons to do, the portal is dark with the number left over it; when the last is done it lights up. `/tp` and other mods' teleports won't take anybody into the classroom. Out of it, a child free to go is asked whether to leave the classroom and go there; one still kept for lessons stays, and the teleport is refused.
 
 Nobody gets stuck. A child free to go who has tried to leave three times in thirty seconds and is still there ten seconds later is sent home anyway, and the server log says `STUCK:` with what the room was doing. A child kept for lessons in a room that has had nothing to ask for ten seconds has the lessons let go, with the same `STUCK:` line.
 

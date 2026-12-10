@@ -122,7 +122,9 @@ public final class Travel {
 	private static @Nullable String refusal(ServerPlayer player) {
 		if (Visit.of(player) != null || Places.isClassroom(player.level())) return "You're already in the classroom";
 		if (player.isDeadOrDying()) return "Not just now";
-		if (Places.heldElsewhere(player.level())) return "Not from here: leave this world first";
+		if (Places.heldElsewhere(player.level()) || justfatlard.pandorical.api.PandoricalApi.visits().heldBy(player) != null) {
+			return "Not from here: leave this world first";
+		}
 		// Whatever another mod has lent them would be put aside here as theirs, and given back as theirs.
 		net.minecraft.network.chat.Component lent = justfatlard.pandorical.api.PandoricalApi.loans().onLoan(player);
 		if (lent != null) return "Not while " + lent.getString();
@@ -522,91 +524,64 @@ public final class Travel {
 		}
 	}
 
-	private static int crossing;
-
-	/** A trip across the classroom's edge made by the classroom itself, which nothing else may make. */
+	/** A trip across the classroom's edge made by the classroom itself, which Pandorical's guard lets through. */
 	private static <T> T own(java.util.function.Supplier<T> trip) {
-		crossing++;
-		try {
-			return trip.get();
-		} finally {
-			crossing--;
-		}
+		return justfatlard.pandorical.api.PandoricalApi.visits().throughDoor(trip);
 	}
 
 	/**
-	 * Whether a teleport may carry this player to that level: across the classroom's edge only by the
-	 * classroom's own trips, since the way in and out is what puts things aside and hands them back,
-	 * and what keeps a child in for lessons. Someone in the classroom with no visit may leave.
+	 * Whether a teleport that is not the classroom's own may carry this player across its edge:
+	 * only someone standing in the classroom with no visit, out to an ordinary world.
 	 */
 	public static boolean mayCross(ServerPlayer player, ServerLevel to) {
-		if (crossing > 0) return true;
-		boolean inside = Places.isClassroom(player.level());
-		if (inside == Places.isClassroom(to)) return true;
-		return inside && Visit.of(player) == null;
+		if (!Places.isClassroom(player.level()) || Places.isClassroom(to) || Visit.of(player) != null) return false;
+		return !justfatlard.pandorical.api.PandoricalApi.realms().has(to, justfatlard.pandorical.api.RealmApi.Trait.DOORS_ONLY);
 	}
 
 	/**
-	 * Moved between dimensions by something that is not this mod. Out of the classroom that way
-	 * still counts as leaving it; into it with no visit is turned round.
-	 *
-	 * <p>Deferred a tick, never done here: this fires from the middle of {@code ServerPlayer.teleport},
-	 * which finishes by sending along every player still standing in the level just left. Turning
-	 * somebody round from in here puts them back in that level before that runs, the tail of the
-	 * outer teleport sends them in again, and this fires again with no stack ever unwinding, into a
-	 * StackOverflowError. A tick later the outer teleport is
-	 * over. The player is looked up afresh, because they may have logged out or died in between.
-	 * Queued with {@code schedule}, never {@code execute}: called on the server thread, as this is,
-	 * {@code execute} runs the task on the spot, inside the very teleport it was meant to wait out.
+	 * Whether this child may leave because they choose to: not while lessons keep them. Pandorical's
+	 * {@code Keeper.mayLeave} asks it before a teleport out is offered to the child as leaving; where it
+	 * is false, the teleport is refused.
 	 */
-	public static void changedLevel(ServerPlayer player, ServerLevel from, ServerLevel to) {
-		MinecraftServer server = to.getServer();
-		UUID id = player.getUUID();
-		if (Places.heldElsewhere(from) && !Places.heldElsewhere(to)) {
-			// Daily lessons refused while another mod held their things start now that it has given them back.
-			server.schedule(new net.minecraft.server.TickTask(server.getTickCount(), () -> {
-				ServerPlayer now = server.getPlayerList().getPlayer(id);
-				if (now != null && !Places.heldElsewhere(now.level())) Schedules.enforce(now);
-			}));
-		}
-		boolean out = Places.isClassroom(from) && !Places.isClassroom(to);
-		boolean in = !Places.isClassroom(from) && Places.isClassroom(to);
-		if (!out && !in) return;
-		server.schedule(new net.minecraft.server.TickTask(server.getTickCount(), () -> {
-			ServerPlayer now = server.getPlayerList().getPlayer(id);
-			if (now == null || now.isDeadOrDying()) return;
-			Visit visit = Visit.of(now);
-			if (out && visit != null && !Places.isClassroom(now.level())) {
-				// Lessons left are kept, and the next login brings the child back for them.
-				if (visit.lessons() > 0) Progress.of(now).setLessonsOwed(now, visit.lessons());
-				handBack(now, visit);
-			} else if (in && visit == null && Places.isClassroom(now.level())) {
-				LearningBlocks.LOGGER.info("[{}] {} arrived in the classroom without using /learn; sent to spawn",
-					LearningBlocks.MOD_ID, now.getGameProfile().name());
-				own(() -> now.teleport(spawnTrip(server)));
-			}
-		}));
+	public static boolean mayLeaveByChoice(ServerPlayer player) {
+		return !kept(player);
 	}
 
 	/**
-	 * Why a teleport command may not set this player down in this level, or null where it may.
-	 *
-	 * <p>Both ways across are refused, because both the way in and the way out do work a teleport skips: going in is
-	 * where a child's things are put aside, going out is where they come back. A teleport in would
-	 * put somebody in the room holding their own pack; a teleport out would run the whole leaving
-	 * off the back of a command that said nothing about it. So the command fails, naming the right one.
+	 * Gone from the classroom by another mod's door, told once the move is over (never from inside
+	 * it, where turning them round recurses): that still counts as leaving it.
 	 */
-	public static @Nullable String refuse(ServerPlayer player, ServerLevel level) {
-		String who = player.getGameProfile().name();
-		boolean inside = Visit.of(player) != null;
-		if (inside && !Places.isClassroom(level)) {
-			return who + " is in the classroom, which is holding what they carried in. Leaving is its own step: "
-				+ "/learn leave, or /execute as " + who + " run learn leave";
-		}
-		if (!inside && Places.isClassroom(level)) {
-			return "The classroom is entered with /learn, which puts a player's things aside on the way in: "
-				+ "/execute as " + who + " run learn";
-		}
-		return null;
+	static void leftClassroom(ServerPlayer player) {
+		if (player.isDeadOrDying() || Places.isClassroom(player.level())) return;
+		Visit visit = Visit.of(player);
+		if (visit == null) return;
+		// Lessons left are kept, and the next login brings the child back for them.
+		if (visit.lessons() > 0) Progress.of(player).setLessonsOwed(player, visit.lessons());
+		handBack(player, visit);
+	}
+
+	/** Come into the classroom with no visit, by whatever let them: sent to spawn. */
+	static void enteredClassroom(ServerPlayer player) {
+		if (player.isDeadOrDying() || !Places.isClassroom(player.level()) || Visit.of(player) != null) return;
+		LearningBlocks.LOGGER.info("[{}] {} arrived in the classroom without using /learn; sent to spawn",
+			LearningBlocks.MOD_ID, player.getGameProfile().name());
+		own(() -> player.teleport(spawnTrip(player.level().getServer())));
+	}
+
+	/** Out of another mod's world that held their things: daily lessons refused while it did start now. */
+	static void leftHeldWorld(ServerPlayer player) {
+		if (!Places.heldElsewhere(player.level())) Schedules.enforce(player);
+	}
+
+	/**
+	 * Why a teleport may not set this player down in the classroom, or null: Pandorical's crossing
+	 * guard asks it. Going in is where a child's things are put aside, which a teleport would skip, so
+	 * it fails naming the way in. A teleport out is offered to the child as leaving, where lessons
+	 * let them go by choice ({@link #mayLeaveByChoice}), and refused where they do not.
+	 */
+	public static @Nullable String refuseEntry(ServerPlayer player, ServerLevel level) {
+		if (Visit.of(player) != null || !Places.isClassroom(level)) return null;
+		return "The classroom is entered with /learn, which puts a player's things aside on the way in: "
+			+ "/execute as " + player.getGameProfile().name() + " run learn";
 	}
 }

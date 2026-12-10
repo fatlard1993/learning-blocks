@@ -78,8 +78,8 @@ The test mod's `TestDefaults` starts new readers on words, and `TestClientDefaul
 | `LogicTest` | Every kind of Logic round, answered wrong and right. |
 | `LogicCourseTest` | The Logic course: bands, gates, review and the parent view. |
 | `Tending` | Milestones across subjects, stuck rounds, join requests, /learn give, plots, and a relog through the real disconnect handler. |
-| `TeleportGuard` | Another mod's teleport neither takes a child out of the classroom nor brings anyone in. |
-| `PocketsAside` | Another mod's added inventory slot, the pointer and the crafting grid go aside at the classroom door and come home. |
+| `TeleportGuard` | Another mod's teleport or an operator's `/tp` neither takes a child kept for lessons out of the classroom (refused, not offered) nor brings anyone in. |
+| `PocketsAside` | Another mod's added inventory slot, the pointer and the crafting grid go aside at the classroom door and come home; a `/tp` out offers leaving. |
 | `ClickReach` | Animals, pens, tiles and pictures clicked by the client from where the child stands: reach and box sizes as a child gets them. |
 | `MissingTile` | A tile knocked loose goes into the hand, and one left out of hand goes back to the floor. |
 | `Pointing` | The reader whose turn it isn't points: a puff where they click, rate-limited, and nothing in the round changes. |
@@ -301,12 +301,12 @@ A word's optional `scene` (`puzzle/Scene.java`) is its setup and solve steps. `R
 
 ## Getting in and out
 
-One way in (`Travel.enter`) and one way out (`Travel.leave`); the command and the portal both use them. The `Visit` attachment on the player - persistent, copied on death - holds home and a Pandorical `Pack` (the inventory slot by slot, pointer and crafting grid, other mods' added slots, experience, effects, vitals and game mode), saved under the field names it always had (`kit`, `experience`, ...), written in the tick the pack is taken. The backstops:
+One way in (`Travel.enter`) and one way out (`Travel.leave`); the command and the portal both use them. The `Visit` attachment on the player - persistent, copied on death - holds home and a Pandorical `Pack` (the inventory slot by slot, pointer and crafting grid, other mods' added slots, experience, effects, vitals and game mode), saved under the field names it always had (`kit`, `experience`, ...), written in the tick the pack is taken. The classroom is a Pandorical realm (`HOLDS_PACK`, `DOORS_ONLY`) with a keeper (`ClassroomKeeper`) whose `leave` is `Travel.forceHome`. The backstops:
 
 - **Login**: logged out inside with a visit, they carry on in a fresh room; with a visit but somewhere else, they get their things back where they stand; inside with no visit, they go to spawn.
 - **Respawn**: a death inside ends the visit at the respawn.
-- **`AFTER_PLAYER_CHANGE_LEVEL`**: moved out by something else, they get their things back; moved in without a visit, they are sent to spawn. Both are deferred a tick with `server.execute`, never done inside the event, which fires from the middle of a teleport and can recurse without end if the player is turned round from there.
-- **`/tp`**: refused across the border either way, by `TeleportCommandMixin`.
+- **Crossings**: moved out by another mod's door, they get their things back; moved in without a visit, they are sent to spawn. Told by Pandorical's `onLeftRealm`/`onEnteredRealm` a tick after the move, never inside it, where turning a player round recurses without end.
+- **`/tp` and other mods' teleports**: refused across the border either way by Pandorical's crossing guard; the classroom's own trips go through `visits().throughDoor`. `ClassroomKeeper.refuseTeleport` names `/learn` for a teleport in; a teleport out is offered to the child as leaving (Pandorical's leave dialog) where `ClassroomKeeper.mayLeave(player, PLAYER)` (`Travel.mayLeaveByChoice`: no lessons keep them) lets them go, and refused where it does not.
 - **Forced**: `Travel.forceHome` (`/learn home`, and the stuck detector) is `goHome` with the visit's lessons cleared and the prize line skipped. `Travel.leave` records each try (`triedToLeave`); `Travel.checkStuck`, from `Classroom.care` each tick, sends home a child not kept with three tries in thirty seconds and none for ten, logging `STUCK:` with `Rooms.stateForLog` (round, busy, leaving and for how long, portal, readers, lessons, prizes, narration, where). `Room.strandedLessons` logs the same way. `Travel.wedgedForTests` makes every ordinary way home do nothing. The portal also takes a child wholly inside its opening for `Portal.SETTLED_IN` ticks who walked there themselves (any movement key held), any way round.
 
 ## Key Files
@@ -351,7 +351,7 @@ One way in (`Travel.enter`) and one way out (`Travel.leave`); the command and th
 | `mixin/TimePacketMixin.java` | A classroom child's time packets carry their own sky |
 | `classroom/Sky.java` | Each child's own sky, weather, dark and clouds in the classroom |
 | `feel/Feelings.java`, `feel/Gestures.java` | Feelings in bubbles over things, and doing words done |
-| `mixin/TeleportCommandMixin.java` | `/tp` refused across the border |
+| `classroom/ClassroomKeeper.java` | The classroom realm and visit keeper, told to Pandorical: its edge, its way out |
 | `data/learning-blocks-justfatlard/dimension*/classroom.json` | The classroom: void, its own clock (paused at noon) and timelines, no beds, no spawning |
 
 ## Notes moved from the README

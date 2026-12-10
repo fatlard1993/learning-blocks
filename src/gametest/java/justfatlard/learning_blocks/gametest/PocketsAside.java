@@ -15,7 +15,8 @@ import net.minecraft.world.item.Items;
 /**
  * The classroom puts aside another mod's added inventory slot (a stand-in for Map Plus Plus's map)
  * with the rest of what a child carries, along with the pointer and the little crafting grid: none
- * of it is in the room, and all of it comes home.
+ * of it is in the room, and all of it comes home. With no lessons keeping them, a {@code /tp} out is
+ * offered to the child as leaving rather than refused.
  */
 public final class PocketsAside implements FabricClientGameTest {
 
@@ -42,6 +43,11 @@ public final class PocketsAside implements FabricClientGameTest {
 			check(player.inventoryMenu.getCarried().isEmpty() && player.inventoryMenu.getCraftSlots().isEmpty(),
 				"the pointer or the crafting grid came into the classroom");
 			check(player.getInventory().countItem(Items.EMERALD) == 0, "the child's own things came into the classroom");
+			// With no lessons keeping them, an operator's /tp out is offered to them as leaving: asked, not moved.
+			server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
+				"execute in minecraft:overworld run tp " + player.getGameProfile().name() + " 0.5 100 0.5");
+			check(Places.isClassroom(player.level()) && Visit.of(player) != null, "/tp took the child out without asking");
+			check(justfatlard.pandorical.realm.LeaveOffers.pending(player) != null, "/tp out of the classroom did not offer leaving");
 			Travel.forceHome(player);
 		});
 		session.waitTicks(5);

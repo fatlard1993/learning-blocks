@@ -12,8 +12,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Relative;
 
 /**
- * Another mod's teleport (made the way a teleport menu makes it) does not take a child out of the
- * classroom or bring anyone in; the portal and /learn still do.
+ * Another mod's teleport (made the way a teleport menu makes it), or an operator's /tp, does not take
+ * a child out of the classroom or bring anyone in; the portal and /learn still do.
  */
 public final class TeleportGuard implements FabricClientGameTest {
 
@@ -36,6 +36,12 @@ public final class TeleportGuard implements FabricClientGameTest {
 			check(!moved, "another mod's teleport out reported success");
 			check(Places.isClassroom(player.level()), "another mod's teleport took the child out of the classroom");
 			check(Visit.of(player) != null && Travel.lessons(player) == 3, "the visit or its lessons changed");
+			// Nor does an operator's /tp: refused outright, not offered as leaving, the child staying for their lessons.
+			server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
+				"execute in minecraft:overworld run tp " + name[0] + " 0.5 100 0.5");
+			check(Places.isClassroom(player.level()), "/tp took the child out of the classroom");
+			check(Visit.of(player) != null && Travel.lessons(player) == 3, "/tp changed the visit or its lessons");
+			check(justfatlard.pandorical.realm.LeaveOffers.pending(player) == null, "a child kept for lessons was offered leaving");
 		});
 		session.waitTicks(10);
 		session.onServer(server -> {
@@ -51,6 +57,9 @@ public final class TeleportGuard implements FabricClientGameTest {
 			check(classroom != null, "no classroom level");
 			player.teleportTo(classroom, 0.5, 70, 0.5, Set.<Relative>of(), 0, 0, true);
 			check(!Places.isClassroom(player.level()), "another mod's teleport carried someone into the classroom");
+			server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),
+				"execute in learning-blocks-justfatlard:classroom run tp " + name[0] + " 0.5 70 0.5");
+			check(!Places.isClassroom(player.level()), "/tp carried someone into the classroom");
 		});
 	}
 
