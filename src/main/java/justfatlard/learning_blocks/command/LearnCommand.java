@@ -672,7 +672,7 @@ public final class LearnCommand {
 		context.getSource().sendSuccess(() -> Component.literal(player.getGameProfile().name() + ": "
 			+ Stages.describe(Progress.of(player)) + "; numbers " + justfatlard.learning_blocks.numbers.NumberCourse.describe(Progress.of(player))
 			+ "; logic " + justfatlard.learning_blocks.logic.LogicCourse.describe(Progress.of(player))
-			+ ". Stages here: 0 (letters), " + String.join(", ", Stages.labels()) + "; numbers N0a to N2b; logic L0a to L3b"), false);
+			+ ". Stages here: 0 (letters), " + String.join(", ", Stages.labels()) + "; numbers N0a to N4b; logic L0a to L3b"), false);
 		return 1;
 	}
 
@@ -684,7 +684,7 @@ public final class LearnCommand {
 		ServerPlayer player = EntityArgument.getPlayer(context, "player");
 		String asked = net.minecraft.commands.arguments.StringArgument.getString(context, "stage");
 		Progress progress = Progress.of(player);
-		// Numbers' bands, N0a to N2b: the ones before mastered, it and those after not.
+		// Numbers' bands, N0a to N4b: the ones before mastered, it and those after not.
 		var numbersBand = justfatlard.learning_blocks.numbers.NumberCourse.band(asked);
 		// Logic's bands, L0a to L3b, the same way.
 		var logicBand = justfatlard.learning_blocks.logic.LogicCourse.band(asked);

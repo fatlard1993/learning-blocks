@@ -50,11 +50,13 @@ Reading, Numbers and Logic share one classroom, one voice, one Toybox, one prize
 
 ### Numbers
 
-Counting to 20, adding and taking away within 10, and number sense, in three stages of two bands each. Number tiles are wooden blocks with a numeral (0 to 20) and the same amount in dots.
+Counting to 20, adding and taking away within 10, and number sense, in five stages of two bands each. Number tiles are wooden blocks with a numeral (0 to 20) and the same amount in dots.
 
 - **N0, numbers 0 to 10**: "Which block says... five?", quick looks (a die's face or a ten-frame flashed for two seconds), and number words read in letter tiles.
 - **N1, counting to 10 with real things**: "How many pigs?", "Make five!" (exactly that many come out of the button), "Every kitten needs a bed!", and Bob with number cards.
 - **N2, comparing and order**: which pen has more, fewer or the same, which tower is taller, a number line to put in order, what comes before or after.
+- **N3, numbers to 20**: "Which block says... fourteen?" (11 to 15, then 16 to 20), and counting past ten.
+- **N4, adding and taking away**: "Here are three pigs. One more comes! How many now?" and "Two go home! How many are left?", with the number sentence on the board (3 + 1 = _); totals to 5, then to 10. A wrong guess tells the story again, each group glowing, rather than counting the answer aloud.
 
 ### Logic
 
@@ -158,7 +160,7 @@ Operators only (`/learn teach` also for names in `teachers`):
 | `/learn daily <reader> with <other\|nobody>` | Pair two readers for their daily lessons |
 | `/learn pair <a> <b>`, `/learn unpair <player>` | Put two readers in one room, or part them |
 | `/learn subjects <player> [reading on\|off\|default] [numbers ...] [logic ...]` | Show or set a child's subjects; `default` follows the server setting |
-| `/learn stage <player> [n]` | Show or set a reader's stage: `0` (letters), `1` (start over), a band such as `1b`, or a Numbers band `N0a` to `N2b` or Logic band `L0a` to `L3b`. Everything from there up is learned again; what it paid stays paid |
+| `/learn stage <player> [n]` | Show or set a reader's stage: `0` (letters), `1` (start over), a band such as `1b`, or a Numbers band `N0a` to `N4b` or Logic band `L0a` to `L3b`. Everything from there up is learned again; what it paid stays paid |
 | `/learn progress <player> [export]` | A reader's progress screen; `export` writes it to `config/learning-blocks/reports/<uuid>-<player>.json` |
 | `/learn words all`, `/learn words <player>`, `/learn phrases` | Every word, someone else's words, every recorded phrase |
 | `/learn give <player> <thing>` | Give a child another copy of a plushie or toy they have already earned |

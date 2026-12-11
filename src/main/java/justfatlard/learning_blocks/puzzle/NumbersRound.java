@@ -78,7 +78,9 @@ public abstract class NumbersRound extends SubjectRound {
 		return switch (stage) {
 			case 0 -> "phrase/next_level_numbers";
 			case 1 -> "phrase/next_level_counting";
-			default -> "phrase/next_level_comparing";
+			case 2 -> "phrase/next_level_comparing";
+			case 3 -> "phrase/next_level_twenty";
+			default -> "phrase/next_level_adding";
 		};
 	}
 
@@ -87,7 +89,9 @@ public abstract class NumbersRound extends SubjectRound {
 		return switch (stage) {
 			case 0 -> "You know your numbers! Ready for more numbers!";
 			case 1 -> "You can count to ten! Ready for more!";
-			default -> "You know more and fewer! Ready for more numbers!";
+			case 2 -> "You know more and fewer! Ready for more numbers!";
+			case 3 -> "You know your numbers to twenty! Ready for more!";
+			default -> "You can add and take away! Well done!";
 		};
 	}
 

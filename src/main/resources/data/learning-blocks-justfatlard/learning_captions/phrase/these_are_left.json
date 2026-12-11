@@ -1,0 +1,20 @@
+{
+	"duration": 1.022,
+	"words": [
+		{
+			"text": "These",
+			"start": 0.0,
+			"end": 0.244
+		},
+		{
+			"text": "are",
+			"start": 0.267,
+			"end": 0.372
+		},
+		{
+			"text": "left.",
+			"start": 0.406,
+			"end": 1.022
+		}
+	]
+}

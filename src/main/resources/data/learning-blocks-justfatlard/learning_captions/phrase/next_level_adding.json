@@ -1,0 +1,45 @@
+{
+	"duration": 3.28,
+	"words": [
+		{
+			"text": "You",
+			"start": 0.068,
+			"end": 0.08
+		},
+		{
+			"text": "can",
+			"start": 0.14,
+			"end": 0.32
+		},
+		{
+			"text": "add",
+			"start": 0.4,
+			"end": 0.64
+		},
+		{
+			"text": "and",
+			"start": 0.68,
+			"end": 0.8
+		},
+		{
+			"text": "take",
+			"start": 0.864,
+			"end": 1.12
+		},
+		{
+			"text": "away!",
+			"start": 1.232,
+			"end": 1.76
+		},
+		{
+			"text": "Well",
+			"start": 1.888,
+			"end": 2.4
+		},
+		{
+			"text": "done!",
+			"start": 2.544,
+			"end": 3.28
+		}
+	]
+}

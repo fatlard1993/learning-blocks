@@ -1,0 +1,50 @@
+{
+	"duration": 3.28,
+	"words": [
+		{
+			"text": "You",
+			"start": 0.21,
+			"end": 0.24
+		},
+		{
+			"text": "know",
+			"start": 0.272,
+			"end": 0.4
+		},
+		{
+			"text": "your",
+			"start": 0.432,
+			"end": 0.56
+		},
+		{
+			"text": "numbers",
+			"start": 0.63,
+			"end": 1.12
+		},
+		{
+			"text": "to",
+			"start": 1.173,
+			"end": 1.28
+		},
+		{
+			"text": "twenty!",
+			"start": 1.349,
+			"end": 1.84
+		},
+		{
+			"text": "Ready",
+			"start": 1.947,
+			"end": 2.48
+		},
+		{
+			"text": "for",
+			"start": 2.5,
+			"end": 2.56
+		},
+		{
+			"text": "more!",
+			"start": 2.656,
+			"end": 3.28
+		}
+	]
+}

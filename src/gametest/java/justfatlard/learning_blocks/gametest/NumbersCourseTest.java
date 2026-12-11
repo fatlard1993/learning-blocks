@@ -78,6 +78,14 @@ public final class NumbersCourseTest implements FabricClientGameTest {
 			check(NumberCourse.current(progress).code().equals("N2b"), "/learn stage N2b did not put them there: " + NumberCourse.describe(progress));
 			SubjectRound towers = Numbers.INSTANCE.round(player, "towers", null, random);
 			check(towers != null && towers.item().equals("numbers:tower:diff"), "N2b's towers are not how-many-more: " + (towers == null ? null : towers.item()));
+			// To twenty, and adding and taking away.
+			server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "learn stage " + player.getGameProfile().name() + " N3a");
+			SubjectRound teen = Numbers.INSTANCE.round(player, "find", null, random);
+			check(teen != null && List.of("11", "12", "13", "14", "15").contains(((justfatlard.learning_blocks.puzzle.NumbersRound) teen).target()),
+				"N3a did not ask for 11 to 15: " + (teen == null ? null : teen.item()));
+			server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "learn stage " + player.getGameProfile().name() + " N4b");
+			SubjectRound sum = Numbers.INSTANCE.round(player, null, null, random);
+			check(sum != null && sum.item().matches("numbers:(add|take):big"), "N4b's round is not adding or taking away to ten: " + (sum == null ? null : sum.item()));
 			NumberCourse.putAt(player, NumberCourse.band("N1a"));
 			check(NumberCourse.current(progress).code().equals("N1a"), "putAt N1a did not");
 

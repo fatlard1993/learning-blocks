@@ -23,6 +23,7 @@ import justfatlard.learning_blocks.puzzle.PictureRound;
 import justfatlard.learning_blocks.puzzle.Room;
 import justfatlard.learning_blocks.puzzle.Rooms;
 import justfatlard.learning_blocks.puzzle.SubjectRound;
+import justfatlard.learning_blocks.puzzle.SumRound;
 import justfatlard.learning_blocks.puzzle.ToyboxRound;
 import justfatlard.learning_blocks.puzzle.TowersRound;
 import justfatlard.learning_blocks.puzzle.Word;
@@ -166,7 +167,7 @@ public final class Numbers implements Subject {
 	static List<String> candidates(Progress progress, Kind kind, Band band) {
 		boolean first = band.code().endsWith("a");
 		return switch (kind) {
-			case FIND, COUNT -> kind == band.main() ? band.mainTargets() : range(1, first ? 5 : 10);
+			case FIND, COUNT -> kind == band.main() ? band.mainTargets() : band.stage() == 3 ? range(11, 15) : range(1, first ? 5 : 10);
 			case LOOK -> range(1, first ? 3 : 6);
 			case NAME -> readNumberWords(progress, band);
 			case MAKE, PICTURE -> range(first ? 1 : 3, first ? 5 : 10);
@@ -182,6 +183,7 @@ public final class Numbers implements Subject {
 			case PENS -> List.of("more", "fewer", "same");
 			case TOWERS -> kind == band.main() ? band.mainTargets() : List.of("taller", "shorter");
 			case ORDER -> first ? List.of("5") : List.of("5", "10");
+			case ADD, TAKE -> List.of(first ? "small" : "big");
 			default -> NumberCourse.targets(kind);
 		};
 	}
@@ -197,13 +199,13 @@ public final class Numbers implements Subject {
 		int stage = band.stage();
 		boolean first = band.code().endsWith("a");
 		int lo = band.code().equals("N0a") ? 1 : 0;
-		int hi = band.code().equals("N0a") ? 5 : 10;
+		int hi = band.code().equals("N0a") ? 5 : stage >= 3 ? 20 : 10;
 		try {
 			return switch (kind) {
 				case FIND -> new NumberRound(room, Integer.parseInt(target), lo, hi, stage, random);
 				case LOOK -> new LookRound(room, Integer.parseInt(target), 1, first && stage == 0 ? 5 : 10, stage, random);
 				case NAME -> new NameRound(room, Integer.parseInt(target), 0, 10, stage, random);
-				case COUNT -> new CountRound(room, Integer.parseInt(target), false, 1, 10, stage, random);
+				case COUNT -> new CountRound(room, Integer.parseInt(target), false, 1, Math.max(10, hi), stage, random);
 				case TEAM -> new CountRound(room, Integer.parseInt(target), true, 1, 10, stage, random);
 				case MAKE -> new MakeRound(room, Integer.parseInt(target), 1, 10, stage, random);
 				case BEDS -> new BedsRound(room, Integer.parseInt(target), stage, random);
@@ -219,6 +221,7 @@ public final class Numbers implements Subject {
 				case ORDER -> new OrderRound(room, Integer.parseInt(target), stage, random);
 				case NEXT -> new NextRound(room, target, target.equals("after") ? random.nextInt(10) : 1 + random.nextInt(10), stage, random);
 				case PICTURE -> new PictureRound(room, Integer.parseInt(target), stage, random);
+				case ADD, TAKE -> new SumRound(room, kind, target, stage, random);
 			};
 		} catch (NumberFormatException e) {
 			return null;
@@ -252,7 +255,9 @@ public final class Numbers implements Subject {
 		lines.add("Numbers: " + NumberCourse.describe(progress));
 		lines.add("  numerals " + masteredOf(progress, items(Kind.FIND, 0, 10)) + " of 11, counting " + masteredOf(progress, items(Kind.COUNT, 1, 10))
 			+ " of 10, comparing " + masteredOf(progress, List.of(Kind.PENS.item("more"), Kind.PENS.item("fewer"), Kind.PENS.item("same"),
-				Kind.TOWERS.item("taller"), Kind.TOWERS.item("shorter"), Kind.TOWERS.item("diff"))) + " of 6 mastered");
+				Kind.TOWERS.item("taller"), Kind.TOWERS.item("shorter"), Kind.TOWERS.item("diff"))) + " of 6, to twenty "
+			+ masteredOf(progress, items(Kind.FIND, 11, 20)) + " of 10, adding and taking away " + masteredOf(progress, List.of(Kind.ADD.item("small"),
+				Kind.TAKE.item("small"), Kind.ADD.item("big"), Kind.TAKE.item("big"))) + " of 4 mastered");
 		List<String> mixups = mixups(progress, 3);
 		if (!mixups.isEmpty()) lines.add("  mixes up " + String.join(", ", mixups));
 		return lines;

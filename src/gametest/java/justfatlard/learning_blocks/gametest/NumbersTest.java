@@ -180,10 +180,19 @@ public final class NumbersTest implements FabricClientGameTest {
 		play(session, "next", "after", NextRound.class, true, null, null);
 		play(session, "next", "before", NextRound.class, false, null, null);
 		play(session, "picture", "3", PictureRound.class, true, null, null);
+		// Adding and taking away: the story has happened by the time it asks, and the sum is the sentence's.
+		play(session, "add", "small", justfatlard.learning_blocks.puzzle.SumRound.class, true, null, round -> {
+			check(round.happened(), "adding asked before the more came");
+			check(round.first() + round.change() == round.sum() && round.sum() >= 2 && round.sum() <= 5, "a small sum is " + round.first() + "+" + round.change() + "=" + round.sum());
+		});
+		play(session, "take", "big", justfatlard.learning_blocks.puzzle.SumRound.class, true, null, round -> {
+			check(round.happened(), "taking away asked before any went home");
+			check(round.first() - round.change() == round.sum() && round.first() >= 6 && round.sum() >= 1, "a big take-away is " + round.first() + "-" + round.change() + "=" + round.sum());
+		});
 
 		session.onServer(server -> {
 			ServerPlayer player = session.player();
-			check(Progress.of(player).doneToday("numbers") == 22, "the numbers rounds were not all counted: " + Progress.of(player).doneToday("numbers"));
+			check(Progress.of(player).doneToday("numbers") == 24, "the numbers rounds were not all counted: " + Progress.of(player).doneToday("numbers"));
 		});
 		session.command("/learn leave");
 		Waits.until(session, 300, "never got home", () -> !justfatlard.learning_blocks.classroom.Places.isClassroom(session.player().level()));

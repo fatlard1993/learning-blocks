@@ -19,6 +19,9 @@ import org.jspecify.annotations.Nullable;
  *   for every kitten; their own Toybox; scenes; Bob with number cards; what's wrong.</li>
  *   <li>N2, comparing and order: which pen has more; towers; a number line in order; what comes
  *   after and before; the picture with that many.</li>
+ *   <li>N3, numbers to 20: which block says it (11-15, then 16-20), and counting past ten.</li>
+ *   <li>N4, adding and taking away within 10, with real things and the number sentence on the
+ *   board: totals to 5, then to 10.</li>
  * </ul>
  *
  * <p>Items are {@code numbers:<kind>:<target>}: {@code numbers:numeral:5}, {@code numbers:count:7},
@@ -32,7 +35,7 @@ public final class NumberCourse {
 		COUNT("count", "count"), MAKE("make", "make"), BEDS("beds", "beds"), TOYBOX("toybox", "toybox"), SCENE("scene", "scene"),
 		BOB("bob", "bob"), FIX("fix", "fix"), TEAM("team", "team"),
 		PENS("pens", "compare"), TOWERS("towers", "tower"), ORDER("order", "order"), NEXT("next", "next"), PICTURE("picture", "picture"),
-		MORE("more", "more");
+		MORE("more", "more"), ADD("add", "add"), TAKE("take", "take");
 
 		public final String id;
 		public final String key;
@@ -86,15 +89,20 @@ public final class NumberCourse {
 		new Band("N2a", 2, join(items(Kind.PENS, List.of("more", "fewer", "same")), items(Kind.TOWERS, List.of("taller", "shorter"))),
 			Kind.PENS, List.of("more", "fewer", "same"), List.of(Kind.TOWERS, Kind.ORDER, Kind.PICTURE)),
 		new Band("N2b", 2, join(items(Kind.TOWERS, List.of("diff")), join(items(Kind.ORDER, List.of("5", "10")), List.of(Kind.NEXT.item("after"), Kind.NEXT.item("before")))),
-			Kind.TOWERS, List.of("diff"), List.of(Kind.ORDER, Kind.NEXT, Kind.PICTURE, Kind.MORE))
+			Kind.TOWERS, List.of("diff"), List.of(Kind.ORDER, Kind.NEXT, Kind.PICTURE, Kind.MORE)),
+		new Band("N3a", 3, items(Kind.FIND, range(11, 15)), Kind.FIND, range(11, 15), List.of(Kind.COUNT)),
+		new Band("N3b", 3, items(Kind.FIND, range(16, 20)), Kind.FIND, range(16, 20), List.of(Kind.COUNT)),
+		new Band("N4a", 4, join(items(Kind.ADD, List.of("small")), items(Kind.TAKE, List.of("small"))), Kind.ADD, List.of("small"), List.of(Kind.TAKE)),
+		new Band("N4b", 4, join(items(Kind.ADD, List.of("big")), items(Kind.TAKE, List.of("big"))), Kind.ADD, List.of("big"), List.of(Kind.TAKE))
 	);
 
 	public static List<String> targets(Kind kind) {
 		return switch (kind) {
-			case FIND -> range(0, 10);
+			case FIND -> range(0, 20);
 			case LOOK -> range(1, 10);
 			case NAME -> List.of("6", "10");
-			case COUNT, MAKE, PICTURE -> range(1, 10);
+			case COUNT -> range(1, 15);
+			case MAKE, PICTURE -> range(1, 10);
 			case BEDS -> range(1, 4);
 			case TOYBOX -> List.of("toys", "plushies");
 			case SCENE -> List.of("pigs", "cakes");
@@ -105,6 +113,7 @@ public final class NumberCourse {
 			case ORDER -> List.of("5", "10");
 			case NEXT -> List.of("after", "before");
 			case MORE -> List.of("apples");
+			case ADD, TAKE -> List.of("small", "big");
 		};
 	}
 
@@ -132,11 +141,13 @@ public final class NumberCourse {
 
 	public static String describe(Progress progress) {
 		Band band = current(progress);
-		if (band == null) return "all of N0-N2 done";
+		if (band == null) return "all of N0-N4 done";
 		return band.code() + ", " + switch (band.stage()) {
 			case 0 -> "numbers 0 to 10";
 			case 1 -> "counting to 10";
-			default -> "comparing and order";
+			case 2 -> "comparing and order";
+			case 3 -> "numbers to 20";
+			default -> "adding and taking away";
 		};
 	}
 
