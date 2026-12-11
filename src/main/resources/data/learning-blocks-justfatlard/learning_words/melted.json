@@ -27,7 +27,7 @@
       {
         "type": "place_block",
         "block": "minecraft:ice",
-        "lasts": 10
+        "lasts": 40
       },
       {
         "type": "particles",
@@ -37,7 +37,7 @@
         "at": "player",
         "sound": "minecraft:block.fire.extinguish",
         "pitch": 1.6,
-        "repeat": 2,
+        "repeat": 6,
         "every": 6
       },
       {
