@@ -263,7 +263,7 @@ public final class Progress {
 		String key = justfatlard.learning_blocks.puzzle.Letters.caseKey(letter);
 		if (right && firstTry) hit(key);
 		if (right) memory.right(key, firstTry, today());
-		else memory.missed(key, null, masteredAt());
+		else memory.missed(key, null, masteredAt(), today());
 		save(player);
 	}
 
@@ -278,6 +278,11 @@ public final class Progress {
 
 	public int clean(justfatlard.learning_blocks.puzzle.Word word) {
 		return memory.clean(Memory.wordKey(word.id().toString()));
+	}
+
+	/** The clean answers the child's own screens show: never fewer after a miss. */
+	public int shownClean(justfatlard.learning_blocks.puzzle.Word word) {
+		return memory.shownClean(Memory.wordKey(word.id().toString()));
 	}
 
 	public boolean mastered(justfatlard.learning_blocks.puzzle.Word word) {
@@ -365,12 +370,12 @@ public final class Progress {
 	 * was built, and every tile that differs is a mix-up of that sound with the one put in its place.
 	 */
 	public void wordMissed(ServerPlayer player, justfatlard.learning_blocks.puzzle.Word target, java.util.List<String> built) {
-		memory.missed(Memory.wordKey(target.id().toString()), String.join("", built), masteredAt());
+		memory.missed(Memory.wordKey(target.id().toString()), String.join("", built), masteredAt(), today());
 		List<String> tiles = target.tiles();
 		if (tiles.size() == built.size()) {
 			for (int i = 0; i < tiles.size(); i++) {
 				if (tiles.get(i).equals(built.get(i))) continue;
-				memory.missed(Memory.tileKey(tiles.get(i)), built.get(i), masteredAt());
+				memory.missed(Memory.tileKey(tiles.get(i)), built.get(i), masteredAt(), today());
 				memory.mixedUp(tiles.get(i), built.get(i));
 			}
 		}
@@ -380,7 +385,7 @@ public final class Progress {
 	public void letterAnswered(ServerPlayer player, String target, String picked, boolean firstTry) {
 		if (target.equals(picked)) memory.right(Memory.tileKey(target), firstTry, today());
 		else {
-			memory.missed(Memory.tileKey(target), picked, masteredAt());
+			memory.missed(Memory.tileKey(target), picked, masteredAt(), today());
 			memory.mixedUp(target, picked);
 		}
 		save(player);
@@ -565,7 +570,7 @@ public final class Progress {
 	}
 
 	public void itemMissed(ServerPlayer player, String key, String picked) {
-		memory.missed(key, picked, masteredAt());
+		memory.missed(key, picked, masteredAt(), today());
 		save(player);
 	}
 
@@ -637,7 +642,7 @@ public final class Progress {
 	}
 
 	public void sentenceMissed(ServerPlayer player, String goal, String built) {
-		memory.missed(sentenceKey(goal), built, masteredAt());
+		memory.missed(sentenceKey(goal), built, masteredAt(), today());
 		save(player);
 	}
 

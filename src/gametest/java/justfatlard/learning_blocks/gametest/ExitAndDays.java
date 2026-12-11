@@ -210,6 +210,17 @@ public final class ExitAndDays implements FabricClientGameTest {
 			check(progress.cleanCountsToday(sat) && progress.usedToday().isEmpty(), "a new day did not start over");
 			progress.wordRight(player, sat, true, List.of());
 			check(progress.clean(sat) == before + 1, "the next day's clean completion did not count");
+
+			// A miss on something not yet mastered gives back one clean answer, and only one a day.
+			int clean = progress.clean(sat);
+			check(progress.shownClean(sat) == clean, "the child's pips show " + progress.shownClean(sat) + ", not " + clean);
+			if (clean < Progress.masteredAt()) {
+				progress.wordMissed(player, sat, List.of("c", "a", "t"));
+				check(progress.clean(sat) == clean - 1, "a miss did not give back a clean answer: " + clean + " -> " + progress.clean(sat));
+				check(progress.shownClean(sat) == clean, "the child's pips lost one to a miss: " + progress.shownClean(sat));
+				progress.wordMissed(player, sat, List.of("c", "a", "t"));
+				check(progress.clean(sat) == clean - 1, "a second miss the same day gave back another: " + progress.clean(sat));
+			}
 		});
 
 		// Offline names: the server's profile cache.

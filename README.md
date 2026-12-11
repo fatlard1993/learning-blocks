@@ -68,7 +68,7 @@ Thinking skills in four stages of two bands each.
 
 ## Progress
 
-- **Mastery.** A word, letter, number or other item is mastered after three clean answers (right first time, nothing wrong tried before) on three different days. Only one clean answer a day counts; more rounds are practice and still count as lessons. A miss neither adds nor takes away. The number is `mastery_clean`.
+- **Mastery.** A word, letter, number or other item is mastered after three clean answers (right first time, nothing wrong tried before) on three different days. Only one clean answer a day counts; more rounds are practice and still count as lessons. A miss on something not yet mastered gives one clean answer back (at most one a day), so guessing never adds up to mastery, though the child's own screens never take a pip away; something mastered stays mastered. The number is `mastery_clean`.
 - **Stages and bands.** Long stages are split into bands (1a, 1b, 1c...), each 4 to 15 words. A child moves on when every word of their band is mastered, hears "You're ready for new words!", and starts the next with a fresh room. `/learn stage` moves a child by hand.
 - **Review.** About three rounds in ten (`review_share`) are something missed lately or due for another look. Nothing a child sees counts what they got wrong.
 - **No repeats in a day.** A word asked once is not asked again that day while the band has another.

@@ -35,8 +35,18 @@ public final class Memory {
 		int box;
 		long seen;
 		final List<String> mixups;
+		/** The day a miss last took back a clean answer: one a day, as only one clean answer a day counts. */
+		String docked;
+		/** The most clean answers it has had: what the child's own screens show, so a miss never takes a pip away in front of them. */
+		int best;
 
 		Item(int attempts, int firstTry, int misses, int box, long seen, List<String> mixups) {
+			this(attempts, firstTry, misses, box, seen, mixups, "", firstTry);
+		}
+
+		Item(int attempts, int firstTry, int misses, int box, long seen, List<String> mixups, String docked, int best) {
+			this.docked = docked;
+			this.best = Math.max(best, firstTry);
 			this.attempts = attempts;
 			this.firstTry = firstTry;
 			this.misses = misses;
@@ -51,7 +61,9 @@ public final class Memory {
 			Codec.INT.optionalFieldOf("misses", 0).forGetter(item -> item.misses),
 			Codec.INT.optionalFieldOf("box", 1).forGetter(item -> item.box),
 			Codec.LONG.optionalFieldOf("seen", 0L).forGetter(item -> item.seen),
-			Codec.STRING.listOf().optionalFieldOf("mixups", List.of()).forGetter(item -> List.copyOf(item.mixups))
+			Codec.STRING.listOf().optionalFieldOf("mixups", List.of()).forGetter(item -> List.copyOf(item.mixups)),
+			Codec.STRING.optionalFieldOf("docked", "").forGetter(item -> item.docked),
+			Codec.INT.optionalFieldOf("best", 0).forGetter(item -> item.best)
 		).apply(instance, Item::new));
 
 		public int attempts() {
@@ -188,9 +200,16 @@ public final class Memory {
 		return item == null ? 0 : item.firstTry;
 	}
 
+	/** The clean answers to show the child: the most it has had, never fewer after a miss. */
+	public int shownClean(String key) {
+		Item item = items.get(key);
+		return item == null ? 0 : Math.max(item.best, item.firstTry);
+	}
+
 	void master(String key, int clean) {
 		Item item = items.computeIfAbsent(key, k -> new Item(0, 0, 0, 1, rounds, List.of()));
 		item.firstTry = Math.max(item.firstTry, clean);
+		item.best = Math.max(item.best, item.firstTry);
 		item.attempts = Math.max(item.attempts, clean);
 		item.box = TOP_BOX;
 		item.seen = rounds - 200;
@@ -199,6 +218,7 @@ public final class Memory {
 	void setClean(String key, int clean) {
 		Item item = items.computeIfAbsent(key, k -> new Item(0, 0, 0, 1, rounds, List.of()));
 		item.firstTry = clean;
+		item.best = clean;
 		item.attempts = Math.max(item.attempts, clean);
 	}
 
@@ -222,19 +242,30 @@ public final class Memory {
 		Item item = touch(key);
 		if (firstTry) {
 			// Clean on as many days as mastery asks: a second clean one the same day is practice, not progress.
-			if (count(key, day)) item.firstTry++;
+			if (count(key, day)) {
+				item.firstTry++;
+				item.best = Math.max(item.best, item.firstTry);
+			}
 			item.box = Math.min(TOP_BOX, item.box + 1);
 		}
 	}
 
 	/**
-	 * Missed, with what was chosen instead: back to box 1, and the mix-up remembered. Something
-	 * already mastered only drops a box, and stays mastered: a slip is not forgetting.
+	 * Missed, with what was chosen instead: back to box 1, and the mix-up remembered. Something not
+	 * yet mastered also gives back one clean answer, at most one a day, so mastery means usually right
+	 * first time, not three lucky days among many misses: a child guessing among three is clean one
+	 * round in three and would otherwise master anything by waiting. Something already mastered only
+	 * drops a box, and stays mastered: a slip is not forgetting.
 	 */
-	void missed(String key, @Nullable String instead, int masteredAt) {
+	void missed(String key, @Nullable String instead, int masteredAt, String day) {
 		Item item = touch(key);
 		item.misses++;
-		item.box = item.firstTry >= masteredAt ? Math.max(1, item.box - 1) : 1;
+		boolean mastered = item.firstTry >= masteredAt;
+		item.box = mastered ? Math.max(1, item.box - 1) : 1;
+		if (!mastered && item.firstTry > 0 && !day.equals(item.docked)) {
+			item.firstTry--;
+			item.docked = day;
+		}
 		if (instead != null) {
 			item.mixups.add(instead);
 			while (item.mixups.size() > MIXUPS_KEPT) item.mixups.removeFirst();

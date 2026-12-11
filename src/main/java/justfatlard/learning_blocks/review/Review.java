@@ -327,7 +327,7 @@ public final class Review {
 				return letter == null ? tile : letter.shown();
 			}).toList());
 			parts.add(Ui.button("tricky:" + word.id(), x, y, width, 22, shown).prop(ComponentType.PROP_TOOLTIP, "Hear " + shown));
-			int hits = progress.clean(word);
+			int hits = progress.shownClean(word);
 			int at = Progress.masteredAt();
 			for (int p = 0; p < Math.min(at, 5); p++) {
 				boolean filled = p < Math.min(hits, 5) || hits >= at;
@@ -727,7 +727,7 @@ public final class Review {
 					boolean practise = isRead && progress != null && practise(progress, justfatlard.learning_blocks.reward.Memory.wordKey(id));
 					cards.add(Ui.button("word:" + id, x, y, CARD_W, CARD_H - 2, "", practise ? PRACTISE : null).build());
 					if (practise) cards.add(star("star:" + id, x + 2, y + 1).build());
-					if (isRead && progress != null) pips(cards, id, progress.clean(word), x, y);
+					if (isRead && progress != null) pips(cards, id, progress.shownClean(word), x, y);
 					cards.add(picture("pic:" + id, word, x + (CARD_W - 24) / 2, y - 2).build());
 					cards.add(new ComponentBuilder("label:" + id, ComponentType.TEXT).bounds(x, y + 25, CARD_W, 10)
 						.prop(ComponentType.PROP_TEXT, word.text()).prop(ComponentType.PROP_ALIGN, "center")
