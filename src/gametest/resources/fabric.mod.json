@@ -16,6 +16,7 @@
     ],
     "fabric-client-gametest": [
       "justfatlard.learning_blocks.gametest.SmokeTest",
+      "justfatlard.learning_blocks.gametest.VillageSchoolhouse",
       "justfatlard.learning_blocks.gametest.LessonsWait",
       "justfatlard.learning_blocks.gametest.ArenaLessons",
       "justfatlard.learning_blocks.gametest.BlendNarration",

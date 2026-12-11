@@ -298,6 +298,10 @@ public class LearningBlocks implements ModInitializer {
 		});
 
 		UseBlockCallback.EVENT.register(Rooms::useBlock);
+		// A village schoolhouse's class register is a door into the classroom, and Village Builder,
+		// when it is here, builds the schoolhouse.
+		UseBlockCallback.EVENT.register(justfatlard.learning_blocks.classroom.Schoolhouse::useBlock);
+		justfatlard.learning_blocks.classroom.Schoolhouse.register();
 		// Before other mods' listeners: what a child clicks in the classroom is the classroom's, and a
 		// room villager must not open another mod's dialogue or a trade.
 		net.minecraft.resources.Identifier first = id("classroom_first");

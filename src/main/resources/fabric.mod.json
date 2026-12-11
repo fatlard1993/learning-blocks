@@ -29,7 +29,8 @@
 		"chest-utils": "*",
 		"lets-cook-justfatlard": "*",
 		"poopsmith": "*",
-		"pvp-dimensions-justfatlard": "*"
+		"pvp-dimensions-justfatlard": "*",
+		"village-builder": "*"
 	},
 	"contact": {
 		"homepage": "https://github.com/fatlard1993/learning-blocks",

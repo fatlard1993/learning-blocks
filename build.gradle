@@ -133,6 +133,13 @@ dependencies {
     gametestRuntimeOnly files(pvpDimensions)
 }
 
+// Village Builder builds the schoolhouse, reached by reflection; the tests put one up through it.
+dependencies {
+    def villageBuilder = siblingJar("../village-builder/gradle.properties")
+    gametestCompileOnly files(villageBuilder)
+    gametestRuntimeOnly files(villageBuilder)
+}
+
 // EveryWord plays a third of the words each run, turn about by the day: -Peveryword=all plays
 // them all (before a release), -Peveryword=0, 1 or 2 one third.
 tasks.matching { it.name == "runClientGameTest" }.configureEach {

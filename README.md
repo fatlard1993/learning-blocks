@@ -8,6 +8,8 @@ Children earn prizes to take home, collect plushies and toys by mastering words,
 
 Children get in from the action menu: press **J** (Pandorical's "Open action menus" key, which can be changed in Controls), click **Learning Blocks**, first on the page, and then **Classroom**; or type `/learn`. The Learning Blocks menu also has **Letter sounds**, **My words**, **Silly sentences**, **Toy box** and **Go home**.
 
+**A schoolhouse in the village.** With [village-builder](https://github.com/fatlard1993/village-builder) installed, a growing village may build a schoolhouse, one at most: a one-room school in the village's own style (plains, taiga, snowy, savanna or desert), with seats in rows facing a green board, bookshelves in the back corners, and the teacher's lectern holding the **Class Register**. Click the register and it asks whether to go to the classroom; **Go to the classroom** goes in exactly as `/learn` does, things put aside and handed back on the way out. A lectern built by hand is only a lectern. The schoolhouse's lectern is a librarian's job site, so the village gets a teacher too.
+
 **Offline-mode servers.** With `online-mode=false`, the server does not check names. Anyone can join under an operator's name or a child's, and take over their commands, progress, things and prizes. Install an authentication mod (one that makes each player set a password) before children play on such a server.
 
 ## The classroom
