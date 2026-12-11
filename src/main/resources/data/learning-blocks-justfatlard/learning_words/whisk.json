@@ -1,0 +1,43 @@
+{
+  "tiles": [
+    "wh",
+    "i",
+    "s",
+    "k"
+  ],
+  "stage": 11,
+  "picture_card": "whisk",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "particles",
+        "particle": {
+          "type": "minecraft:item",
+          "item": "minecraft:egg"
+        },
+        "count": 16,
+        "spread": 0.4,
+        "at": "above",
+        "sound": "minecraft:entity.turtle.egg_crack"
+      },
+      {
+        "type": "spin",
+        "turns": 2.0,
+        "ticks": 24
+      }
+    ]
+  },
+  "wrong": {
+    "type": "particles",
+    "particle": {
+      "type": "minecraft:item",
+      "item": "minecraft:egg"
+    },
+    "count": 10,
+    "spread": 0.2,
+    "at": "face",
+    "sound": "minecraft:entity.turtle.egg_crack",
+    "pitch": 1.6
+  }
+}

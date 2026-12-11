@@ -1,0 +1,52 @@
+{
+  "tiles": [
+    "t",
+    "oy"
+  ],
+  "stage": 13,
+  "earns": [],
+  "icon": "learning-blocks-justfatlard:toy_top",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "place_block",
+        "block": "learning-blocks-justfatlard:toy",
+        "properties": {
+          "kind": "top",
+          "facing": "south"
+        },
+        "at": "near",
+        "lasts": 100
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:end_rod",
+        "count": 8,
+        "spread": 0.4,
+        "at": "above",
+        "sound": "learning-blocks-justfatlard:fx/squeak"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "place_block",
+        "block": "learning-blocks-justfatlard:toy",
+        "properties": {
+          "kind": "top",
+          "facing": "south"
+        },
+        "at": "near",
+        "lasts": 40
+      },
+      {
+        "type": "spin",
+        "turns": 1.0,
+        "ticks": 16
+      }
+    ]
+  }
+}

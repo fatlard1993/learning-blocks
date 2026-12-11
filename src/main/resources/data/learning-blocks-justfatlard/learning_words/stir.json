@@ -1,0 +1,32 @@
+{
+  "tiles": [
+    "s",
+    "t",
+    "ir"
+  ],
+  "stage": 12,
+  "picture_card": "stir",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "particles",
+        "particle": "minecraft:bubble_pop",
+        "count": 20,
+        "spread": 0.3,
+        "at": "face",
+        "sound": "minecraft:block.brewing_stand.brew"
+      },
+      {
+        "type": "spin",
+        "turns": 2.0,
+        "ticks": 30
+      }
+    ]
+  },
+  "wrong": {
+    "type": "spin",
+    "turns": 3.0,
+    "ticks": 20
+  }
+}

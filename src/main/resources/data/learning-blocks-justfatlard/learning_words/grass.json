@@ -1,0 +1,27 @@
+{
+  "tiles": [
+    "g",
+    "r",
+    "a",
+    "ss"
+  ],
+  "stage": 8,
+  "picture": "clear",
+  "outcome": {
+    "type": "place_block",
+    "block": "minecraft:grass_block",
+    "lasts": 200
+  },
+  "wrong": {
+    "type": "particles",
+    "particle": {
+      "type": "minecraft:item",
+      "item": "minecraft:grass_block"
+    },
+    "count": 20,
+    "spread": 0.3,
+    "at": "face",
+    "sound": "minecraft:block.azalea_leaves.fall",
+    "pitch": 1.4
+  }
+}

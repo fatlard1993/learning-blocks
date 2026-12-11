@@ -1,0 +1,57 @@
+{
+  "tiles": [
+    "p",
+    "u",
+    "zz",
+    "le"
+  ],
+  "stage": 14,
+  "chunks": [
+    2,
+    2
+  ],
+  "earns": [],
+  "icon": "learning-blocks-justfatlard:toy_puzzle",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "place_block",
+        "block": "learning-blocks-justfatlard:toy",
+        "properties": {
+          "kind": "puzzle",
+          "facing": "south"
+        },
+        "at": "near"
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:heart",
+        "count": 6,
+        "spread": 0.4,
+        "at": "above",
+        "sound": "learning-blocks-justfatlard:fx/plush_pop"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "place_block",
+        "block": "learning-blocks-justfatlard:toy",
+        "properties": {
+          "kind": "puzzle",
+          "facing": "south"
+        },
+        "at": "near",
+        "lasts": 40
+      },
+      {
+        "type": "spin",
+        "turns": 1.0,
+        "ticks": 16
+      }
+    ]
+  }
+}

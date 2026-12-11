@@ -144,7 +144,8 @@ def within(text, part, **extra):
 
 # Chunks that aren't words are cut from the big word they belong to, so "ster" sounds the
 # way it does in "lobster"; words a bare carrier says wrong get a carrier that says them right.
-CHUNK_OF = {"puf": "puffin", "munk": "chipmunk", "ster": "lobster", "lob": "lobster"}
+CHUNK_OF = {"puf": "puffin", "munk": "chipmunk", "ster": "lobster", "lob": "lobster", "dle": "candle", "pu": "puzzle", "zzle": "puzzle",
+	"tur": "turtle", "tle": "turtle", "pur": "purple", "ple": "purple"}
 SAID_IN = {"bow": "I tied a bow."}
 
 

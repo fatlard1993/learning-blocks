@@ -1,0 +1,29 @@
+{
+  "tiles": [
+    "wh",
+    "i",
+    "zz"
+  ],
+  "stage": 9,
+  "picture_card": "whizz",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "particles",
+        "particle": "minecraft:end_rod",
+        "count": 20,
+        "spread": 0.4,
+        "at": "above",
+        "sound": "learning-blocks-justfatlard:fx/whoosh"
+      },
+      {
+        "type": "firework_burst"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "firework_burst",
+    "dud": true
+  }
+}

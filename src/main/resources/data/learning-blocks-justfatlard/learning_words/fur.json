@@ -1,0 +1,34 @@
+{
+  "tiles": [
+    "f",
+    "ur"
+  ],
+  "stage": 12,
+  "picture_card": "fur",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "spawn_entity",
+        "entity": "minecraft:rabbit",
+        "baby": true
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:white_ash",
+        "count": 30,
+        "spread": 0.6,
+        "at": "above",
+        "sound": "minecraft:block.wool.place"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "particles",
+    "particle": "minecraft:white_ash",
+    "count": 30,
+    "spread": 0.3,
+    "at": "face",
+    "sound": "learning-blocks-justfatlard:fx/sneeze"
+  }
+}

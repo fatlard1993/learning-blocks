@@ -1,0 +1,37 @@
+{
+  "tiles": [
+    "y",
+    "aw",
+    "n"
+  ],
+  "stage": 13,
+  "picture_card": "yawn",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "character",
+        "face": "sleepy",
+        "lasts": 90
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:white_smoke",
+        "count": 4,
+        "spread": 0.1,
+        "at": "above",
+        "sound": "minecraft:entity.villager.ambient",
+        "pitch": 0.6
+      }
+    ]
+  },
+  "wrong": {
+    "type": "particles",
+    "particle": "minecraft:white_smoke",
+    "count": 6,
+    "spread": 0.1,
+    "at": "face",
+    "sound": "minecraft:entity.player.breath",
+    "pitch": 0.6
+  }
+}

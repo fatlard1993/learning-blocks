@@ -1,0 +1,23 @@
+{
+  "tiles": [
+    "g",
+    "ir",
+    "l"
+  ],
+  "stage": 12,
+  "picture_card": "girl",
+  "outcome": {
+    "type": "character",
+    "baby": true,
+    "face": "glad",
+    "gesture": "dance",
+    "lasts": 90
+  },
+  "wrong": {
+    "type": "character",
+    "baby": true,
+    "face": "surprised",
+    "gesture": "jump",
+    "lasts": 40
+  }
+}

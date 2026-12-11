@@ -1,0 +1,41 @@
+{
+  "tiles": [
+    "b",
+    "oi",
+    "l"
+  ],
+  "stage": 13,
+  "picture_card": "boil",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "place_block",
+        "block": "minecraft:water_cauldron",
+        "properties": {
+          "level": "3"
+        },
+        "lasts": 120
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:bubble_pop",
+        "count": 30,
+        "spread": 0.5,
+        "at": "above",
+        "sound": "minecraft:block.bubble_column.upwards_inside",
+        "repeat": 4,
+        "every": 10
+      }
+    ]
+  },
+  "wrong": {
+    "type": "particles",
+    "particle": "minecraft:bubble_pop",
+    "count": 30,
+    "spread": 0.2,
+    "at": "face",
+    "sound": "minecraft:block.fire.extinguish",
+    "pitch": 1.4
+  }
+}

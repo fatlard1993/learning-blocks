@@ -1,0 +1,43 @@
+{
+  "tiles": [
+    "h",
+    "u",
+    "ff"
+  ],
+  "stage": 6,
+  "picture_card": "huff",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "particles",
+        "particle": "minecraft:gust",
+        "count": 4,
+        "spread": 0.8,
+        "at": "player",
+        "sound": "learning-blocks-justfatlard:fx/whoosh"
+      },
+      {
+        "type": "push",
+        "back": 1.0,
+        "up": 0.3
+      },
+      {
+        "type": "spawn_entity",
+        "entity": "minecraft:pig",
+        "baby": true,
+        "act": "bounce",
+        "lasts": 60
+      }
+    ]
+  },
+  "wrong": {
+    "type": "particles",
+    "particle": "minecraft:cloud",
+    "count": 10,
+    "spread": 0.2,
+    "at": "face",
+    "sound": "learning-blocks-justfatlard:fx/whoosh",
+    "pitch": 1.4
+  }
+}

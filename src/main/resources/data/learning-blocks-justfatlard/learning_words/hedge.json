@@ -4,13 +4,34 @@
     "e",
     "dge"
   ],
-  "stage": 14,
-  "puzzle": false,
+  "stage": 11,
+  "picture_card": "hedge",
   "outcome": {
-    "type": "particles",
-    "particle": "minecraft:end_rod",
-    "count": 8,
-    "spread": 0.4,
-    "at": "above"
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "place_block",
+        "block": "minecraft:oak_leaves",
+        "properties": {
+          "persistent": "true"
+        },
+        "lasts": 200
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:happy_villager",
+        "count": 8,
+        "spread": 0.4,
+        "at": "above",
+        "sound": "minecraft:block.azalea_leaves.place"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "bonk",
+    "items": [
+      "minecraft:oak_leaves"
+    ],
+    "sound": "minecraft:block.azalea_leaves.fall"
   }
 }

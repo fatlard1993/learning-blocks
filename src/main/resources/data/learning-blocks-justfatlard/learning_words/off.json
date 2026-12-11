@@ -1,0 +1,30 @@
+{
+  "tiles": [
+    "o",
+    "ff"
+  ],
+  "stage": 6,
+  "picture_card": "off",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "particles",
+        "particle": "minecraft:smoke",
+        "count": 6,
+        "spread": 0.2,
+        "at": "above",
+        "sound": "minecraft:block.copper_bulb.turn_on",
+        "pitch": 0.6
+      },
+      {
+        "type": "dark",
+        "lasts": 40
+      }
+    ]
+  },
+  "wrong": {
+    "type": "dark",
+    "flicker": true
+  }
+}

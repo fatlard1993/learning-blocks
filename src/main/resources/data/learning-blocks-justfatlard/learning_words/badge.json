@@ -1,0 +1,26 @@
+{
+  "tiles": [
+    "b",
+    "a",
+    "dge"
+  ],
+  "stage": 11,
+  "picture_card": "badge",
+  "outcome": {
+    "type": "particles",
+    "particle": "minecraft:wax_on",
+    "count": 16,
+    "spread": 0.3,
+    "at": "player",
+    "sound": "learning-blocks-justfatlard:fx/cheer"
+  },
+  "wrong": {
+    "type": "particles",
+    "particle": "minecraft:wax_on",
+    "count": 8,
+    "spread": 0.2,
+    "at": "face",
+    "sound": "minecraft:entity.experience_orb.pickup",
+    "pitch": 1.6
+  }
+}

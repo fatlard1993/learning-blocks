@@ -1,0 +1,39 @@
+{
+  "tiles": [
+    "s",
+    "oi",
+    "l"
+  ],
+  "stage": 13,
+  "picture_card": "soil",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "place_block",
+        "block": "minecraft:dirt",
+        "lasts": 200
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:composter",
+        "count": 20,
+        "spread": 0.4,
+        "at": "player",
+        "sound": "minecraft:block.composter.fill_success"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "particles",
+    "particle": {
+      "type": "minecraft:item",
+      "item": "minecraft:dirt"
+    },
+    "count": 20,
+    "spread": 0.3,
+    "at": "face",
+    "sound": "minecraft:block.mud.step",
+    "pitch": 1.4
+  }
+}

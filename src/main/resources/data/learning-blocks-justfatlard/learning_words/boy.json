@@ -1,0 +1,22 @@
+{
+  "tiles": [
+    "b",
+    "oy"
+  ],
+  "stage": 13,
+  "picture_card": "boy",
+  "outcome": {
+    "type": "character",
+    "baby": true,
+    "face": "glad",
+    "gesture": "wave",
+    "lasts": 90
+  },
+  "wrong": {
+    "type": "character",
+    "baby": true,
+    "face": "surprised",
+    "gesture": "jump",
+    "lasts": 40
+  }
+}

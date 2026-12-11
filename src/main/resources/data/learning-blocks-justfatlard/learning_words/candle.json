@@ -1,0 +1,45 @@
+{
+  "tiles": [
+    "c",
+    "a",
+    "n",
+    "d",
+    "le"
+  ],
+  "stage": 14,
+  "chunks": [
+    3,
+    2
+  ],
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "place_block",
+        "block": "minecraft:candle",
+        "properties": {
+          "lit": "true"
+        },
+        "at": "near",
+        "lasts": 200
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:small_flame",
+        "count": 6,
+        "spread": 0.2,
+        "at": "above",
+        "sound": "minecraft:block.campfire.crackle"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "particles",
+    "particle": "minecraft:smoke",
+    "count": 10,
+    "spread": 0.2,
+    "at": "face",
+    "sound": "minecraft:block.fire.extinguish",
+    "pitch": 1.2
+  }
+}

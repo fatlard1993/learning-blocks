@@ -1,0 +1,36 @@
+{
+  "tiles": [
+    "qu",
+    "i",
+    "l",
+    "t"
+  ],
+  "stage": 11,
+  "picture_card": "quilt",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "place_block",
+        "block": "minecraft:white_carpet",
+        "at": "near",
+        "lasts": 200
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:heart",
+        "count": 6,
+        "spread": 0.4,
+        "at": "above",
+        "sound": "minecraft:block.wool.place"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "bonk",
+    "items": [
+      "minecraft:white_wool"
+    ],
+    "sound": "minecraft:block.wool.fall"
+  }
+}

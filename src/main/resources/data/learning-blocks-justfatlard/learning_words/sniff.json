@@ -1,0 +1,36 @@
+{
+  "tiles": [
+    "s",
+    "n",
+    "i",
+    "ff"
+  ],
+  "stage": 8,
+  "picture_card": "sniff",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "spawn_entity",
+        "entity": "minecraft:sniffer",
+        "baby": true
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:poof",
+        "count": 4,
+        "spread": 0.2,
+        "at": "face",
+        "sound": "minecraft:entity.player.breath",
+        "pitch": 1.6
+      }
+    ]
+  },
+  "wrong": {
+    "type": "spawn_entity",
+    "entity": "minecraft:sniffer",
+    "baby": true,
+    "act": "bounce",
+    "lasts": 60
+  }
+}

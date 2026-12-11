@@ -1,0 +1,25 @@
+{
+  "tiles": [
+    "m",
+    "o",
+    "ss"
+  ],
+  "stage": 6,
+  "outcome": {
+    "type": "place_block",
+    "block": "minecraft:moss_block",
+    "lasts": 200
+  },
+  "wrong": {
+    "type": "particles",
+    "particle": {
+      "type": "minecraft:item",
+      "item": "minecraft:moss_block"
+    },
+    "count": 20,
+    "spread": 0.3,
+    "at": "face",
+    "sound": "minecraft:block.azalea_leaves.place",
+    "pitch": 1.4
+  }
+}

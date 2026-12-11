@@ -1,0 +1,45 @@
+{
+  "tiles": [
+    "j",
+    "a",
+    "zz"
+  ],
+  "stage": 6,
+  "picture_card": "jazz",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "tune",
+        "instrument": "bass",
+        "notes": [
+          12,
+          16,
+          19,
+          21,
+          22,
+          21,
+          19,
+          16
+        ],
+        "every": 3
+      },
+      {
+        "type": "creatures_do",
+        "what": "bounce"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "tune",
+    "instrument": "didgeridoo",
+    "notes": [
+      2,
+      1,
+      0,
+      1,
+      2
+    ],
+    "every": 4
+  }
+}

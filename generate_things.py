@@ -512,6 +512,535 @@ def tap_card():
 CARDS.update({"nap": nap_card(), "hug": hug_card(), "sat": sat_card(), "wet": wet_card(), "tap": tap_card(), "hot": emote_card("hot")})
 
 
+# --- Round II's words with no item to show (digraphs, -dge, vowel teams): a card each of the word itself.
+
+def off_card():
+    """A light bulb hanging in the dark, unlit and grey, and the switch beside it flicked down."""
+    rows = [
+        "nnnnnccnnnnnnnnn",
+        "nnnnnccnnnnnnnnn",
+        "nnnnnccnnnnnnnnn",
+        "nnnnmmmmnnnnnnnn",
+        "nnnnddddnnnnnnnn",
+        "nnnnmmmmnnnnnnnn",
+        "nnnggggggnnnnnnn",
+        "nnggggggggnnnnnn",
+        "ngwgkggkggnnnnnn",
+        "ngwgkggkggnsssss",
+        "ngggkkkkggnsqqqs",
+        "nggggggggg nsqqqs",
+        "nnggggggggnsqqqs",
+        "nnnggggggnnsmmms",
+        "nnnnnnnnnnnsmmms",
+        "nnnnnnnnnnnsssss",
+    ]
+    rows[11] = "ngggggggggnsqqqs"
+    return {"n": rgb(0x1E2A5A), "c": rgb(0x6A6A78), "m": rgb(0xA8A8B0), "d": rgb(0x70707A),
+            "g": rgb(0x9A9AA6), "w": rgb(0xC8C8D0), "k": rgb(0x55556A), "s": rgb(0xF0EEE6), "q": rgb(0x55556A)}, rows
+
+
+def huff_card():
+    """A face with its cheeks puffed out, blowing a gust off to the side."""
+    g = Grid(".")
+    g.disc(6, 8, 5.6, "#")
+    g.disc(6, 8, 4.8, "y")
+    for x, y in ((4, 6), (7, 6), (4, 7), (7, 7)):
+        g.dot(x, y, "k")
+    for x, y in ((2, 9), (3, 9), (2, 10), (9, 9), (9, 10), (8, 10)):
+        g.dot(x, y, "p")
+    for x, y in ((5, 10), (6, 10), (5, 11), (6, 11)):
+        g.dot(x, y, "k")
+    for x in range(12, 16):
+        g.dot(x, 6, "b")
+    for x in range(11, 16):
+        g.dot(x, 9, "b")
+    for x in range(12, 16):
+        g.dot(x, 12, "b")
+    for x, y in ((11, 5), (10, 13), (14, 5), (14, 13)):
+        g.dot(x, y, "b")
+    return {"y": rgb(0xF6D146), "k": rgb(0x2B2222), "p": rgb(0xF29BAE), "b": rgb(0x3A7BD5)}, g.done()
+
+
+def mess_card():
+    """A bowl knocked over, its food splatted across the floor, paper and a stick strewn about."""
+    rows = [
+        "................",
+        "..######........",
+        "..#wwww#....##..",
+        "..#kkkk#...#tt#.",
+        "..#wwww#..#tt#..",
+        "..######.#tt#...",
+        ".........##.....",
+        "...........ss...",
+        ".###......ssss..",
+        "#bbb#...s..ss.s.",
+        "#bbbbiss.ss..sss",
+        "#bbbbisssssss...",
+        "#bbb#sssssss.s..",
+        ".###...ssss..ss.",
+        "......s.........",
+        "gggggggggggggggg",
+    ]
+    return {"w": rgb(0xFFFFFF), "k": rgb(0xA0A8B8), "t": rgb(0x9A6A3A), "s": rgb(0xF08A30), "b": rgb(0x3A7BD5),
+            "i": rgb(0x24508A), "g": rgb(0x8A7A6A)}, rows
+
+
+def jazz_card():
+    """A gold saxophone, and music notes coming out of it."""
+    rows = [
+        "................",
+        "..kk............",
+        "...kk#....######",
+        "....#oo#..#oooo#",
+        ".....#oo#.##oo##",
+        ".....#ooo#.#oo#.",
+        ".....#oyo#.#oo#.",
+        ".....#ooo#.#oo#.",
+        ".....#oyo#.#oo#.",
+        ".....#ooo#.#oo#.",
+        ".....#oyo#.#oo#.",
+        ".....#ooo###oo#.",
+        ".....#oooooooo#.",
+        "......#oooooo#..",
+        ".......######...",
+        "................",
+    ]
+    rows = [list(r) for r in rows]
+    for x, y in ((3, 5), (3, 6), (3, 7), (1, 8), (2, 8), (3, 8), (1, 9), (2, 9),
+                 (2, 10), (2, 11), (0, 12), (1, 12), (2, 12), (0, 13), (1, 13), (4, 5), (4, 6)):
+        rows[y][x] = "n"
+    return {"k": rgb(0x2B2222), "o": rgb(0xF0B030), "y": rgb(0xFFE89A), "n": rgb(0x3A7BD5)}, ["".join(r) for r in rows]
+
+
+def sniff_card():
+    """A child's head side on, eyes shut, nose to a flower, the smell drifting up into it."""
+    g = Grid(".")
+    g.disc(6, 8.5, 5.9, "#")
+    g.disc(6, 8.5, 5.1, "f")
+    g.disc(5, 7.5, 5.9, "#", below=6)
+    g.disc(5, 7.5, 5.1, "h", below=6)
+    for x, y in ((1, 6), (2, 6), (1, 7), (2, 7), (1, 8), (2, 8), (3, 6), (4, 6), (5, 6), (6, 6), (7, 6), (8, 6)):
+        g.dot(x, y, "h")
+    for x, y in ((0, 8), (0, 9)):
+        g.dot(x, y, "#")
+    # The nose sticking out to the right, the eye shut and the mouth.
+    for x, y in ((12, 7), (13, 8), (13, 9), (12, 10)):
+        g.dot(x, y, "#")
+    for x, y in ((11, 7), (11, 8), (12, 8), (11, 9), (12, 9), (11, 10)):
+        g.dot(x, y, "f")
+    g.dot(11, 10, "k")
+    for x, y in ((7, 8), (8, 8)):
+        g.dot(x, y, "k")
+    g.dot(9, 12, "k")
+    g.dot(10, 12, "k")
+    g.dot(4, 10, "e")
+    # The flower under the nose, and the smell rising off it.
+    for x, y in ((13, 13), (15, 13), (14, 12), (14, 14)):
+        g.dot(x, y, "r")
+    g.dot(14, 13, "c")
+    g.dot(14, 15, "g")
+    for x, y in ((13, 11), (15, 11), (14, 10), (15, 9)):
+        g.dot(x, y, "s")
+    return {"f": rgb(0xF6D2B4), "h": rgb(0x8A5A34), "k": rgb(0x2B2222), "e": rgb(0xE8B896), "r": rgb(0xE0405A),
+            "c": rgb(0xF6E27A), "g": rgb(0x5DB04A), "s": rgb(0x9A6AD0)}, g.done()
+
+
+def whizz_card():
+    """A firework rocket shooting up, a fizzing flame and speed lines behind it."""
+    rows = [
+        ".......##.......",
+        "......#rr#......",
+        ".....#rrrr#.....",
+        ".....#wwww#.....",
+        "..b..#rrrr#..b..",
+        "..b..#wwww#..b..",
+        "..b..#rrrr#..b..",
+        "....##wwww##....",
+        "...#r#rrrr#r#...",
+        "...##.####.##...",
+        "......oyyo......",
+        "......yooy......",
+        ".....y.yy.y.....",
+        ".......oo.......",
+        "....y..y...y....",
+        ".......o........",
+    ]
+    return {"r": rgb(0xD0342C), "w": rgb(0xFFFFFF), "b": rgb(0x3A7BD5), "o": rgb(0xF08A30), "y": rgb(0xF6D146)}, rows
+
+
+def wheel_card():
+    """A wheel: a black tyre, a grey rim and spokes out from the hub."""
+    g = Grid(".")
+    g.disc(8, 8, 7.6, "#")
+    g.disc(8, 8, 6.8, "t")
+    g.disc(8, 8, 4.9, "#")
+    g.disc(8, 8, 4.1, "m")
+    for i in range(-3, 4):
+        g.dot(7 + (i > 0), 7 + i + (i > 0), "s")
+    for i in range(-4, 5):
+        g.dot(8 + i - (i < 0), 7, "s")
+        g.dot(8 + i - (i < 0), 8, "s")
+        g.dot(7, 8 + i - (i < 0), "s")
+        g.dot(8, 8 + i - (i < 0), "s")
+    for d in (2, 3):
+        for sx, sy in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
+            g.dot(8 + sx * d - (sx < 0), 8 + sy * d - (sy < 0), "s")
+    g.disc(8, 8, 1.6, "#")
+    g.disc(8, 8, 0.8, "h")
+    return {"t": rgb(0x3A3A42), "m": rgb(0xC8CCD4), "s": rgb(0x7A7E88), "h": rgb(0xE8ECF0)}, g.done()
+
+
+def tie_card():
+    """A neck tie: the knot at the top, a striped tie down to a point."""
+    rows = [
+        ".....######.....",
+        ".....#rrrr#.....",
+        "......#rr#......",
+        "......#rr#......",
+        ".....#rrrr#.....",
+        ".....#yyrr#.....",
+        "....#rryyrr#....",
+        "....#rrrryy#....",
+        "....#rrrrrr#....",
+        "....#yyrrrr#....",
+        "....#rryyrr#....",
+        "....#rrrryy#....",
+        "....#rrrrrr#....",
+        ".....#yrrr#.....",
+        "......#rr#......",
+        ".......##.......",
+    ]
+    return {"r": rgb(0x3A7BD5), "y": rgb(0xF6D146)}, rows
+
+
+def hedge_card():
+    """A long garden hedge, leafy and bumpy on top, standing on the grass."""
+    g = Grid(".")
+    tops = (3, 8, 13)
+    for cx in tops:
+        g.disc(cx, 6, 3.0, "#")
+    for y in range(7, 15):
+        for x in range(16):
+            g.dot(x, y, "#")
+    for cx in tops:
+        g.disc(cx, 6, 2.2, "g")
+    for y in range(7, 14):
+        for x in range(1, 15):
+            g.dot(x, y, "g")
+    for x, y in ((1, 5), (7, 4), (12, 5), (3, 9), (8, 10), (12, 8), (6, 12), (11, 12), (2, 12)):
+        g.dot(x, y, "l")
+        g.dot(x + 1, y, "l")
+    for x, y in ((4, 7), (10, 6), (6, 9), (13, 10), (9, 12), (3, 11)):
+        g.dot(x, y, "d")
+        g.dot(x, y + 1, "d")
+    g.band(15, 16, "a")
+    return {"l": rgb(0x7CC85A), "g": rgb(0x4E9A3A), "d": rgb(0x2E6A2A), "a": rgb(0x8AC860)}, g.done()
+
+
+def badge_card():
+    """A round badge, a gold rim and a star in the middle."""
+    g = Grid(".")
+    g.disc(8, 8, 7.4, "#")
+    g.disc(8, 8, 6.6, "o")
+    g.disc(8, 8, 5.0, "#")
+    g.disc(8, 8, 4.3, "b")
+    star = ["...y...", "...y...", "yyyyyyy", ".yyyyy.", "..yyy..", ".yy.yy.", ".y...y."]
+    for y, row in enumerate(star):
+        for x, ch in enumerate(row):
+            if ch == "y":
+                g.dot(4 + x, 4 + y, "y")
+    g.dot(4, 2, "w")
+    g.dot(3, 3, "w")
+    return {"o": rgb(0xE0A830), "b": rgb(0x3A7BD5), "y": rgb(0xFFF2A0), "w": rgb(0xFFF6D0)}, g.done()
+
+
+def bridge_card():
+    """A wooden bridge with a railing, arched over a river."""
+    rows = [
+        "................",
+        "................",
+        "................",
+        "................",
+        "#..#..#..#..#..#",
+        "################",
+        "#..#..#..#..#..#",
+        "dddddddddddddddd",
+        "################",
+        "ddddd######ddddd",
+        "dddd#......#dddd",
+        "ddd#........#ddd",
+        "dd#..........#dd",
+        "dd#wwwwwwwwww#dd",
+        "wwwwwwwwwwwwwwww",
+        "wwlwwwwwwlwwwwww",
+    ]
+    return {"d": rgb(0xA8743E), "w": rgb(0x3A7BD5), "l": rgb(0x8FC8F0)}, rows
+
+
+def quilt_card():
+    """A patchwork quilt: squares of colours in a stitched border, one corner turned back."""
+    a, b, c, d = "r", "y", "b", "g"
+    patch = [[a, b, c, d], [c, d, a, b], [b, a, d, c], [d, c, b, a]]
+    rows = [["p"] * 16 for _ in range(16)]
+    for py in range(4):
+        for px in range(4):
+            for y in range(3):
+                for x in range(3):
+                    rows[2 + py * 3 + y][2 + px * 3 + x] = patch[py][px]
+    for i in range(16):
+        for x, y in ((i, 0), (i, 15), (0, i), (15, i)):
+            rows[y][x] = "#"
+    for i in range(1, 15, 2):
+        for x, y in ((i, 1), (i, 14), (1, i), (14, i)):
+            rows[y][x] = "w"
+    # The corner turned back: the white underside showing, the card behind it bare.
+    for y in range(10, 16):
+        for x in range(10, 16):
+            if x + y > 25:
+                rows[y][x] = "."
+            elif x + y == 25:
+                rows[y][x] = "#"
+            elif x + y >= 21 and x >= 10 and y >= 10:
+                rows[y][x] = "u" if (x == 10 or y == 10 or x + y == 21) is False else "#"
+    return {"p": rgb(0xA87AD0), "w": rgb(0xF0E6FF), "r": rgb(0xE0405A), "y": rgb(0xF6D146),
+            "b": rgb(0x3A7BD5), "g": rgb(0x5DB04A), "u": rgb(0xF4F0E6)}, ["".join(r) for r in rows]
+
+
+def whisk_card():
+    """A kitchen whisk: loops of wire swelling out above a handle."""
+    rows = [
+        "......####......",
+        "....##.##.##....",
+        "...#..#..#..#...",
+        "..#..#....#..#..",
+        "..#..#....#..#..",
+        "..#..#....#..#..",
+        "...#..#..#..#...",
+        "...#..#..#..#...",
+        "....#..##..#....",
+        ".....#.##.#.....",
+        "......####......",
+        "......#hh#......",
+        "......#hh#......",
+        "......#hh#......",
+        "......#hh#......",
+        "......####......",
+    ]
+    rows = [r.replace("#", "s") for r in rows[:10]] + rows[10:]
+    return {"s": rgb(0x6A6E78), "h": rgb(0xD0342C)}, rows
+
+
+def shirt_card():
+    """A T-shirt, laid flat."""
+    rows = [
+        "................",
+        "....###..###....",
+        "..##rrr##rrr##..",
+        ".#rrrrrrrrrrrr#.",
+        "#rrrrrrrrrrrrrr#",
+        "#rrrrrrrrrrrrrr#",
+        "#rrrrrrrrrrrrrr#",
+        ".###rrrrrrrr###.",
+        "...#rrrrrrrr#...",
+        "...#rrrrrrrr#...",
+        "...#rrrrrrrr#...",
+        "...#rrrrrrrr#...",
+        "...#rrrrrrrr#...",
+        "...#rrrrrrrr#...",
+        "...##########...",
+        "................",
+    ]
+    return {"r": rgb(0xD0342C)}, rows
+
+
+def stir_card():
+    """A wooden spoon stirring a deep bowl of soup, a swirl going round in it."""
+    rows = [
+        "............##..",
+        "...........#ww#.",
+        "..........#ww#..",
+        ".........#ww#...",
+        "...######ww###..",
+        ".##cccccwwccccc#",
+        "#ccssssswcccccc#",
+        "#csccccssssscsc#",
+        "#cscsssccccscsc#",
+        "#ccsccsssssccsc#",
+        "#ccssccccccssc##",
+        "#bbccsssssscc#b#",
+        ".#bbbbbbbbbbbbb#",
+        "..#bbbbbbbbbbb#.",
+        "...#bbbbbbbbb#..",
+        "....#########...",
+    ]
+    return {"w": rgb(0xA8743E), "c": rgb(0xF08A30), "s": rgb(0xFFE0A8), "b": rgb(0x3A7BD5)}, rows
+
+
+FACE = {"f": rgb(0xF6D2B4), "k": rgb(0x2B2222), "p": rgb(0xF29BAE), "m": rgb(0xC0504A)}
+
+
+def kid_face(g):
+    g.disc(8, 9.5, 6.1, "#")
+    g.disc(8, 9.5, 5.3, "f")
+    for x, y in ((5, 9), (5, 10), (10, 9), (10, 10)):
+        g.dot(x, y, "k")
+    for x, y in ((4, 11), (11, 11)):
+        g.dot(x, y, "p")
+    for x, y in ((6, 12), (7, 13), (8, 13), (9, 12)):
+        g.dot(x, y, "k")
+
+
+def girl_card():
+    """A smiling girl: a fringe, and two bunches of hair hanging down either side."""
+    g = Grid(".")
+    for cx in (2, 14):
+        g.disc(cx, 11.5, 2.6, "#")
+        g.disc(cx, 11.5, 1.8, "h")
+    kid_face(g)
+    g.disc(8, 8.2, 6.9, "#", below=8)
+    g.disc(8, 8.2, 6.1, "h", below=8)
+    for x in range(2, 14):
+        g.dot(x, 7, "h")
+    for x, y in ((3, 8), (12, 8), (3, 9), (12, 9), (2, 8), (13, 8)):
+        g.dot(x, y, "h")
+    for x, y in ((3, 10), (12, 10), (2, 9), (13, 9)):
+        g.dot(x, y, "e")
+    return dict(FACE, h=rgb(0xC0702A), e=rgb(0x8A4A1E)), g.done()
+
+
+def boy_card():
+    """A smiling boy: short hair with a spiky fringe and a tuft on top, his ears showing."""
+    g = Grid(".")
+    for cx in (2.5, 13.5):
+        g.disc(cx, 10, 1.6, "#")
+        g.disc(cx, 10, 0.8, "f")
+    kid_face(g)
+    g.disc(8, 8, 5.8, "#", below=7)
+    g.disc(8, 8, 5.0, "h", below=7)
+    for x in range(4, 12):
+        g.dot(x, 7, "h")
+    for x in (4, 6, 8, 10, 11):
+        g.dot(x, 8, "h")
+    for x, y in ((8, 1), (9, 1), (9, 0), (10, 0)):
+        g.dot(x, y, "h")
+    for x, y in ((8, 0), (11, 0), (10, 1)):
+        g.dot(x, y, "#")
+    return dict(FACE, h=rgb(0x3A2A22)), g.done()
+
+
+def fur_card():
+    """A fluffy ball of fur, tufts sticking out all round it, a little face peeping out."""
+    import math
+    rows = [["."] * 16 for _ in range(16)]
+    for y in range(16):
+        for x in range(16):
+            dx, dy = x + 0.5 - 8, y + 0.5 - 8.5
+            r, t = math.hypot(dx, dy), math.atan2(dy, dx)
+            edge = 5.6 + (1.2 if math.sin(t * 10) > 0.2 else 0)
+            if r <= edge:
+                rows[y][x] = "f"
+            elif r <= edge + 1.0:
+                rows[y][x] = "#"
+    for x, y in ((4, 5), (11, 4), (3, 10), (12, 11), (7, 3), (9, 13), (5, 13), (13, 7)):
+        rows[y][x] = "d"
+        rows[y + 1][x + 1] = "d"
+    for x, y in ((6, 8), (10, 8)):
+        rows[y][x] = "k"
+    rows[9][8] = "p"
+    return {"f": rgb(0xF0E2C8), "d": rgb(0xC8B090), "k": rgb(0x2B2222), "p": rgb(0xF29BAE)}, ["".join(r) for r in rows]
+
+
+def soil_card():
+    """A heap of brown soil, crumbs and stones in it, a little shoot coming up."""
+    g = Grid(".")
+    g.disc(8, 17, 9.2, "#")
+    g.disc(8, 17, 8.4, "s")
+    for x, y in ((5, 11), (9, 10), (12, 13), (3, 14), (7, 14), (10, 12), (13, 10)):
+        g.dot(x, y, "d")
+    for x, y in ((6, 12), (11, 14), (2, 12)):
+        g.dot(x, y, "p")
+    for y in range(4, 9):
+        g.dot(8, y, "g")
+    for x, y in ((6, 4), (7, 5), (9, 3), (10, 3), (9, 4)):
+        g.dot(x, y, "l")
+    return {"s": rgb(0x7A4E2E), "d": rgb(0x5A3620), "p": rgb(0xA89A8A), "g": rgb(0x3E8A3A), "l": rgb(0x5DB04A)}, g.done()
+
+
+def boil_card():
+    """A pot of water bubbling over a flame, steam rising off it."""
+    rows = [
+        "..s....s....s...",
+        "...s....s....s..",
+        "..s....s....s...",
+        "...s....s....s..",
+        ".##w.ww..w.ww##.",
+        ".#wbwwbwbwwbww#.",
+        "##############.#",
+        "#m#mmmmmmmmmm#m#",
+        "..#mmmmmmmmmm#..",
+        "..#mmmmmmmmmm#..",
+        "..#mmmmmmmmmm#..",
+        "...##########...",
+        "....y.o.oy.o....",
+        "...oyoyoyyoyo...",
+        "...ooooooooooo..",
+        "................",
+    ]
+    return {"s": rgb(0xD8E4EE), "w": rgb(0xFFFFFF), "b": rgb(0x3A7BD5), "m": rgb(0x8A8E98),
+            "y": rgb(0xF6D146), "o": rgb(0xF08A30)}, rows
+
+
+def paw_card():
+    """A paw print: four toes and the big pad."""
+    rows = [
+        "................",
+        "....###..###....",
+        "...#ppp##ppp#...",
+        "...#ppp##ppp#...",
+        ".###ppp##ppp###.",
+        "#ppp###..###ppp#",
+        "#ppp#......#ppp#",
+        "#ppp#.####.#ppp#",
+        ".###.#pppp#.###.",
+        "....#pppppp#....",
+        "...#pppppppp#...",
+        "...#pppppppp#...",
+        "...#pppppppp#...",
+        "....#ppp#pp#....",
+        ".....###.##.....",
+        "................",
+    ]
+    return {"p": rgb(0x6B4A36)}, rows
+
+
+def yawn_card():
+    """A sleepy face, eyes shut, its mouth stretched wide open in a big yawn."""
+    g = Grid(".")
+    g.disc(8, 8, 7.4, "#")
+    g.disc(8, 8, 6.6, "f")
+    for x, y in ((3, 5), (4, 6), (5, 6), (6, 5), (9, 5), (10, 6), (11, 6), (12, 5)):
+        g.dot(x, y, "k")
+    for y in range(8, 15):
+        for x in range(5, 11):
+            if not ((y in (8, 14)) and x in (5, 10)):
+                g.dot(x, y, "k")
+    for y in range(9, 14):
+        for x in range(6, 10):
+            if not ((y in (9, 13)) and x in (6, 9)):
+                g.dot(x, y, "m")
+    for x in (7, 8):
+        g.dot(x, 12, "t")
+        g.dot(x, 13, "t")
+    return {"f": rgb(0xC8B8F0), "k": rgb(0x2B2222), "m": rgb(0x8A2A2A), "t": rgb(0xF29BAE)}, g.done()
+
+
+CARDS.update({"off": off_card(), "huff": huff_card(), "mess": mess_card(), "jazz": jazz_card(), "sniff": sniff_card(),
+              "whizz": whizz_card(), "wheel": wheel_card(), "tie": tie_card(), "hedge": hedge_card(),
+              "badge": badge_card(), "bridge": bridge_card(), "quilt": quilt_card(), "whisk": whisk_card(),
+              "shirt": shirt_card(), "stir": stir_card(), "girl": girl_card(), "fur": fur_card(), "boy": boy_card(),
+              "soil": soil_card(), "boil": boil_card(), "paw": paw_card(), "yawn": yawn_card()})
+
+
 def card(name):
     palette, rows = CARDS[name]
     assert all(len(r) == len(rows) for r in rows), name

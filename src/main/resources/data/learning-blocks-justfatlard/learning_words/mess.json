@@ -1,0 +1,27 @@
+{
+  "tiles": [
+    "m",
+    "e",
+    "ss"
+  ],
+  "stage": 6,
+  "picture_card": "mess",
+  "outcome": {
+    "type": "bonk",
+    "items": [
+      "minecraft:paper",
+      "minecraft:stick",
+      "minecraft:bowl",
+      "minecraft:string"
+    ]
+  },
+  "wrong": {
+    "type": "bonk",
+    "items": [
+      "minecraft:paper",
+      "minecraft:paper",
+      "minecraft:paper"
+    ],
+    "sound": "learning-blocks-justfatlard:fx/uh_oh"
+  }
+}

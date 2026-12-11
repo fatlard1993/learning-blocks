@@ -5,11 +5,23 @@
     "t",
     "le"
   ],
+  "stage": 14,
+  "chunks": [
+    2,
+    2
+  ],
+  "picture": "clear",
   "keyword": true,
-  "puzzle": false,
   "outcome": {
     "type": "spawn_entity",
     "entity": "minecraft:turtle",
     "baby": true
+  },
+  "wrong": {
+    "type": "spawn_entity",
+    "entity": "minecraft:turtle",
+    "baby": true,
+    "act": "bounce",
+    "lasts": 60
   }
 }

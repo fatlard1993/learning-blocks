@@ -1,0 +1,32 @@
+{
+  "tiles": [
+    "t",
+    "ie"
+  ],
+  "stage": 10,
+  "picture_card": "tie",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "particles",
+        "particle": "minecraft:happy_villager",
+        "count": 6,
+        "spread": 0.3,
+        "at": "face",
+        "sound": "minecraft:item.lead.tied"
+      },
+      {
+        "type": "give_item",
+        "item": "minecraft:string"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "bonk",
+    "items": [
+      "minecraft:string",
+      "minecraft:string"
+    ]
+  }
+}
