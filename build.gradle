@@ -140,8 +140,8 @@ dependencies {
     gametestRuntimeOnly files(villageBuilder)
 }
 
-// EveryWord plays a third of the words each run, turn about by the day: -Peveryword=all plays
-// them all (before a release), -Peveryword=0, 1 or 2 one third.
+// EveryWord plays a sixth of the words each run, turn about by the day: -Peveryword=all plays
+// them all (before a release), -Peveryword=0 to 5 one sixth.
 tasks.matching { it.name == "runClientGameTest" }.configureEach {
 	if (project.hasProperty("everyword")) systemProperty("learning.everyword", project.property("everyword"))
 }

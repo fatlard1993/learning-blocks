@@ -114,7 +114,7 @@ public final class EveryWord implements FabricClientGameTest {
 					} else {
 						check(word.wrongOutcome() == word.outcome(), word.id() + " has no wrong outcome, and does not fall back to its own");
 					}
-					// Something to picture, for every word whichever third is played: the round checks
+					// Something to picture, for every word whichever sixth is played: the round checks
 					// the picture goes up over the board, but only for the words it plays.
 					check(justfatlard.learning_blocks.puzzle.Words.pictureCard(word) != null || !word.picture().isEmpty(),
 						word.id() + " has nothing to picture: give it an icon or a picture card");
@@ -132,22 +132,22 @@ public final class EveryWord implements FabricClientGameTest {
 				shoot(session, "learning-four-tiles");
 			}
 
-			// A third of the shipped words each run, turn about by the day, so every word is played
-			// every three days' runs; -Peveryword=all plays them all, =0, =1 or =2 that third.
+			// A sixth of the shipped words each run, turn about by the day, so every word is played
+			// every six days' runs; -Peveryword=all plays them all, =0 to =5 that sixth.
 			// The test pack's words (wake's cookie, zub) are played every run. Every word's data was
-			// checked above whichever third this is.
+			// checked above whichever sixth this is.
 			String asked = System.getProperty("learning.everyword", "");
-			int third = asked.equals("all") ? -1
-				: asked.matches("[012]") ? Integer.parseInt(asked)
-				: (int) Math.floorMod(java.time.LocalDate.now().toEpochDay(), 3L);
+			int slice = asked.equals("all") ? -1
+				: asked.matches("[0-" + (SLICES - 1) + "]") ? Integer.parseInt(asked)
+				: (int) Math.floorMod(java.time.LocalDate.now().toEpochDay(), (long) SLICES);
 			List<Word> played = new ArrayList<>();
 			for (int i = 0; i < words.size(); i++) {
 				Word word = words.get(i);
 				boolean shipped = word.id().getNamespace().equals(justfatlard.learning_blocks.LearningBlocks.MOD_ID);
-				if (third < 0 || !shipped || i % 3 == third) played.add(word);
+				if (slice < 0 || !shipped || i % SLICES == slice) played.add(word);
 			}
-			playing = third < 0 ? "every word" : "third " + third + "; -Peveryword=" + third + " plays it again";
-			System.out.println("[learning-blocks test] EveryWord: " + (third < 0 ? "every word" : "third " + third)
+			playing = slice < 0 ? "every word" : "sixth " + slice + "; -Peveryword=" + slice + " plays it again";
+			System.out.println("[learning-blocks test] EveryWord: " + (slice < 0 ? "every word" : "sixth " + slice)
 				+ ", " + played.size() + " of " + words.size() + " words");
 
 			List<BlockPos> before = new ArrayList<>();
@@ -403,7 +403,10 @@ public final class EveryWord implements FabricClientGameTest {
 		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.context().takeScreenshot(TestScreenshotOptions.of(name.toLowerCase(Locale.ROOT)).disableCounterPrefix());
 	}
 
-	/** Which words this run plays, for a failure to name: the third it was in is tomorrow's other third. */
+	/** How many parts the shipped words are played in, one a day: at about 4s a word, a sixth keeps the test near four minutes. */
+	private static final int SLICES = 6;
+
+	/** Which words this run plays, for a failure to name: the sixth it was in is not tomorrow's. */
 	private static String playing = "every word";
 
 	private static void check(boolean ok, String what) {

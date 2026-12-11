@@ -20,7 +20,7 @@ ALSOFT_DRIVERS=null xvfb-run -a ./gradlew --no-daemon runClientGameTest -Ptest.l
 
 Launches a client off-screen and silent (`ALSOFT_DRIVERS=null` gives OpenAL its null device, "OpenAL initialized on device No Output" in the log, and `--no-daemon` makes sure the variable reaches the game), joins a world and runs every test listed in `src/gametest/resources/fabric.mod.json`, in that order. `-Ptest.level=full` runs every test; without it, a smoke run only joins a world once to show the mod loads. Screenshots are taken only with `-Ppictures`.
 
-Two tests sample, so a run stays near an hour. `EveryWord` plays a third of the shipped words, picked by the date, so all of them are played over three days' runs; `-Peveryword=all` plays every word (before a release), and `-Peveryword=0`, `1` or `2` one third. A failure names its third ("EveryWord played third 1; -Peveryword=1 plays it again"): rerun with that, since the next day's run plays another. `Scenes` and `MoreScenes` play one scene for each thing a scene can do and one plain scene by the date; the failure names the scene, so `/learn` and that word reproduce it by hand.
+Two tests sample, so a run stays near an hour. `EveryWord` plays a sixth of the shipped words, picked by the date, so all of them are played over six days' runs; `-Peveryword=all` plays every word (before a release), and `-Peveryword=0` to `5` one sixth. A failure names its sixth ("EveryWord played sixth 1; -Peveryword=1 plays it again"): rerun with that, since the next day's run plays another. `Scenes` and `MoreScenes` play one scene for each thing a scene can do and one plain scene by the date; the failure names the scene, so `/learn` and that word reproduce it by hand.
 
 The test mod's `TestDefaults` starts new readers on words, and `TestClientDefaults` sets the render distance to 4: every tick is drawn in software, and nothing tested is further away. Each test's class javadoc says what it checks; the table is a map. The log names each test as it starts and finishes (`[test] running ...`), so a run's coverage can be read from it.
 
@@ -45,7 +45,7 @@ The test mod's `TestDefaults` starts new readers on words, and `TestClientDefaul
 | `PuzzleTypes` | Every kind of word round at every stage is well formed. |
 | `MoreScenes` | Every newer situation loads; one for each thing a scene does (sit, fed, hop, cut, wet, tug) is set up, solved and tidied, and one plain scene, turn about by the day. |
 | `WholeWord` | Two-letter tiles, and whole-word rounds. |
-| `EveryWord` | Every word's data holds; a third of the shipped words, and the test pack's, build, come out of the button, and leave nothing harmful, wrong versions too. |
+| `EveryWord` | Every word's data holds; a sixth of the shipped words, and the test pack's, build, come out of the button, and leave nothing harmful, wrong versions too. |
 | `Hardening` | Refusals, login and respawn backstops, a failing outcome, a room with no words. |
 | `MagicE` | Words that need other mods drop out or fall back; magic e is sounded right. |
 | `ReadIt` | Read-it rounds: the word shown, the right picture picked. |
