@@ -6,6 +6,7 @@
   ],
   "stage": 1,
   "icon": "minecraft:saddle",
+  "picture_card": "sat",
   "outcome": {
     "type": "sequence",
     "steps": [

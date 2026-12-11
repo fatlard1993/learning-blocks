@@ -656,10 +656,13 @@ public final class Review {
 	}
 
 	/**
-	 * A picture for a word, on a screen: its item, or for a carpet (which an item icon draws as a thin
-	 * sliver) the square of cloth itself.
+	 * A picture for a word, on a screen: its picture card, the same one the board shows; else its
+	 * item, or for a carpet (which an item icon draws as a thin sliver) the square of cloth itself.
 	 */
 	private static ComponentBuilder picture(String id, Word word, int x, int y) {
+		String card = justfatlard.learning_blocks.puzzle.Words.pictureCard(word);
+		if (card != null)
+			return new ComponentBuilder(id, ComponentType.SPRITE).bounds(x + 2, y + 2, 20, 20).prop(ComponentType.PROP_TEXTURE, LearningBlocks.MOD_ID + ":textures/card/" + card + ".png");
 		String item = pictureItem(word);
 		if (item != null && item.endsWith("_carpet")) {
 			String cloth = item.replace("moss_carpet", "moss_block").replace("_carpet", "_wool");

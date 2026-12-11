@@ -89,8 +89,8 @@ public final class ReviewScreens implements FabricClientGameTest {
 				check(!Review.open(player, Review.Tab.WORDS, null, true), "a child opened every word");
 			});
 
-			// Three words read: My words lists exactly those.
-			List<String> read = List.of("learning-blocks-justfatlard:cat", "learning-blocks-justfatlard:hat", "learning-blocks-justfatlard:bat");
+			// Four words read, sat drawn by its picture card: My words lists exactly those.
+			List<String> read = List.of("learning-blocks-justfatlard:cat", "learning-blocks-justfatlard:hat", "learning-blocks-justfatlard:bat", "learning-blocks-justfatlard:sat");
 			session.onServer(server -> {
 				ServerPlayer player = session.player();
 				Progress progress = Progress.of(player);

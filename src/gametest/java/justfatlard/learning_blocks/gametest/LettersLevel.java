@@ -210,7 +210,7 @@ public final class LettersLevel implements FabricClientGameTest {
 				check(room.puzzle().shelf().size() == 3, "a letters-level word has " + room.puzzle().shelf().size() + " tiles, not 3");
 				check(known.containsAll(room.puzzle().shelf()), "a letters-level word's tiles are not all known: " + room.puzzle().shelf() + " of " + known);
 				check(known.containsAll(room.puzzle().target().letters()), "a letters-level word uses a letter not known: " + room.puzzle().target().text());
-				check(room.picture() != null, "a letters-level word has no picture");
+				check(room.picture() != null || room.pictureHit() != null, "a letters-level word has no picture: " + room.puzzle().target().text());
 				check(Narrator.log(player).contains("early_word:" + room.puzzle().target().text()), "the word round was not noted");
 			}
 			check(word, "six rounds after the first group and no word round");

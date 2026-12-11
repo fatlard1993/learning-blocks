@@ -6,6 +6,7 @@
   ],
   "stage": 4,
   "icon": "learning-blocks-justfatlard:plush_teddy",
+  "picture_card": "hug",
   "outcome": {
     "type": "sequence",
     "steps": [

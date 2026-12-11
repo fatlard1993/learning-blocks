@@ -6,6 +6,7 @@
   ],
   "stage": 5,
   "icon": "minecraft:wet_sponge",
+  "picture_card": "wet",
   "outcome": {
     "type": "sequence",
     "steps": [

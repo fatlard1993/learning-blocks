@@ -6,6 +6,7 @@
   ],
   "stage": 3,
   "icon": "minecraft:fire_charge",
+  "picture_card": "hot",
   "outcome": {
     "type": "sequence",
     "steps": [

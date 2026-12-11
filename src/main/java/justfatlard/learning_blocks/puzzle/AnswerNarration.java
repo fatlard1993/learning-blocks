@@ -538,7 +538,8 @@ final class AnswerNarration {
 	}
 
 	private void sparkle(ServerPlayer player) {
-		net.minecraft.world.entity.Entity shown = room.picture();
+		net.minecraft.world.entity.Entity shown = room.picture() != null ? room.picture()
+			: room.pictureHit() != null ? level.getEntity(room.pictureHit()) : null;
 		net.minecraft.world.phys.Vec3 at = shown != null ? shown.position()
 			: room.row.isEmpty() ? player.position() : net.minecraft.world.phys.Vec3.atCenterOf(room.row.getFirst()).add(0, 0.6, 0.6);
 		level.sendParticles(net.minecraft.core.particles.ParticleTypes.WAX_ON, at.x, at.y + 0.3, at.z, 20, 0.4, 0.4, 0.2, 0.0);

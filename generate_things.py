@@ -412,6 +412,106 @@ CARDS.update({"night": night_card(), "day": day_card(), "dark": dark_card(), "du
               "hide": hide_card(), "mad": emote_card("mad"), "cold": emote_card("cold"), "wave": wave_card(), "nod": nod_card()})
 
 
+# --- Words whose item named something else: nap was a bed, sat a saddle, hug a teddy, wet a sponge,
+# tap a button, hot a fire charge. A child names what they see, so each gets a card of the word itself.
+
+def nap_card():
+    """A sleeping face, eyes shut, low on the card, and a small z and a big Z rising off it."""
+    g = Grid(".")
+    g.disc(6, 10.5, 5.2, "#")
+    g.disc(6, 10.5, 4.4, "f")
+    for x in (3, 4, 7, 8):
+        g.dot(x, 10, "k")
+    for x in (5, 6):
+        g.dot(x, 13, "k")
+    for x, y in ((12, 8), (13, 8), (14, 8), (15, 8), (14, 9), (13, 10), (12, 11), (13, 11), (14, 11), (15, 11)):
+        g.dot(x, y, "z")
+    for x, y in ((11, 1), (12, 1), (13, 1), (14, 1), (14, 2), (13, 3), (12, 4), (11, 5), (12, 5), (13, 5), (14, 5)):
+        g.dot(x, y, "z")
+    return {"f": rgb(0xC8B8F0), "k": rgb(0x2B2222), "z": rgb(0x3A7BD5)}, g.done()
+
+
+def hug_card():
+    """Two round friends side by side, arms round each other, a heart over them."""
+    g = Grid(".")
+    g.disc(5, 6.5, 2.6, "a")
+    g.disc(11, 6.5, 2.6, "b")
+    g.disc(5, 13, 3.4, "a", below=16)
+    g.disc(11, 13, 3.4, "b", below=16)
+    for x in range(3, 13):
+        g.dot(x, 11, "a" if x >= 8 else "b")
+    for x, y in ((4, 6), (6, 6), (10, 6), (12, 6)):
+        g.dot(x, y, "k")
+    for x, y in ((5, 8), (11, 8)):
+        g.dot(x, y, "k")
+    for x, y in ((7, 1), (9, 1), (6, 2), (7, 2), (8, 2), (9, 2), (10, 2), (7, 3), (8, 3), (9, 3), (8, 4)):
+        g.dot(x, y, "r")
+    return {"a": rgb(0xF6D146), "b": rgb(0x8FC8F0), "k": rgb(0x2B2222), "r": rgb(0xE0405A)}, g.done()
+
+
+def sat_card():
+    """A cat sitting up on a red mat, tail curled round."""
+    rows = [
+        "................",
+        "....#....#......",
+        "....##..##......",
+        "....#oooo#......",
+        "....okokko......",
+        "....oooooo......",
+        ".....oppo.......",
+        "....oooooo......",
+        "...oooowooo.....",
+        "...oooowoooo....",
+        "...ooooooooo.oo.",
+        "...oooooooooooo.",
+        "..rrrrrrrrrrrrr.",
+        ".rrdrrdrrdrrdrrr",
+        ".rrrrrrrrrrrrrrr",
+        "................",
+    ]
+    return {"o": rgb(0xE8A04A), "k": rgb(0x2B2222), "p": rgb(0xF29CB0), "w": rgb(0xF6E6C8), "r": rgb(0xC0392B), "d": rgb(0xF6D146)}, rows
+
+
+def wet_card():
+    """A little cloud raining on a face, drops running down it."""
+    g = Grid(".")
+    for cx, cy, r in ((5, 3, 2.3), (8, 2.5, 2.8), (11, 3, 2.3)):
+        g.disc(cx, cy, r, "c")
+    g.disc(8, 11, 4.6, "#")
+    g.disc(8, 11, 3.8, "y")
+    for x, y in ((6, 10), (10, 10), (7, 13), (8, 13), (9, 13)):
+        g.dot(x, y, "k")
+    for x, y in ((4, 6), (8, 6), (12, 6), (6, 7), (10, 7), (4, 8), (12, 8), (5, 12), (11, 11), (11, 12)):
+        g.dot(x, y, "b")
+    return {"c": rgb(0xD8E4EE), "y": rgb(0xF6D146), "k": rgb(0x2B2222), "b": rgb(0x3A7BD5)}, g.done()
+
+
+def tap_card():
+    """A finger coming down on a round red button, with taps flying off it."""
+    rows = [
+        "......#ss#......",
+        "......#ss#......",
+        "......#ss#......",
+        "......#ss#......",
+        "......#nn#......",
+        "......#ss#......",
+        "...b..####..b...",
+        "....b......b....",
+        "..b...rrrr...b..",
+        ".....rrrrrr.....",
+        "....rrwrrrrr....",
+        "....rrrrrrrr....",
+        "...gggggggggg...",
+        "...gggggggggg...",
+        "................",
+        "................",
+    ]
+    return {"s": rgb(0xF6D2B4), "n": rgb(0xFFE8E0), "b": rgb(0x3A7BD5), "r": rgb(0xD0342C), "w": rgb(0xFF9A90), "g": rgb(0x8A8A8A)}, rows
+
+
+CARDS.update({"nap": nap_card(), "hug": hug_card(), "sat": sat_card(), "wet": wet_card(), "tap": tap_card(), "hot": emote_card("hot")})
+
+
 def card(name):
     palette, rows = CARDS[name]
     assert all(len(r) == len(rows) for r in rows), name

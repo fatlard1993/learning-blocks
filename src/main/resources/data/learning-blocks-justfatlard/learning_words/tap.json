@@ -6,6 +6,7 @@
   ],
   "stage": 1,
   "icon": "minecraft:stone_button",
+  "picture_card": "tap",
   "outcome": {
     "type": "tune",
     "instrument": "hat",

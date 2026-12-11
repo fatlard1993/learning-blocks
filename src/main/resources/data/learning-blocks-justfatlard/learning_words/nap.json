@@ -6,6 +6,7 @@
   ],
   "stage": 1,
   "icon": "minecraft:red_bed",
+  "picture_card": "nap",
   "keyword": true,
   "outcome": {
     "type": "sequence",
