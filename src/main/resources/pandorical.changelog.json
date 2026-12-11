@@ -4,6 +4,17 @@
 		"Press the Learning Blocks button (or /learn) to go in, and walk through the portal to come home with everything you went in with."
 	],
 	"versions": {
+		"0.2.17": [
+			"The classroom's sounds only say what is there: plushies and toys pop out with a sound of their own instead of a chicken laying an egg (the pug barks, the ox and yak moo, the bobcat purrs), a cheer, a yes, an uh-oh and a hmm replace villager voices where no villager stands, the kite flutters instead of a phantom, a sneeze is no panda's, a zap is no lightning strike, a scene's shade dims and the way home opens with chimes instead of a beacon and a nether portal, dawn rings in instead of a chicken, and a shiver, a whoosh, a spring, a tummy rumble, a burst of treats and a snore replace freezing hurt, breeze, goat, cat, firework and fox sounds.",
+			"Learning-blocks' full tests get ninety minutes in mc-test, where twenty ran out before they finished: they open some seventy worlds, near an hour on a loaded box.",
+			"A wrong guess at what comes next in a pattern says the row through again, each one sparkling as it is named, before asking again, so the pattern's beat is heard rather than the last one shown picked again.",
+			"A miss on something not yet mastered gives back one clean answer, at most one a day, so mastering means usually right first time and guessing never adds up to it; a child's own screens keep showing the most pips they had.",
+			"Nap, hug, sat, wet, tap and hot show a picture of the word itself on the board: a sleeping face, two friends hugging, a cat sitting on a mat, a face rained on, a finger on a button and a hot face, where a bed, a teddy, a saddle, a sponge, a button and a fire charge had a child naming something else.",
+			"Numbers go on past comparing: N3 finds the numbers to twenty and counts past ten, and N4 adds and takes away within ten with real things, \"here are three pigs, one more comes, how many now?\" and \"two go home, how many are left?\", the number sentence on the board with a gap for the answer.",
+			"Thirty-one new words give the rarely met sounds their practice (off, huff, moss, mess, jazz, quack, sniff, squid, grass, whizz, tie, wheel, hedge, badge, bridge, quilt, whisk, shirt, stir, girl, fur, toy, boy, soil, boil, paw, yawn, candle, puzzle, turtle and purple), nineteen more tricky words come in from stage 3 (do, so, into, by, all, like, one, have, here, come, some, love, what, when, were, your, there, little and out), and rose's s says /z/ as it is sounded out.",
+			"Reading goes on past big words: six new stages teach short oo (book), y saying ee (happy), ue and ew (glue, stew), air and ear (chair, beard), ph, kn, wr and tch (phone, knee, wrist, match), then words ending in -ing and -ed.",
+			"Words with a picture card show it in read-it rounds and on the Vowels tab too, so sunset, sandbox, cupcake and the other pictured big words can now be read-it choices."
+		],
 		"0.2.16": [
 			"Daily lessons that can't start just now (in a pvp arena or a minicraft world, or with another mod's pack on loan) wait for the child, who is told learning time is waiting, and start as soon as nothing is in the way that day, instead of being lost.",
 			"Learning time takes a child out of a pvp arena after a ten-second warning, the way leaving it does, with their own things back, says so, and sends them home after their lessons to where they stood before the arena.",
