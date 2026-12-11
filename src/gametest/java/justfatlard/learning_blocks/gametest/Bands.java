@@ -65,6 +65,21 @@ public final class Bands implements FabricClientGameTest {
 				check(word.tiles().stream().allMatch("satpin"::contains), "1a has " + word.text() + ", which needs more than s a t p i n");
 			}
 
+			// At the default mastery a child meets magic e first: stage 9's first band is magic-e words only.
+			int was = justfatlard.learning_blocks.reward.PrizeConfig.get().masteryClean;
+			justfatlard.learning_blocks.reward.PrizeConfig.useMastery(3);
+			try {
+				List<Stages.Band> nine = Stages.bandsOf(9);
+				check(!nine.isEmpty(), "there is no stage 9");
+				for (Word word : nine.getFirst().words()) {
+					int last = word.tiles().size() - 1;
+					check(word.tiles().get(last).equals("e") && word.phonemeOf(last) == null,
+						"stage " + nine.getFirst().label() + " has " + word.text() + ", which is no magic-e word");
+				}
+			} finally {
+				justfatlard.learning_blocks.reward.PrizeConfig.useMastery(was);
+			}
+
 			// A reader at 1a is asked only 1a's words; the tiles on the floor still come from all of stage 1.
 			ServerPlayer player = session.player();
 			Progress progress = Progress.of(player);

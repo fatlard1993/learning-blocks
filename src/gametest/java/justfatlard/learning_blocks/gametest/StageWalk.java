@@ -1,7 +1,6 @@
 package justfatlard.learning_blocks.gametest;
 
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 import justfatlard.pandorical.gametest.Smoke;
 import justfatlard.learning_blocks.puzzle.Letter;
@@ -136,9 +135,10 @@ public final class StageWalk implements FabricClientGameTest {
 				Room room = Rooms.of(session.player());
 				check(room.stage() == 9 && room.puzzle().target().stage() == 9, "every stage 8 word read and the room is at stage "
 					+ room.stage() + ": " + room.puzzle().target().id());
-				List<String> tiles = room.puzzle().target().tiles();
-				check(tiles.getLast().equals("e") && room.puzzle().target().phonemeOf(tiles.size() - 1) == null,
-					"stage 9's first word is not a magic-e word: " + room.puzzle().target().id());
+				// At mastery 1 stage 9 is one band, so its first word may be any of it; Bands holds that magic e comes first at the default.
+				Stages.Band band = Stages.currentBand(Progress.of(session.player()));
+				check(band != null && band.contains(room.puzzle().target()),
+					"stage 9's first word is not from the reader's band: " + room.puzzle().target().id() + " in " + (band == null ? "none" : band.label()));
 			});
 
 			// And on to ng, nk and final blends: 9 and most of 10 read, the rest of 10 by real clicks, and the next round is stage 11.
