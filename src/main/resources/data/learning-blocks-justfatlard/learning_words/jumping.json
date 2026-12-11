@@ -1,0 +1,60 @@
+{
+  "tiles": [
+    "j",
+    "u",
+    "m",
+    "p",
+    "i",
+    "ng"
+  ],
+  "stage": 19,
+  "chunks": [
+    4,
+    2
+  ],
+  "icon": "minecraft:slime_block",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "push",
+        "up": 0.6
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:cloud",
+        "count": 8,
+        "spread": 0.3,
+        "at": "player",
+        "sound": "learning-blocks-justfatlard:fx/spring",
+        "repeat": 3,
+        "every": 12
+      },
+      {
+        "type": "effect",
+        "effect": "minecraft:jump_boost",
+        "duration": 200
+      }
+    ]
+  },
+  "wrong": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "push",
+        "up": 0.2
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:cloud",
+        "count": 4,
+        "spread": 0.2,
+        "at": "player",
+        "sound": "learning-blocks-justfatlard:fx/spring",
+        "pitch": 1.4,
+        "repeat": 3,
+        "every": 4
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "tiles": [
+    "s",
+    "i",
+    "ng",
+    "i",
+    "ng"
+  ],
+  "stage": 19,
+  "chunks": [
+    3,
+    2
+  ],
+  "icon": "minecraft:music_disc_cat",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "spawn_entity",
+        "entity": "minecraft:villager",
+        "profession": "minecraft:librarian"
+      },
+      {
+        "type": "tune",
+        "instrument": "bell",
+        "notes": [
+          12,
+          16,
+          19,
+          24,
+          19,
+          16,
+          12,
+          16,
+          19,
+          24
+        ],
+        "every": 4
+      },
+      {
+        "type": "creatures_do",
+        "what": "spin"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "tune",
+    "instrument": "didgeridoo",
+    "notes": [
+      6,
+      4,
+      2,
+      4,
+      6
+    ],
+    "every": 5
+  }
+}

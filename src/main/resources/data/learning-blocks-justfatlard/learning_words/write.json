@@ -1,0 +1,43 @@
+{
+  "tiles": [
+    "wr",
+    "i",
+    "t",
+    "e"
+  ],
+  "sounds": [
+    null,
+    "i_long",
+    null,
+    "silent"
+  ],
+  "stage": 17,
+  "icon": "minecraft:writable_book",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "give_item",
+        "item": "minecraft:paper"
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:end_rod",
+        "count": 8,
+        "spread": 0.3,
+        "at": "above",
+        "sound": "minecraft:item.book.page_turn",
+        "repeat": 3,
+        "every": 6
+      }
+    ]
+  },
+  "wrong": {
+    "type": "bonk",
+    "items": [
+      "minecraft:paper",
+      "minecraft:paper"
+    ],
+    "sound": "minecraft:item.book.page_turn"
+  }
+}

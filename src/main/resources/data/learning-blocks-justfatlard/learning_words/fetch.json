@@ -1,0 +1,41 @@
+{
+  "tiles": [
+    "f",
+    "e",
+    "tch"
+  ],
+  "stage": 16,
+  "picture_card": "fetch",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "roll",
+        "item": "minecraft:stick"
+      },
+      {
+        "type": "spawn_entity",
+        "entity": "minecraft:wolf",
+        "baby": true,
+        "tamed_to_player": true,
+        "act": "bounce"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "roll",
+        "item": "minecraft:stick"
+      },
+      {
+        "type": "spawn_entity",
+        "entity": "minecraft:wolf",
+        "baby": true,
+        "act": "bonk",
+        "lasts": 60
+      }
+    ]
+  }
+}

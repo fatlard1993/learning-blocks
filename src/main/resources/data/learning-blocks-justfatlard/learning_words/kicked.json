@@ -1,0 +1,46 @@
+{
+  "tiles": [
+    "k",
+    "i",
+    "ck",
+    "e",
+    "d"
+  ],
+  "sounds": [
+    null,
+    null,
+    null,
+    "silent",
+    "t"
+  ],
+  "stage": 20,
+  "chunks": [
+    3,
+    2
+  ],
+  "icon": "minecraft:slime_ball",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "roll",
+        "item": "minecraft:slime_ball"
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:happy_villager",
+        "count": 8,
+        "spread": 0.4,
+        "at": "above",
+        "sound": "learning-blocks-justfatlard:fx/cheer"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "bonk",
+    "items": [
+      "minecraft:slime_ball"
+    ],
+    "sound": "minecraft:block.slime_block.place"
+  }
+}

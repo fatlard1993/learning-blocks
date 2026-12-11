@@ -1,0 +1,42 @@
+{
+  "tiles": [
+    "ch",
+    "air"
+  ],
+  "stage": 15,
+  "picture_card": "chair",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "place_block",
+        "block": "minecraft:oak_stairs",
+        "at": "near"
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:happy_villager",
+        "count": 8,
+        "spread": 0.4,
+        "at": "above",
+        "sound": "minecraft:block.wool.place"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "place_block",
+        "block": "minecraft:oak_stairs",
+        "at": "near",
+        "lasts": 30
+      },
+      {
+        "type": "spin",
+        "turns": 1.0,
+        "ticks": 16
+      }
+    ]
+  }
+}

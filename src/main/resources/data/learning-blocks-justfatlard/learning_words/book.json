@@ -1,0 +1,39 @@
+{
+  "tiles": [
+    "b",
+    "oo",
+    "k"
+  ],
+  "sounds": [
+    null,
+    "oo_short",
+    null
+  ],
+  "stage": 15,
+  "picture": "clear",
+  "icon": "minecraft:book",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "give_item",
+        "item": "minecraft:book"
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:end_rod",
+        "count": 12,
+        "spread": 0.4,
+        "at": "above",
+        "sound": "minecraft:item.book.page_turn"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "bonk",
+    "items": [
+      "minecraft:book"
+    ],
+    "sound": "minecraft:item.book.page_turn"
+  }
+}

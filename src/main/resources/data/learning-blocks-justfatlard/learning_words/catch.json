@@ -1,0 +1,40 @@
+{
+  "tiles": [
+    "c",
+    "a",
+    "tch"
+  ],
+  "stage": 16,
+  "picture_card": "catch",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "give_item",
+        "item": "minecraft:snowball"
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:crit",
+        "count": 8,
+        "spread": 0.3,
+        "at": "player",
+        "sound": "minecraft:entity.item.pickup"
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:happy_villager",
+        "count": 8,
+        "spread": 0.4,
+        "at": "above",
+        "sound": "learning-blocks-justfatlard:fx/cheer"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "bonk",
+    "items": [
+      "minecraft:snowball"
+    ]
+  }
+}

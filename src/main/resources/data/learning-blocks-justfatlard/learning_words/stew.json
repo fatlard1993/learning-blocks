@@ -1,0 +1,32 @@
+{
+  "tiles": [
+    "s",
+    "t",
+    "ew"
+  ],
+  "stage": 16,
+  "picture": "clear",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "give_item",
+        "item": "minecraft:mushroom_stew"
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:white_smoke",
+        "count": 6,
+        "spread": 0.2,
+        "at": "above",
+        "sound": "minecraft:block.brewing_stand.brew"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "bonk",
+    "items": [
+      "minecraft:bowl"
+    ]
+  }
+}

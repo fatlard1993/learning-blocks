@@ -1,0 +1,27 @@
+{
+  "tiles": [
+    "w",
+    "oo",
+    "d"
+  ],
+  "sounds": [
+    null,
+    "oo_short",
+    null
+  ],
+  "stage": 15,
+  "picture": "clear",
+  "icon": "minecraft:oak_planks",
+  "outcome": {
+    "type": "place_block",
+    "block": "minecraft:oak_planks",
+    "at": "near"
+  },
+  "wrong": {
+    "type": "bonk",
+    "items": [
+      "minecraft:oak_planks"
+    ],
+    "sound": "minecraft:block.stone.hit"
+  }
+}

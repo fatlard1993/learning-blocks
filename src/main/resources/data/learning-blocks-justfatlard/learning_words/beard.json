@@ -1,0 +1,28 @@
+{
+  "tiles": [
+    "b",
+    "ear",
+    "d"
+  ],
+  "stage": 15,
+  "picture_card": "beard",
+  "outcome": {
+    "type": "particles",
+    "particle": "minecraft:cloud",
+    "count": 20,
+    "spread": 0.2,
+    "at": "face",
+    "sound": "minecraft:block.wool.place",
+    "pitch": 1.2,
+    "repeat": 3,
+    "every": 8
+  },
+  "wrong": {
+    "type": "particles",
+    "particle": "minecraft:poof",
+    "count": 10,
+    "spread": 0.2,
+    "at": "face",
+    "sound": "learning-blocks-justfatlard:fx/sneeze"
+  }
+}

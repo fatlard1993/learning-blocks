@@ -1,0 +1,34 @@
+{
+  "tiles": [
+    "kn",
+    "igh",
+    "t"
+  ],
+  "stage": 17,
+  "picture_card": "knight",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "equip_item",
+        "item": "minecraft:iron_helmet",
+        "slot": "head"
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:crit",
+        "count": 12,
+        "spread": 0.4,
+        "at": "above",
+        "sound": "learning-blocks-justfatlard:fx/cheer"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "bonk",
+    "items": [
+      "minecraft:iron_helmet"
+    ],
+    "sound": "minecraft:block.anvil.land"
+  }
+}

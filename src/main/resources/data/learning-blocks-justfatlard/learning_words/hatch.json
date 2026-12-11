@@ -1,0 +1,54 @@
+{
+  "tiles": [
+    "h",
+    "a",
+    "tch"
+  ],
+  "stage": 16,
+  "picture_card": "hatch",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "particles",
+        "particle": {
+          "type": "minecraft:item",
+          "item": "minecraft:egg"
+        },
+        "count": 12,
+        "spread": 0.3,
+        "at": "above",
+        "sound": "minecraft:entity.turtle.egg_crack"
+      },
+      {
+        "type": "spawn_entity",
+        "entity": "minecraft:chicken",
+        "baby": true
+      }
+    ]
+  },
+  "wrong": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "particles",
+        "particle": {
+          "type": "minecraft:item",
+          "item": "minecraft:egg"
+        },
+        "count": 12,
+        "spread": 0.3,
+        "at": "above",
+        "sound": "minecraft:entity.turtle.egg_crack",
+        "pitch": 1.4
+      },
+      {
+        "type": "spawn_entity",
+        "entity": "minecraft:chicken",
+        "baby": true,
+        "act": "bounce",
+        "lasts": 40
+      }
+    ]
+  }
+}

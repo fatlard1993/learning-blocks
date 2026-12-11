@@ -1,0 +1,37 @@
+{
+  "tiles": [
+    "g",
+    "l",
+    "ue"
+  ],
+  "stage": 16,
+  "picture_card": "glue",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "particles",
+        "particle": "minecraft:falling_honey",
+        "count": 16,
+        "spread": 0.5,
+        "at": "above",
+        "sound": "minecraft:block.honey_block.slide",
+        "repeat": 3,
+        "every": 8
+      },
+      {
+        "type": "creatures_do",
+        "what": "freeze"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "particles",
+    "particle": "minecraft:falling_honey",
+    "count": 12,
+    "spread": 0.2,
+    "at": "face",
+    "sound": "minecraft:block.honey_block.slide",
+    "pitch": 1.4
+  }
+}

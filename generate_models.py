@@ -18,7 +18,7 @@ NS = "learning-blocks-justfatlard"
 ASSETS = HERE / "src/main/resources/assets" / NS
 
 # Two letters, one sound: consonant digraphs and doubles, qu, and the vowel teams.
-DIGRAPHS = ["sh", "ch", "th", "ck", "qu", "ll", "ss", "ff", "zz", "ee", "ea", "oa", "ai", "oo", "ie", "gg", "ar", "or", "ur", "ir", "er", "ow", "ou", "ay", "igh", "oi", "oy", "ng", "nk", "aw", "wh", "le", "dge"]
+DIGRAPHS = ["sh", "ch", "th", "ck", "qu", "ll", "ss", "ff", "zz", "ee", "ea", "oa", "ai", "oo", "ie", "gg", "ar", "or", "ur", "ir", "er", "ow", "ou", "ay", "igh", "oi", "oy", "ng", "nk", "aw", "wh", "le", "dge", "ue", "ew", "air", "ear", "ph", "kn", "wr", "tch"]
 NAMES = list(string.ascii_lowercase) + ["blank"] + DIGRAPHS + ["cap_" + c for c in string.ascii_lowercase] + ["blank_blue", "blank_orange", "blank_green"]
 
 

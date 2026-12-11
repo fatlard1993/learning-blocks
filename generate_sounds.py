@@ -145,7 +145,11 @@ def within(text, part, **extra):
 # Chunks that aren't words are cut from the big word they belong to, so "ster" sounds the
 # way it does in "lobster"; words a bare carrier says wrong get a carrier that says them right.
 CHUNK_OF = {"puf": "puffin", "munk": "chipmunk", "ster": "lobster", "lob": "lobster", "dle": "candle", "pu": "puzzle", "zzle": "puzzle",
-	"tur": "turtle", "tle": "turtle", "pur": "purple", "ple": "purple"}
+	"tur": "turtle", "tle": "turtle", "pur": "purple", "ple": "purple",
+	# The late stages' chunks: dol|phin, the y that says ee (hap|py), and the endings, jump|ing and melt|ed,
+	# whose ed is the /id/ one. An ending of one sound (the ed of jumped) is not said as a chunk.
+	"dol": "dolphin", "phin": "dolphin", "hap": "happy", "py": "happy", "ny": "bunny", "ted": "teddy", "dy": "teddy", "ty": "kitty",
+	"ing": "jumping", "ping": "hopping", "ning": "spinning", "ming": "humming", "ed": "melted"}
 SAID_IN = {"bow": "I tied a bow."}
 
 
@@ -238,6 +242,20 @@ PHONEMES = {
 	"c_soft": [held_ipa("s")],
 	"ng": [{"text": "ring", "cut": ["span", 2, 4]}, {"text": "sing", "cut": ["span", 2, 4], "stretch": 1.5}],
 	"nk": [{"text": "pink", "cut": ["span", 2, 4]}],
+	# The late stages' sounds. oo says two things too: "moon" (phoneme/oo) and "book", for words that set
+	# sounds: ["oo_short"]; and y at the end of happy says ee, ["y_ee"], where fly's says its name.
+	"oo_short": team("oo", "book"),
+	"y_ee": team("y", "happy"),
+	"ue": team("ue", "glue"),
+	"ew": team("ew", "new"),
+	"air": team("air", "hair"),
+	"ear": team("ear", "ear"),
+	# Another spelling of a sound already said, by whichever take that one uses: ph is /f/, kn /n/,
+	# wr /r/ and tch /ch/.
+	"ph": hold("f", "fish"),
+	"kn": hold("n", "nap"),
+	"wr": hold("r", "run"),
+	"tch": [{"text": "chuh", "cut": ["until", 2]}, {"text": "chip", "cut": ["span", 0, 2]}],
 }
 
 

@@ -1,0 +1,67 @@
+{
+  "tiles": [
+    "c",
+    "l",
+    "a",
+    "p",
+    "p",
+    "i",
+    "ng"
+  ],
+  "stage": 19,
+  "chunks": [
+    4,
+    3
+  ],
+  "icon": "minecraft:firework_star",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "tune",
+        "instrument": "hat",
+        "notes": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "every": 5
+      },
+      {
+        "type": "creatures_do",
+        "what": "bounce"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "tune",
+        "instrument": "hat",
+        "notes": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "every": 2
+      },
+      {
+        "type": "creatures_do",
+        "what": "hop"
+      }
+    ]
+  }
+}

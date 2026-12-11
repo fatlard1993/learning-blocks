@@ -1,0 +1,45 @@
+{
+  "tiles": [
+    "p",
+    "o",
+    "p",
+    "p",
+    "y"
+  ],
+  "sounds": [
+    null,
+    null,
+    null,
+    null,
+    "y_ee"
+  ],
+  "stage": 18,
+  "chunks": [
+    3,
+    2
+  ],
+  "picture": "clear",
+  "icon": "minecraft:poppy",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "give_item",
+        "item": "minecraft:poppy"
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:heart",
+        "count": 6,
+        "spread": 0.4,
+        "at": "above"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "bonk",
+    "items": [
+      "minecraft:poppy"
+    ]
+  }
+}

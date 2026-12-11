@@ -1,0 +1,65 @@
+{
+  "tiles": [
+    "w",
+    "i",
+    "n",
+    "d",
+    "y"
+  ],
+  "sounds": [
+    null,
+    null,
+    null,
+    null,
+    "y_ee"
+  ],
+  "stage": 18,
+  "chunks": [
+    3,
+    2
+  ],
+  "picture_card": "windy",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "particles",
+        "particle": "minecraft:gust",
+        "count": 4,
+        "spread": 0.8,
+        "at": "player",
+        "sound": "learning-blocks-justfatlard:fx/whoosh"
+      },
+      {
+        "type": "push",
+        "back": 0.9,
+        "up": 0.3
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:cherry_leaves",
+        "count": 20,
+        "spread": 1.2,
+        "at": "above"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "particles",
+        "particle": "minecraft:gust",
+        "count": 8,
+        "spread": 1.2,
+        "at": "player",
+        "sound": "learning-blocks-justfatlard:fx/whoosh"
+      },
+      {
+        "type": "spin",
+        "turns": 1.0,
+        "ticks": 16
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "tiles": [
+    "wr",
+    "a",
+    "p"
+  ],
+  "stage": 17,
+  "picture_card": "wrap",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "hut",
+        "lasts": 80,
+        "block": "minecraft:red_wool"
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:happy_villager",
+        "count": 12,
+        "spread": 0.5,
+        "at": "above",
+        "sound": "learning-blocks-justfatlard:fx/cheer"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "hut",
+    "lasts": 20,
+    "block": "minecraft:red_wool"
+  }
+}

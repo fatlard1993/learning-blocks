@@ -1,0 +1,66 @@
+{
+  "tiles": [
+    "ph",
+    "o",
+    "n",
+    "e"
+  ],
+  "sounds": [
+    null,
+    "o_long",
+    null,
+    "silent"
+  ],
+  "stage": 17,
+  "picture_card": "phone",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "tune",
+        "instrument": "bell",
+        "notes": [
+          19,
+          19,
+          19,
+          19
+        ],
+        "every": 3
+      },
+      {
+        "type": "character",
+        "face": "glad",
+        "gesture": "wave",
+        "lasts": 80
+      }
+    ]
+  },
+  "wrong": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "tune",
+        "instrument": "bell",
+        "notes": [
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19,
+          19
+        ],
+        "every": 2
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:note",
+        "count": 4,
+        "spread": 0.3,
+        "at": "above",
+        "sound": "learning-blocks-justfatlard:fx/huh"
+      }
+    ]
+  }
+}

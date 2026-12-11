@@ -24,7 +24,9 @@ import net.minecraft.world.phys.Vec3;
 /**
  * The later stages' tiles. The igh tile is one tile of three letters: light is l, igh, t, and
  * sounded out it says igh once (cut from light itself, or the standard igh), never i, g or h. An
- * r-controlled round, star, with the ar tile. Then three new outcomes: a crown, a wool tent, a raft.
+ * r-controlled round, star, with the ar tile. The late stages' tiles (ue ew air ear ph kn wr tch) and
+ * the sounds only some words give a tile (book's short oo, happy's y, the endings of jumped and melted).
+ * Then three new outcomes: a crown, a wool tent, a raft.
  * With -Ppictures: {@code learning-igh-tile.png}, {@code learning-r-controlled-round.png},
  * {@code learning-outcome-{crown,tent,raft}.png}, {@code learning-review-two-letter.png}.
  */
@@ -43,6 +45,18 @@ public final class Graphemes implements FabricClientGameTest {
 					check(letter != null && letter.isDigraph() && letter.grapheme().equals(g), g + " is not a tile");
 				}
 				check(Letter.IGH.isVowel() && Letter.AR.isVowel() && !Letter.NG.isVowel(), "the vowel-sound tiles are not red, or ng is");
+				// The late stages' tiles: ue, ew, air and ear red, ph, kn, wr and tch blue.
+				for (String g : List.of("ue", "ew", "air", "ear", "ph", "kn", "wr", "tch")) {
+					Letter letter = Letter.of(g);
+					check(letter != null && letter.isDigraph() && letter.grapheme().equals(g), g + " is not a tile");
+					check(letter.isVowel() == List.of("ue", "ew", "air", "ear").contains(g), g + " is the wrong colour");
+				}
+				// Sounds a tile says in some words only: book's oo, happy's y; and the endings, jumped's ed /t/, melted's /id/.
+				check("phoneme/oo_short".equals(word("book").phonemeOf(1)), "book's oo says " + word("book").phonemeOf(1));
+				check("phoneme/y_ee".equals(word("happy").phonemeOf(4)), "happy's y says " + word("happy").phonemeOf(4));
+				check(word("jumped").phonemeOf(4) == null && "phoneme/t".equals(word("jumped").phonemeOf(5)), "jumped's ed does not say /t/");
+				check("phoneme/i".equals(word("melted").phonemeOf(4)) && "phoneme/d".equals(word("melted").phonemeOf(5)), "melted's ed does not say /id/");
+				check(List.of(4, 2).equals(Words.chunks(word("jumping"))), "jumping is not jump|ing");
 				Word light = word("light");
 				check(light.letters().equals(List.of(Letter.L, Letter.IGH, Letter.T)), "light is not l, igh, t: " + light.letters());
 				check(Rooms.startRound(player, light), "no round for light");

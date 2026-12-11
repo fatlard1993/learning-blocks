@@ -189,12 +189,12 @@ UPPER = {
 }
 
 # Two letters, one sound: both on one face, a little smaller. Vowel teams are red, the rest blue.
-DIGRAPHS = ["sh", "ch", "th", "ck", "qu", "ll", "ss", "ff", "zz", "ee", "ea", "oa", "ai", "oo", "ie", "gg", "ar", "or", "ur", "ir", "er", "ow", "ou", "ay", "igh", "oi", "oy", "ng", "nk", "aw", "wh", "le", "dge"]
+DIGRAPHS = ["sh", "ch", "th", "ck", "qu", "ll", "ss", "ff", "zz", "ee", "ea", "oa", "ai", "oo", "ie", "gg", "ar", "or", "ur", "ir", "er", "ow", "ou", "ay", "igh", "oi", "oy", "ng", "nk", "aw", "wh", "le", "dge", "ue", "ew", "air", "ear", "ph", "kn", "wr", "tch"]
 PAIR_SCALE = 4
 
 
 # Tiles that say a vowel sound though a consonant is in them: red, with the vowels.
-VOWEL_SOUNDS = {"ar", "or", "ur", "ir", "er", "ow", "ou", "ay", "igh", "oi", "oy", "aw"}
+VOWEL_SOUNDS = {"ar", "or", "ur", "ir", "er", "ow", "ou", "ay", "igh", "oi", "oy", "aw", "ew", "air", "ear"}
 
 
 def colour_of(name):

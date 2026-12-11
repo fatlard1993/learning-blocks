@@ -1,0 +1,33 @@
+{
+  "tiles": [
+    "h",
+    "air"
+  ],
+  "stage": 15,
+  "picture_card": "hair",
+  "earns": [],
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "equip_item",
+        "item": "learning-blocks-justfatlard:toy_wig",
+        "slot": "head"
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:heart",
+        "count": 6,
+        "spread": 0.4,
+        "at": "above",
+        "sound": "learning-blocks-justfatlard:fx/plush_pop"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "bonk",
+    "items": [
+      "learning-blocks-justfatlard:toy_wig"
+    ]
+  }
+}

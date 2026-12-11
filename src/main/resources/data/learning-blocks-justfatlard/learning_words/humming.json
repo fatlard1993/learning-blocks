@@ -1,0 +1,51 @@
+{
+  "tiles": [
+    "h",
+    "u",
+    "m",
+    "m",
+    "i",
+    "ng"
+  ],
+  "stage": 19,
+  "chunks": [
+    3,
+    3
+  ],
+  "icon": "minecraft:note_block",
+  "outcome": {
+    "type": "tune",
+    "instrument": "flute",
+    "notes": [
+      12,
+      14,
+      16,
+      12,
+      12,
+      14,
+      16,
+      12,
+      16,
+      17,
+      19,
+      16,
+      17,
+      19
+    ],
+    "every": 5
+  },
+  "wrong": {
+    "type": "tune",
+    "instrument": "didgeridoo",
+    "notes": [
+      2,
+      1,
+      0,
+      1,
+      2,
+      1,
+      0
+    ],
+    "every": 4
+  }
+}

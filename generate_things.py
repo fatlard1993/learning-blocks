@@ -1041,6 +1041,575 @@ CARDS.update({"off": off_card(), "huff": huff_card(), "mess": mess_card(), "jazz
               "soil": soil_card(), "boil": boil_card(), "paw": paw_card(), "yawn": yawn_card()})
 
 
+# --- Round III's words (oo, air, ear, ue, ew, tch, ph, kn, wr, -y): a card each of the word itself, drawn
+# apart from its neighbours: knot, knock and knee; catch, fetch, match, hatch and watch; wrist and wrap.
+
+def foot_card():
+    """A bare foot's print, the way a child draws round their own: a big toe, four little ones in a
+    falling arc, each apart from the sole, which narrows at the arch and rounds at the heel."""
+    rows = [
+        "..###...........",
+        ".#fff#.##.......",
+        ".#fff##ff#.##...",
+        "..###.#ff##ff#..",
+        ".......###.#f#..",
+        "..#####....##...",
+        ".#fffff###......",
+        "#ffffffffff#....",
+        "#fffffffffff#...",
+        ".#ffffffffff#...",
+        "..#fffffffff#...",
+        "...##fffffff#...",
+        ".....#ffffff#...",
+        "....#fffffff#...",
+        "....#ffffff#....",
+        ".....######.....",
+    ]
+    return {"f": rgb(0xF6D2B4)}, rows
+
+
+def woof_card():
+    """A dog's head side on, its mouth wide open in a bark, and the woof lines bursting out of it."""
+    rows = [
+        "................",
+        "...#####........",
+        "..#bbbbb#.......",
+        ".#bbbbbbb#....l.",
+        "#ddbbbbbbb#....l",
+        "#ddbbkbbbbb###..",
+        "#ddbbbbbbbbbbn#.",
+        "#ddbbbbbbbbbbb#.",
+        "#ddbbbbbb#####..",
+        "#ddbbbbb#rrrr#ll",
+        ".#dbbbbb#rrr#...",
+        ".#dbbbbbb###....",
+        "..#bbbbbbbb#..l.",
+        "...#bbbbbb#....l",
+        "....######......",
+        "................",
+    ]
+    return {"b": rgb(0xC08A50), "d": rgb(0x6B4A36), "k": rgb(0x2B2222), "n": rgb(0x2B2222),
+            "r": rgb(0xE0405A), "l": rgb(0x3A7BD5)}, rows
+
+
+def hair_card():
+    """A big mop of curly orange hair, the dress-up wig, round a little face peeping out from under it."""
+    g = Grid(".")
+    curls = ((8, 6, 5.6), (3.4, 9, 3.0), (12.6, 9, 3.0), (3, 13, 2.6), (13, 13, 2.6), (5, 3, 2.6), (11, 3, 2.6),
+             (8, 2, 2.4))
+    for cx, cy, r in curls:
+        g.disc(cx, cy, r + 0.8, "#")
+    for cx, cy, r in curls:
+        g.disc(cx, cy, r, "h")
+    g.disc(8, 10.6, 3.9, "#")
+    g.disc(8, 10.6, 3.1, "f")
+    for x in range(5, 11):
+        g.dot(x, 8, "h")
+    for x in (5, 7, 9, 10):
+        g.dot(x, 9, "h")
+    for x, y in ((6, 10), (9, 10), (7, 12), (8, 12)):
+        g.dot(x, y, "k")
+    for x, y in ((4, 5), (8, 3), (11, 6), (2, 11), (13, 12), (6, 1), (12, 2), (3, 14), (12, 15)):
+        g.dot(x, y, "c")
+    return dict(FACE, h=rgb(0xF08A30), c=rgb(0xFFB860)), g.done()
+
+
+def chair_card():
+    """A wooden chair side on: a tall back, the seat, four legs."""
+    rows = [
+        "...####.........",
+        "...#ww#.........",
+        "...#ww#.........",
+        "...#dd#.........",
+        "...#ww#.........",
+        "...#dd#.........",
+        "...#ww#.........",
+        "...#ww#########.",
+        "...#wwwwwwwwww#.",
+        "...#dddddddddd#.",
+        "...#ww######ww#.",
+        "...#ww#....#ww#.",
+        "...#ww#....#ww#.",
+        "...#ww#....#ww#.",
+        "...#ww#....#ww#.",
+        "...####....####.",
+    ]
+    return {"w": rgb(0xC08A50), "d": rgb(0x8A5A34)}, rows
+
+
+def ear_card():
+    """A big ear side on: the rim round the top, the hollow inside, the dark hole and the lobe."""
+    rows = [
+        "....#######.....",
+        "...#fffffff##...",
+        "..#ffffffffff#..",
+        "..#ffeeeeeeff#..",
+        "..#feeeeeeeef#..",
+        "..#feffffffef#..",
+        "..#fefeeeefef#..",
+        "..#ffeddeefef#..",
+        "..#ffeddeefef#..",
+        "...#feeeefeef#..",
+        "...#fffffeeef#..",
+        "....#ffeeeff#...",
+        "....#fffffff#...",
+        ".....#fffff#....",
+        "......#####.....",
+        "................",
+    ]
+    return {"f": rgb(0xF6D2B4), "e": rgb(0xE0A880), "d": rgb(0x8A4A3A)}, rows
+
+
+def beard_card():
+    """A smiling man's face, and a huge bushy beard under it right down to his chest, a moustache on top."""
+    rows = [
+        "....########....",
+        "...#hhhhhhhh#...",
+        "..#hhhhhhhhhh#..",
+        "..#hffffffffh#..",
+        "..#bfkffffkfb#..",
+        "..#bffffffffb#..",
+        "..#bppfeefppb#..",
+        ".#bbbmmmmmmbbb#.",
+        ".#bbmmbrrbmmbb#.",
+        ".#bbbbbrrbbbbb#.",
+        ".#bbbbbbbbbbbb#.",
+        ".#bbdbbbbbbdbb#.",
+        "..#bbbbbdbbbb#..",
+        "...#bbbbbbbb#...",
+        "....#bbdbbb#....",
+        ".....######.....",
+    ]
+    return dict(FACE, h=rgb(0x5A3420), b=rgb(0x9A5A2A), m=rgb(0x5A3420), d=rgb(0x7A4420), r=rgb(0xC0504A),
+                e=rgb(0xE8B896)), rows
+
+
+def glue_card():
+    """A tall white glue bottle, its orange cap oozing: a blob on the tip and glue running down the cap."""
+    rows = [
+        "......####......",
+        ".....#gggg#.....",
+        "......#og#......",
+        "......#og#......",
+        ".....#oogo#.....",
+        ".....#oogo#.....",
+        "....#ooggoo#....",
+        "....########....",
+        "....#wwwwww#....",
+        "....#bbbbbb#....",
+        "....#bwbbwb#....",
+        "....#bbbbbb#....",
+        "....#wwwwww#....",
+        "....#wwwwww#....",
+        "....#wwwwww#....",
+        "....########....",
+    ]
+    return {"o": rgb(0xF08A30), "w": rgb(0xFFFFFF), "b": rgb(0x3A7BD5), "g": rgb(0xFFFFFF)}, rows
+
+
+def chew_card():
+    """A puppy with a big bone in its mouth, chomping on it, crumbs flying off."""
+    rows = [
+        "................",
+        "..##.......##...",
+        ".#dd#######dd#..",
+        ".#ddbbbbbbbdd#..",
+        ".#dbbbbbbbbbd#..",
+        "..#bkbbbbbkb#...",
+        "..#bbbbbbbbb#...",
+        ".##bbbbnbbbb##..",
+        "#ww#bbbbbbb#ww#.",
+        ".#wwwwwwwwwww#..",
+        "#ww#########ww#.",
+        ".##bbbbbbbbb##..",
+        "..#bbbbbbbbb#...",
+        "..#bbb#b#bbb#...",
+        "..#bb#.#.#bb#...",
+        "..####...####...",
+    ]
+    rows = [list(r) for r in rows]
+    for x, y in ((15, 7), (14, 6), (15, 11), (0, 6), (0, 12), (15, 9)):
+        rows[y][x] = "c"
+    return {"b": rgb(0xC08A50), "d": rgb(0x6B4A36), "k": rgb(0x2B2222), "n": rgb(0x2B2222),
+            "w": rgb(0xF4F0E6), "c": rgb(0xF6D146)}, ["".join(r) for r in rows]
+
+
+def grew_card():
+    """A tiny sprout, an arrow going up, and the same plant grown tall with a flower on top."""
+    rows = [
+        "...........rrr..",
+        "..........rryrr.",
+        "...........rrr..",
+        "............g...",
+        "....a.....llg...",
+        "...aaa....llg...",
+        "..aaaaa.....gll.",
+        "....a.......gll.",
+        "....a.......g...",
+        "....a.....llg...",
+        "....a.....llg...",
+        "....a.......gll.",
+        ".....l.l....gll.",
+        "......g.....g...",
+        "......g.....g...",
+        "ssssssssssssssss",
+    ]
+    return {"r": rgb(0xE0405A), "y": rgb(0xF6D146), "g": rgb(0x3E8A3A), "l": rgb(0x5DB04A),
+            "a": rgb(0x3A7BD5), "s": rgb(0x7A4E2E)}, rows
+
+
+def threw_card():
+    """A child with an arm flung up and forward, the ball just let go sailing off along a dotted arc."""
+    g = Grid(".")
+    g.disc(4, 8.6, 2.9, "#")
+    g.disc(4, 8.6, 2.1, "f")
+    g.dot(5, 8, "k")
+    for y in range(11, 16):
+        for x in range(1, 8):
+            g.dot(x, y, "#" if x in (1, 7) or y == 11 and x in (2, 6) else "s")
+    for x, y in ((7, 11), (8, 10), (8, 9), (9, 8), (9, 7)):
+        g.dot(x, y, "f")
+        g.dot(x + 1, y, "#")
+    for x, y in ((8, 11), (9, 9), (10, 7)):
+        g.dot(x, y, "#")
+    g.dot(9, 6, "f")
+    g.dot(10, 6, "f")
+    g.dot(9, 5, "#")
+    g.dot(10, 5, "#")
+    g.dot(11, 6, "#")
+    for x, y in ((9, 3), (10, 2)):
+        g.dot(x, y, "a")
+    g.disc(13.2, 3.2, 2.6, "#")
+    g.disc(13.2, 3.2, 1.8, "r")
+    g.dot(12, 2, "w")
+    return dict(FACE, s=rgb(0x3A7BD5), r=rgb(0xE0405A), w=rgb(0xFFFFFF), a=rgb(0x8A7A6A)), g.done()
+
+
+def match_card():
+    """A single matchstick standing up, its red head alight with a flame."""
+    rows = [
+        ".......y........",
+        "......yy........",
+        "......yoy.......",
+        ".....yoooy......",
+        ".....yoooy......",
+        "......yoy.......",
+        "......#rr#......",
+        "......#rr#......",
+        ".......ww.......",
+        "......#ww#......",
+        "......#ww#......",
+        "......#ww#......",
+        "......#ww#......",
+        "......#ww#......",
+        "......#ww#......",
+        "......####......",
+    ]
+    return {"y": rgb(0xF6D146), "o": rgb(0xF08A30), "r": rgb(0xD0342C), "w": rgb(0xE8C890)}, rows
+
+
+def catch_card():
+    """Two open hands held up side by side, a ball dropping down into them, speed lines above it."""
+    rows = [
+        ".....a.a.a......",
+        "......####......",
+        ".....#rrrr#.....",
+        ".....#rwrr#.....",
+        ".....#rrrr#.....",
+        "......####......",
+        ".#.#.#....#.#.#.",
+        "#f#f#f#..#f#f#f#",
+        "#f#f#f#..#f#f#f#",
+        "#fffff#..#fffff#",
+        "#ffffff##ffffff#",
+        "#ffffff##ffffff#",
+        ".#fffff##fffff#.",
+        "..#fff#..#fff#..",
+        "..#sss#..#sss#..",
+        "..#sss#..#sss#..",
+    ]
+    return {"f": rgb(0xF6D2B4), "s": rgb(0x3A7BD5), "r": rgb(0xE0405A), "w": rgb(0xFFFFFF),
+            "a": rgb(0x8A7A6A)}, rows
+
+
+def fetch_card():
+    """A puppy running flat out with a stick across its mouth, legs stretched, speed lines behind it."""
+    rows = [
+        "................",
+        "................",
+        "..........####..",
+        ".........#bbbb#.",
+        "........#bbkbbb#",
+        "........#ddbbbn#",
+        "........#ddbbb#.",
+        "#.....##tttttttt",
+        ".##..#bbbbbbb#..",
+        "aa.##bbbbbbbbb#.",
+        "...#bbbbbbbbbb#.",
+        "aa.#bbbbbbbbbb#.",
+        "...#bb#####bbb#.",
+        "..#bb#....#bb#..",
+        ".#bb#......#bb#.",
+        ".###........###.",
+    ]
+    return {"b": rgb(0xC08A50), "d": rgb(0x6B4A36), "k": rgb(0x2B2222), "n": rgb(0x2B2222),
+            "t": rgb(0x6B3A1E), "a": rgb(0x8A7A6A)}, rows
+
+
+def hatch_card():
+    """An egg cracked in two, the top lifted off, a yellow chick popping its head out."""
+    rows = [
+        ".....######.....",
+        "....#wwwwww#....",
+        "...#w#v#v#w#....",
+        "...##.#.#.##....",
+        ".....####.......",
+        "....#yyyy#......",
+        "...#yykyyy#.....",
+        "...#yyyyyoo#....",
+        "..#y#yyyyy#.....",
+        "..#wv#v#v#vw#...",
+        ".#ww#w#w#w#ww#..",
+        ".#wwwwwwwwwwww#.",
+        ".#wwwwwwwwwwww#.",
+        "..#wwwwwwwwww#..",
+        "...#wwwwwwww#...",
+        "....########....",
+    ]
+    return {"w": rgb(0xF4F0E6), "v": rgb(0xF4F0E6), "y": rgb(0xF6D146), "k": rgb(0x2B2222),
+            "o": rgb(0xF08A30)}, rows
+
+
+def watch_card():
+    """A wristwatch: a strap top and bottom, a round face with two hands, the winding knob."""
+    g = Grid(".")
+    for y in range(16):
+        for x in range(5, 11):
+            g.dot(x, y, "#" if x in (5, 10) else "s")
+    for y in (2, 13):
+        for x in (6, 9):
+            g.dot(x, y, "d")
+    g.disc(8, 8, 5.4, "#")
+    g.disc(8, 8, 4.6, "o")
+    g.disc(8, 8, 3.6, "w")
+    for y in range(5, 8):
+        g.dot(7, y, "k")
+    for x in range(8, 11):
+        g.dot(x, 7, "k")
+    g.dot(7, 8, "k")
+    g.dot(14, 7, "#")
+    g.dot(14, 8, "#")
+    return {"s": rgb(0x3A7BD5), "d": rgb(0x24508A), "o": rgb(0xE0A830), "w": rgb(0xFFFFFF),
+            "k": rgb(0x2B2222)}, g.done()
+
+
+def phone_card():
+    """A phone ringing: a screen with a green call button on it, and ring lines shaking off both sides."""
+    rows = [
+        "....########....",
+        "...#kkkkkkkk#...",
+        "...#kkk##kkk#...",
+        "...#ssssssss#...",
+        "l..#ssssssss#..l",
+        ".l.#ssssssss#.l.",
+        "l..#sssggsss#..l",
+        ".l.#ssgggsss#.l.",
+        "l..#ssgggsss#..l",
+        "...#sssgggss#...",
+        "...#ssssssss#...",
+        "...#ssssssss#...",
+        "...#kkkkkkkk#...",
+        "...#kkkwwkkk#...",
+        "...#kkkkkkkk#...",
+        "....########....",
+    ]
+    return {"k": rgb(0x3A3A42), "s": rgb(0x8FC8F0), "g": rgb(0x5DB04A), "w": rgb(0xA8A8B0),
+            "l": rgb(0x3A7BD5)}, rows
+
+
+def knee_card():
+    """A leg bent up side on, shorts on the thigh, a plaster on the round of the knee."""
+    rows = [
+        "................",
+        "................",
+        "######..........",
+        "sssss######.....",
+        "ssssssfffff##...",
+        "sssssfffffffp#..",
+        "ssssssfffffppp#.",
+        "######fffffppp#.",
+        ".....#######fp#.",
+        "...........#ff#.",
+        "...........#ff#.",
+        "...........#ff#.",
+        "...........#ff#.",
+        "........####ff#.",
+        ".......#fffffff#",
+        "........########",
+    ]
+    return {"s": rgb(0x3A7BD5), "f": rgb(0xF6D2B4), "p": rgb(0xF0B080)}, rows
+
+
+def _rope(g, pts, r, steps=10):
+    """A thick rope along the points: its outline under it, then the twist of it striped along its length."""
+    path = []
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        path += [(x0 + (x1 - x0) * i / steps, y0 + (y1 - y0) * i / steps) for i in range(steps)]
+    path.append(pts[-1])
+    for cx, cy in path:
+        g.disc(cx, cy, r + 0.8, "#")
+    for i, (cx, cy) in enumerate(path):
+        g.disc(cx, cy, r, "d" if i % 7 == 3 else "r")
+
+
+def knot_card():
+    """A thick rope coming in from both sides and tied in the middle in one big loop that crosses itself."""
+    g = Grid(".")
+    _rope(g, ((-1, 12), (3, 12), (6, 10.5), (9.5, 8), (11, 5.5), (10, 2.8), (7.5, 2), (5, 3.2), (4.5, 6)), 1.0)
+    _rope(g, ((4.5, 6), (6, 8.5), (9, 11), (12, 12), (17, 12)), 1.0)
+    return {"r": rgb(0xE0BC7A), "d": rgb(0xC09A5A)}, g.done()
+
+
+def knock_card():
+    """A fist rapping on a wooden door, and knock lines bursting off it where it hits."""
+    rows = [
+        "########........",
+        "#wwwwww#........",
+        "#w####w#........",
+        "#w#dd#w#........",
+        "#w#dd#w#l.......",
+        "#w####w#.l####..",
+        "#wwwwww#.#ffff#.",
+        "#wwwwwy#l#eeef##",
+        "#wwwwww#.#ffffss",
+        "#w####w#.l#eefss",
+        "#w#dd#w#l..#ffss",
+        "#w#dd#w#....####",
+        "#w####w#........",
+        "#wwwwww#........",
+        "#wwwwww#........",
+        "########........",
+    ]
+    return {"w": rgb(0xA8743E), "d": rgb(0x8A5A34), "y": rgb(0xF6D146), "f": rgb(0xF6D2B4),
+            "e": rgb(0xD8A888), "s": rgb(0x3A7BD5), "l": rgb(0x2B2222)}, rows
+
+
+def knight_card():
+    """A knight's helmet: tall shining steel, a black slit to see through, a red plume flying off the top."""
+    rows = [
+        ".......rrrr.....",
+        "......rrrrrr....",
+        "......rr..rr....",
+        ".....######.....",
+        "....#mmmwmm#....",
+        "...#mmmmwmmm#...",
+        "..#mmmmmwmmmm#..",
+        "..#mmmmmwmmmm#..",
+        "..#kkkkkkkkkk#..",
+        "..#mmmmmwmmmm#..",
+        "..#mmhmhmhmhm#..",
+        "..#mmmmmwmmmm#..",
+        "..#mmhmhmhmhm#..",
+        "..#mmmmmwmmmm#..",
+        "...#mmmmmmmm#...",
+        "....########....",
+    ]
+    return {"r": rgb(0xD0342C), "m": rgb(0xB8BCC6), "w": rgb(0xE4E8EE), "h": rgb(0x55586A),
+            "k": rgb(0x14121A)}, rows
+
+
+def wrist_card():
+    """An open hand held up, a bright striped band round the wrist, an arrow pointing at it."""
+    rows = [
+        "....#.#.#.......",
+        "...#f#f#f#......",
+        "...#f#f#f##.....",
+        "...#f#f#f#f#....",
+        "...#fffffff#....",
+        "#..#fffffff#....",
+        "#f##fffffff#....",
+        "#ff#ffffff#.....",
+        ".#fffffffff#....",
+        "..#ffffffff#....",
+        "...#rrrrrr#..a..",
+        "...#yyyyyy#.aaaa",
+        "...#rrrrrr#..a..",
+        "...#ffffff#.....",
+        "...#ffffff#.....",
+        "...#ffffff#.....",
+    ]
+    return {"f": rgb(0xF6D2B4), "r": rgb(0xE0405A), "y": rgb(0xFFFFFF), "a": rgb(0x2B2222)}, rows
+
+
+def wrap_card():
+    """A present done up in red paper, a yellow ribbon both ways round it and a big bow on top."""
+    rows = [
+        "....###..###....",
+        "...#yyy##yyy#...",
+        "...#y#yyyy#y#...",
+        "....###yy###....",
+        ".#############..",
+        ".#rrrrryyrrrr#..",
+        ".#############..",
+        "..#rrrryyrrr#...",
+        "..#rwrryyrwr#...",
+        "..#rrrryyrrr#...",
+        "..#yyyyyyyyy#...",
+        "..#rrrryyrrr#...",
+        "..#rrwryyrrw#...",
+        "..#rrrryyrrr#...",
+        "..###########...",
+        "................",
+    ]
+    return {"r": rgb(0xD0342C), "y": rgb(0xF6D146), "w": rgb(0xF08A8A)}, rows
+
+
+def sunny_card():
+    """A big round smiling sun, its rays all round it."""
+    g = Grid(".")
+    for x, y in ((7, 0), (8, 0), (7, 15), (8, 15), (0, 7), (0, 8), (15, 7), (15, 8),
+                 (2, 2), (3, 3), (13, 2), (12, 3), (2, 13), (3, 12), (13, 13), (12, 12)):
+        g.dot(x, y, "o")
+    g.disc(8, 8, 5.6, "#")
+    g.disc(8, 8, 4.8, "y")
+    for x, y in ((6, 6), (6, 7), (9, 6), (9, 7), (5, 9), (6, 10), (7, 10), (8, 10), (9, 10), (10, 9)):
+        g.dot(x, y, "k")
+    for x, y in ((4, 8), (11, 8)):
+        g.dot(x, y, "p")
+    return {"y": rgb(0xF6D146), "o": rgb(0xF08A30), "k": rgb(0x2B2222), "p": rgb(0xF29BAE)}, g.done()
+
+
+def windy_card():
+    """Gusts of wind curling across the card, and leaves tumbling along on them."""
+    rows = [
+        "................",
+        "...........bb...",
+        "..........b..b..",
+        "bbbbbbbbbbb..b..",
+        "...........bb...",
+        "...ll...........",
+        "..llg....pp.....",
+        "...g....ppp.....",
+        "..........bbb...",
+        "bbbbbbbbbbb..b..",
+        "...........b.b..",
+        "............b...",
+        "....pp..........",
+        "...ppp..bbbbb...",
+        "..bbbbbb.....b..",
+        "........bbbbb...",
+    ]
+    return {"b": rgb(0x5A9AD8), "l": rgb(0x5DB04A), "g": rgb(0x3E8A3A), "p": rgb(0xF29BAE)}, rows
+
+
+CARDS.update({"foot": foot_card(), "woof": woof_card(), "hair": hair_card(), "chair": chair_card(), "ear": ear_card(),
+              "beard": beard_card(), "glue": glue_card(), "chew": chew_card(), "grew": grew_card(),
+              "threw": threw_card(), "match": match_card(), "catch": catch_card(), "fetch": fetch_card(),
+              "hatch": hatch_card(), "watch": watch_card(), "phone": phone_card(), "knee": knee_card(),
+              "knot": knot_card(), "knock": knock_card(), "knight": knight_card(), "wrist": wrist_card(),
+              "wrap": wrap_card(), "sunny": sunny_card(), "windy": windy_card()})
+
+
 def card(name):
     palette, rows = CARDS[name]
     assert all(len(r) == len(rows) for r in rows), name

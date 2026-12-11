@@ -1,0 +1,62 @@
+{
+  "tiles": [
+    "m",
+    "e",
+    "l",
+    "t",
+    "e",
+    "d"
+  ],
+  "sounds": [
+    null,
+    null,
+    null,
+    null,
+    "i",
+    null
+  ],
+  "stage": 20,
+  "chunks": [
+    4,
+    2
+  ],
+  "icon": "minecraft:packed_ice",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "place_block",
+        "block": "minecraft:ice",
+        "lasts": 10
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:falling_water",
+        "count": 30,
+        "spread": 0.5,
+        "at": "player",
+        "sound": "minecraft:block.fire.extinguish",
+        "pitch": 1.6,
+        "repeat": 2,
+        "every": 6
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:splash",
+        "count": 30,
+        "spread": 0.6,
+        "at": "player",
+        "sound": "minecraft:entity.player.splash"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "particles",
+    "particle": "minecraft:falling_water",
+    "count": 30,
+    "spread": 0.3,
+    "at": "face",
+    "sound": "minecraft:entity.player.splash",
+    "pitch": 1.4
+  }
+}

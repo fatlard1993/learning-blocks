@@ -39,7 +39,7 @@ Reading, Numbers and Logic share one classroom, one voice, one Toybox, one prize
 ### Reading
 
 - **Letters first.** A new reader starts at stage 0: the room plays a sound ("Which letter says... /m/?") and the child finds its tile among three or four. Letters come in groups (s a t p i n, then m d g o c k, then e u r h b, then f l j v w, then x y z), and once s a t p i n are known, one round in three is a little word made only of known letters. Once a letter's sound is mastered, its capital comes in too ("Which one is the big... A?").
-- **Stages 1 to 14.** Words come a short vowel at a time (a, i, o, u, e), then double letters and ck, sh ch th and qu, blends, magic e (stage 9), vowel teams, ng and nk, r-controlled vowels, ow ou ay oi oy, and at stage 14 big words (catfish, robin), built a chunk at a time. Two-letter sounds such as sh or ee are single tiles.
+- **Stages 1 to 20.** Words come a short vowel at a time (a, i, o, u, e), then double letters and ck, sh ch th and qu, blends, magic e (stage 9), vowel teams, ng and nk, r-controlled vowels, ow ou ay oi oy, and at stage 14 big words (catfish, robin), built a chunk at a time. Then the rest of the sounds: short oo, air and ear (book, chair, beard; stage 15), ue, ew and tch (glue, stew, match; 16), ph, kn and wr (phone, knee, write; 17), y saying ee at the end of a word (happy, bunny; 18), and the endings -ing (jump|ing, hop|ping; 19) and -ed (jumped, hummed, melted, whose ed says /t/, /d/ or /id/; 20). Two-letter sounds such as sh or ee are single tiles, and so are the three-letter igh, dge, air, ear and tch.
 - **Kinds of round.** First the first sound is swapped (`_at`), then the last (`ma_`), from stage 2 the middle vowel (`c_t`), and from stage 6 whole words with every tile a gap.
 - **Situations.** Once a word has been read it can come back as a little problem: a villager stands in the rain, the room asks "What can help?", and the right word (hat) fixes it. One round in four.
 - **Read it** (from stage 2): a word already read is shown whole with nothing said, and the child picks its picture from two or three that sound alike.
@@ -74,7 +74,7 @@ Thinking skills in four stages of two bands each.
 - **Stages and bands.** Long stages are split into bands (1a, 1b, 1c...), each 4 to 15 words. A child moves on when every word of their band is mastered, hears "You're ready for new words!", and starts the next with a fresh room. `/learn stage` moves a child by hand.
 - **Review.** About three rounds in ten (`review_share`) are something missed lately or due for another look. Nothing a child sees counts what they got wrong.
 - **No repeats in a day.** A word asked once is not asked again that day while the band has another.
-- **How long it takes.** A band takes at least three days. At ten Reading lessons a day, Reading takes roughly 95 days after the letters level; with all three subjects taking turns, about three times that, unless Reading gets its own share of the daily schedule.
+- **How long it takes.** A band takes at least three days. At ten Reading lessons a day, Reading takes roughly 110 days after the letters level; with all three subjects taking turns, about three times that, unless Reading gets its own share of the daily schedule.
 
 `/learn progress` shows a reader's stage, everything they have met as not tried, learning, shaky or solid, the sounds they mix up most, and time and rounds this week.
 

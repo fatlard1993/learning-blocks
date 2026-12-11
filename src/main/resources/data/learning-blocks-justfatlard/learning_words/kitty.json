@@ -1,0 +1,47 @@
+{
+  "tiles": [
+    "k",
+    "i",
+    "t",
+    "t",
+    "y"
+  ],
+  "sounds": [
+    null,
+    null,
+    null,
+    null,
+    "y_ee"
+  ],
+  "stage": 18,
+  "chunks": [
+    3,
+    2
+  ],
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "spawn_entity",
+        "entity": "minecraft:cat",
+        "baby": true,
+        "tamed_to_player": true
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:heart",
+        "count": 6,
+        "spread": 0.4,
+        "at": "above",
+        "sound": "minecraft:entity.cat.purreow"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "spawn_entity",
+    "entity": "minecraft:cat",
+    "baby": true,
+    "act": "spin",
+    "lasts": 60
+  }
+}

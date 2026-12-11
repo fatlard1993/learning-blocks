@@ -1,0 +1,19 @@
+{
+  "tiles": [
+    "th",
+    "r",
+    "ew"
+  ],
+  "stage": 16,
+  "picture_card": "threw",
+  "outcome": {
+    "type": "throw_at_player",
+    "count": 3,
+    "every": 8
+  },
+  "wrong": {
+    "type": "throw_at_player",
+    "count": 6,
+    "every": 2
+  }
+}

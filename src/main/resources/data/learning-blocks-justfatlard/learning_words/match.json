@@ -1,0 +1,40 @@
+{
+  "tiles": [
+    "m",
+    "a",
+    "tch"
+  ],
+  "stage": 16,
+  "picture_card": "match",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "place_block",
+        "block": "minecraft:candle",
+        "properties": {
+          "lit": "true"
+        },
+        "at": "near",
+        "lasts": 120
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:small_flame",
+        "count": 6,
+        "spread": 0.2,
+        "at": "above",
+        "sound": "minecraft:block.campfire.crackle"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "particles",
+    "particle": "minecraft:smoke",
+    "count": 10,
+    "spread": 0.2,
+    "at": "face",
+    "sound": "minecraft:block.fire.extinguish",
+    "pitch": 1.2
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "tiles": [
+    "t",
+    "e",
+    "d",
+    "d",
+    "y"
+  ],
+  "sounds": [
+    null,
+    null,
+    null,
+    null,
+    "y_ee"
+  ],
+  "stage": 18,
+  "chunks": [
+    3,
+    2
+  ],
+  "picture": "clear",
+  "icon": "learning-blocks-justfatlard:plush_teddy",
+  "earns": [],
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "place_block",
+        "block": "learning-blocks-justfatlard:plush",
+        "properties": {
+          "kind": "teddy",
+          "facing": "south"
+        },
+        "at": "near"
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:heart",
+        "count": 6,
+        "spread": 0.4,
+        "at": "above",
+        "sound": "learning-blocks-justfatlard:fx/plush_pop"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "place_block",
+        "block": "learning-blocks-justfatlard:plush",
+        "properties": {
+          "kind": "teddy",
+          "facing": "south"
+        },
+        "at": "near",
+        "lasts": 40
+      },
+      {
+        "type": "spin",
+        "turns": 1.0,
+        "ticks": 16
+      }
+    ]
+  }
+}

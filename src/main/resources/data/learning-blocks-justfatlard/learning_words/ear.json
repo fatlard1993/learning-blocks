@@ -1,0 +1,52 @@
+{
+  "tiles": [
+    "ear"
+  ],
+  "stage": 15,
+  "picture_card": "ear",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "tune",
+        "instrument": "chime",
+        "notes": [
+          12,
+          16,
+          19,
+          24
+        ],
+        "every": 5
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:note",
+        "count": 6,
+        "spread": 0.2,
+        "at": "face"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "tune",
+        "instrument": "didgeridoo",
+        "notes": [
+          2,
+          1,
+          0
+        ],
+        "every": 6
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:note",
+        "count": 4,
+        "spread": 0.2,
+        "at": "face"
+      }
+    ]
+  }
+}

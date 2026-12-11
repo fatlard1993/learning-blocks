@@ -1,0 +1,59 @@
+{
+  "tiles": [
+    "f",
+    "oo",
+    "t"
+  ],
+  "sounds": [
+    null,
+    "oo_short",
+    null
+  ],
+  "stage": 15,
+  "picture_card": "foot",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "tune",
+        "instrument": "basedrum",
+        "notes": [
+          6,
+          6,
+          6
+        ],
+        "every": 8
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:cloud",
+        "count": 10,
+        "spread": 0.4,
+        "at": "player",
+        "sound": "minecraft:entity.player.small_fall"
+      },
+      {
+        "type": "creatures_do",
+        "what": "hop"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "push",
+        "up": 0.3
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:cloud",
+        "count": 6,
+        "spread": 0.3,
+        "at": "player",
+        "sound": "minecraft:entity.player.small_fall",
+        "pitch": 1.4
+      }
+    ]
+  }
+}

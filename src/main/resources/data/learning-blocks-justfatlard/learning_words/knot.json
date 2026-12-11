@@ -1,0 +1,32 @@
+{
+  "tiles": [
+    "kn",
+    "o",
+    "t"
+  ],
+  "stage": 17,
+  "picture_card": "knot",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "particles",
+        "particle": "minecraft:happy_villager",
+        "count": 6,
+        "spread": 0.3,
+        "at": "face",
+        "sound": "minecraft:item.lead.tied"
+      },
+      {
+        "type": "give_item",
+        "item": "minecraft:lead"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "bonk",
+    "items": [
+      "minecraft:string"
+    ]
+  }
+}

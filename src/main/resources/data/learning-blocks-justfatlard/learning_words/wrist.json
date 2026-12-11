@@ -1,0 +1,45 @@
+{
+  "tiles": [
+    "wr",
+    "i",
+    "s",
+    "t"
+  ],
+  "stage": 17,
+  "picture_card": "wrist",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "spin",
+        "turns": 0.5,
+        "ticks": 12
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:end_rod",
+        "count": 10,
+        "spread": 0.3,
+        "at": "player",
+        "sound": "minecraft:entity.player.attack.sweep"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "spin",
+        "turns": 1.5,
+        "ticks": 12
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:crit",
+        "count": 8,
+        "spread": 0.3,
+        "at": "player"
+      }
+    ]
+  }
+}

@@ -425,6 +425,62 @@
         }
       },
       {
+        "when": "ue",
+        "model": {
+          "type": "minecraft:model",
+          "model": "learning-blocks-justfatlard:block/letter_ue"
+        }
+      },
+      {
+        "when": "ew",
+        "model": {
+          "type": "minecraft:model",
+          "model": "learning-blocks-justfatlard:block/letter_ew"
+        }
+      },
+      {
+        "when": "air",
+        "model": {
+          "type": "minecraft:model",
+          "model": "learning-blocks-justfatlard:block/letter_air"
+        }
+      },
+      {
+        "when": "ear",
+        "model": {
+          "type": "minecraft:model",
+          "model": "learning-blocks-justfatlard:block/letter_ear"
+        }
+      },
+      {
+        "when": "ph",
+        "model": {
+          "type": "minecraft:model",
+          "model": "learning-blocks-justfatlard:block/letter_ph"
+        }
+      },
+      {
+        "when": "kn",
+        "model": {
+          "type": "minecraft:model",
+          "model": "learning-blocks-justfatlard:block/letter_kn"
+        }
+      },
+      {
+        "when": "wr",
+        "model": {
+          "type": "minecraft:model",
+          "model": "learning-blocks-justfatlard:block/letter_wr"
+        }
+      },
+      {
+        "when": "tch",
+        "model": {
+          "type": "minecraft:model",
+          "model": "learning-blocks-justfatlard:block/letter_tch"
+        }
+      },
+      {
         "when": "cap_a",
         "model": {
           "type": "minecraft:model",

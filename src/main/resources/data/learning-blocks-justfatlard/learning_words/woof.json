@@ -1,0 +1,43 @@
+{
+  "tiles": [
+    "w",
+    "oo",
+    "f"
+  ],
+  "sounds": [
+    null,
+    "oo_short",
+    null
+  ],
+  "stage": 15,
+  "picture_card": "woof",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "spawn_entity",
+        "entity": "minecraft:wolf",
+        "baby": true,
+        "tamed_to_player": true
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:note",
+        "count": 4,
+        "spread": 0.3,
+        "at": "above",
+        "sound": "minecraft:entity.wolf.ambient",
+        "pitch": 1.4,
+        "repeat": 3,
+        "every": 10
+      }
+    ]
+  },
+  "wrong": {
+    "type": "spawn_entity",
+    "entity": "minecraft:wolf",
+    "baby": true,
+    "act": "spin",
+    "lasts": 60
+  }
+}

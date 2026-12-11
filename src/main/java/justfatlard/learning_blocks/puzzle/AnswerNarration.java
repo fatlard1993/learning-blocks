@@ -305,7 +305,11 @@ final class AnswerNarration {
 				String text = String.join("", tiles.subList(chunk[0], chunk[1]));
 				int from = chunk[0];
 				int to = chunk[1];
-				blend.say("word/" + text, "chunk:" + text, p -> lightRange(from, to), CaptionLine.building(List.of(text), 0), CHUNK_GAP);
+				// A chunk of one sound, the ed of jumped (a silent e, and a d saying /t/), has just been
+				// heard: lit and shown whole, not said again as a word its letters would misspell.
+				long heard = sounds.subList(from, to).stream().filter(java.util.Objects::nonNull).count();
+				if (heard <= 1 && to - from > 1) blend.show("chunk:" + text, p -> lightRange(from, to), CaptionLine.building(List.of(text), 0), SILENT_BEAT + CHUNK_GAP);
+				else blend.say("word/" + text, "chunk:" + text, p -> lightRange(from, to), CaptionLine.building(List.of(text), 0), CHUNK_GAP);
 			}
 		}
 		if (chunks.size() > 1 && word != null && AnswerCommit.sameWord(word, current.target())) {

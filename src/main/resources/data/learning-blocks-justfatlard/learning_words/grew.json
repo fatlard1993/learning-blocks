@@ -1,0 +1,32 @@
+{
+  "tiles": [
+    "g",
+    "r",
+    "ew"
+  ],
+  "stage": 16,
+  "picture_card": "grew",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "scale",
+        "amount": 0.5,
+        "duration": 120
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:happy_villager",
+        "count": 16,
+        "spread": 0.6,
+        "at": "player",
+        "sound": "minecraft:block.composter.fill_success"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "scale",
+    "amount": -0.4,
+    "duration": 60
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "tiles": [
+    "y",
+    "e",
+    "ll",
+    "e",
+    "d"
+  ],
+  "sounds": [
+    null,
+    null,
+    null,
+    "silent",
+    null
+  ],
+  "stage": 20,
+  "chunks": [
+    3,
+    2
+  ],
+  "icon": "minecraft:goat_horn",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "particles",
+        "particle": "minecraft:note",
+        "count": 8,
+        "spread": 0.5,
+        "at": "above",
+        "sound": "learning-blocks-justfatlard:fx/cheer"
+      },
+      {
+        "type": "creatures_do",
+        "what": "bounce"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "tune",
+        "instrument": "didgeridoo",
+        "notes": [
+          6,
+          4
+        ],
+        "every": 6
+      },
+      {
+        "type": "creatures_do",
+        "what": "sneeze"
+      }
+    ]
+  }
+}

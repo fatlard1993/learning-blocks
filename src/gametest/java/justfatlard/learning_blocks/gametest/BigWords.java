@@ -31,9 +31,12 @@ import org.slf4j.LoggerFactory;
  * column between them, fish to build; built, each chunk is sounded out and said as its own word,
  * then the chunks slide together and catfish is said. The whole word, both chunks to build, keeps
  * the column. hedge|hog has its dge on one tile; cupcake, eight columns with the gap, stays clear of
- * the button with its picture over it. A big word read-it round; the sampler's chunk kind. With -Ppictures:
+ * the button with its picture over it. jump|ed's ed, one sound, lights but isn't said as a word;
+ * melt|ed's is. spin|ning, seven tiles, stays clear of the button and the wall. A big word read-it
+ * round; the sampler's chunk kind. With -Ppictures:
  * {@code learning-big-chunk.png}, {@code learning-big-joined.png}, {@code learning-big-whole.png},
- * {@code learning-big-hedgehog.png}, {@code learning-big-cupcake.png}, {@code learning-big-read-it.png}.
+ * {@code learning-big-hedgehog.png}, {@code learning-big-cupcake.png}, {@code learning-big-spinning.png},
+ * {@code learning-big-read-it.png}.
  */
 public final class BigWords implements FabricClientGameTest {
 
@@ -146,6 +149,24 @@ public final class BigWords implements FabricClientGameTest {
 		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(30);
 		shoot(session, "learning-big-cupcake");
 
+		// Jump|ed: the ed is one sound, a silent e and a d saying /t/, so it lights but isn't said as "ed".
+		// Melt|ed sounds both its letters, /id/, and is said.
+		endChunk(session, "jumped", false);
+		endChunk(session, "melted", true);
+
+		// Spin|ning, seven tiles: clear of the button and the wall.
+		session.onServer(server -> {
+			ServerPlayer player = session.player();
+			check(Rooms.startChunk(player, word("spinning"), 4), "no chunk round for ning in spinning");
+			Room room = Rooms.of(player);
+			List<BlockPos> row = rowOf(room);
+			check(row.size() == 7, "spinning's row has " + row.size() + " tiles");
+			check(row.stream().noneMatch(pos -> pos.distManhattan(room.button()) < 3), "spinning runs into the button: " + row + " vs " + room.button());
+			check(row.getFirst().getX() > room.origin().getX() - 6, "spinning runs into the wall: " + row.getFirst());
+		});
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(30);
+		shoot(session, "learning-big-spinning");
+
 		// A read-it round with a big word.
 		session.onServer(server -> {
 			ServerPlayer player = session.player();
@@ -158,6 +179,28 @@ public final class BigWords implements FabricClientGameTest {
 		shoot(session, "learning-big-read-it");
 		session.command("/learn leave");
 		Waits.home(session);
+	}
+
+	/** Builds the ed of a -ed word and checks whether that chunk was said aloud as word/ed. */
+	private static void endChunk(Smoke.Session session, String text, boolean said) {
+		session.onServer(server -> {
+			ServerPlayer player = session.player();
+			check(Rooms.startChunk(player, word(text), 4), "no chunk round for ed in " + text);
+			Room room = Rooms.of(player);
+			List<BlockPos> gaps = room.gaps();
+			check(gaps.size() == 2, text + "'s ed has " + gaps.size() + " gaps");
+			player.level().setBlock(gaps.get(0), LearningBlocks.LETTER.showing(Letter.E), 3);
+			player.level().setBlock(gaps.get(1), LearningBlocks.LETTER.showing(Letter.D), 3);
+			mark(player);
+			press(player, room);
+		});
+		Waits.until(session, 600, text + " was never joined and said", () -> since(session.player()).contains("clip:word/" + text));
+		session.onServer(server -> {
+			List<String> log = since(session.player());
+			check(log.contains("chunk:ed"), text + "'s ed was never lit as a chunk: " + log);
+			check(log.contains("clip:word/ed") == said, text + "'s ed was " + (said ? "not " : "") + "said as a word: " + log);
+		});
+		Waits.until(session, 600, "the " + text + " round never moved on", () -> !Rooms.of(session.player()).busy());
 	}
 
 	/** The row's positions, a tile at a time, as the board shows them. */

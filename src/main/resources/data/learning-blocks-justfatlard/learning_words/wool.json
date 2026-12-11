@@ -1,0 +1,39 @@
+{
+  "tiles": [
+    "w",
+    "oo",
+    "l"
+  ],
+  "sounds": [
+    null,
+    "oo_short",
+    null
+  ],
+  "stage": 15,
+  "picture": "clear",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "place_block",
+        "block": "minecraft:white_wool",
+        "at": "near"
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:cloud",
+        "count": 8,
+        "spread": 0.4,
+        "at": "above",
+        "sound": "minecraft:block.wool.place"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "bonk",
+    "items": [
+      "minecraft:white_wool"
+    ],
+    "sound": "minecraft:block.wool.fall"
+  }
+}

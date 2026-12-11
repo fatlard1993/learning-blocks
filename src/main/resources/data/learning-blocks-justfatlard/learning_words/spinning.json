@@ -1,0 +1,51 @@
+{
+  "tiles": [
+    "s",
+    "p",
+    "i",
+    "n",
+    "n",
+    "i",
+    "ng"
+  ],
+  "stage": 19,
+  "chunks": [
+    4,
+    3
+  ],
+  "icon": "minecraft:compass",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "spin",
+        "turns": 2.0,
+        "ticks": 40
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:end_rod",
+        "count": 12,
+        "spread": 0.5,
+        "at": "player"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "spin",
+        "turns": 2.0,
+        "ticks": 12
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:crit",
+        "count": 12,
+        "spread": 0.4,
+        "at": "above"
+      }
+    ]
+  }
+}

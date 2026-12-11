@@ -27,12 +27,17 @@ public enum Letter implements StringRepresentable {
 	BLANK_BLUE, BLANK_ORANGE, BLANK_GREEN,
 	/** Later tiles, after everything whose place in the list is counted on: aw (hawk), wh (whale), le (beetle). */
 	AW, WH, LE,
-	DGE;
+	DGE,
+	/**
+	 * The late stages' tiles: ue (blue) and ew (stew), air (hair) and ear (beard), and the consonants
+	 * spelled another way, ph (phone) saying /f/, kn (knee) /n/, wr (wrist) /r/ and tch (match) /ch/.
+	 */
+	UE, EW, AIR, EAR, PH, KN, WR, TCH;
 
 	public static final java.util.List<Letter> READER_BLANKS = java.util.List.of(BLANK_BLUE, BLANK_ORANGE, BLANK_GREEN);
 
 	/** Tiles with a consonant letter in them that still say a vowel sound: red, and cut from the word like a vowel. */
-	private static final java.util.Set<String> VOWEL_SOUNDS = java.util.Set.of("ar", "or", "ur", "ir", "er", "ow", "ou", "ay", "igh", "oi", "oy", "aw");
+	private static final java.util.Set<String> VOWEL_SOUNDS = java.util.Set.of("ar", "or", "ur", "ir", "er", "ow", "ou", "ay", "igh", "oi", "oy", "aw", "ew", "air", "ear");
 
 	private final String name = name().toLowerCase(Locale.ROOT);
 

@@ -1,0 +1,57 @@
+{
+  "tiles": [
+    "h",
+    "u",
+    "m",
+    "m",
+    "e",
+    "d"
+  ],
+  "sounds": [
+    null,
+    null,
+    null,
+    "silent",
+    "silent",
+    null
+  ],
+  "stage": 20,
+  "chunks": [
+    3,
+    3
+  ],
+  "icon": "minecraft:note_block",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "tune",
+        "instrument": "flute",
+        "notes": [
+          12,
+          14,
+          16,
+          12
+        ],
+        "every": 5
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:note",
+        "count": 6,
+        "spread": 0.4,
+        "at": "above"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "tune",
+    "instrument": "didgeridoo",
+    "notes": [
+      2,
+      1,
+      0
+    ],
+    "every": 6
+  }
+}

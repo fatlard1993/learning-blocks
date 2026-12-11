@@ -1,0 +1,55 @@
+{
+  "tiles": [
+    "kn",
+    "o",
+    "ck"
+  ],
+  "stage": 17,
+  "picture_card": "knock",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "tune",
+        "instrument": "basedrum",
+        "notes": [
+          12,
+          12
+        ],
+        "every": 5
+      },
+      {
+        "type": "character",
+        "face": "glad",
+        "gesture": "wave",
+        "lasts": 80
+      }
+    ]
+  },
+  "wrong": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "tune",
+        "instrument": "basedrum",
+        "notes": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "every": 2
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:note",
+        "count": 4,
+        "spread": 0.3,
+        "at": "above",
+        "sound": "learning-blocks-justfatlard:fx/huh"
+      }
+    ]
+  }
+}

@@ -360,6 +360,54 @@
     "letter=dge,lit=true": {
       "model": "learning-blocks-justfatlard:block/letter_dge_lit"
     },
+    "letter=ue,lit=false": {
+      "model": "learning-blocks-justfatlard:block/letter_ue"
+    },
+    "letter=ue,lit=true": {
+      "model": "learning-blocks-justfatlard:block/letter_ue_lit"
+    },
+    "letter=ew,lit=false": {
+      "model": "learning-blocks-justfatlard:block/letter_ew"
+    },
+    "letter=ew,lit=true": {
+      "model": "learning-blocks-justfatlard:block/letter_ew_lit"
+    },
+    "letter=air,lit=false": {
+      "model": "learning-blocks-justfatlard:block/letter_air"
+    },
+    "letter=air,lit=true": {
+      "model": "learning-blocks-justfatlard:block/letter_air_lit"
+    },
+    "letter=ear,lit=false": {
+      "model": "learning-blocks-justfatlard:block/letter_ear"
+    },
+    "letter=ear,lit=true": {
+      "model": "learning-blocks-justfatlard:block/letter_ear_lit"
+    },
+    "letter=ph,lit=false": {
+      "model": "learning-blocks-justfatlard:block/letter_ph"
+    },
+    "letter=ph,lit=true": {
+      "model": "learning-blocks-justfatlard:block/letter_ph_lit"
+    },
+    "letter=kn,lit=false": {
+      "model": "learning-blocks-justfatlard:block/letter_kn"
+    },
+    "letter=kn,lit=true": {
+      "model": "learning-blocks-justfatlard:block/letter_kn_lit"
+    },
+    "letter=wr,lit=false": {
+      "model": "learning-blocks-justfatlard:block/letter_wr"
+    },
+    "letter=wr,lit=true": {
+      "model": "learning-blocks-justfatlard:block/letter_wr_lit"
+    },
+    "letter=tch,lit=false": {
+      "model": "learning-blocks-justfatlard:block/letter_tch"
+    },
+    "letter=tch,lit=true": {
+      "model": "learning-blocks-justfatlard:block/letter_tch_lit"
+    },
     "letter=cap_a,lit=false": {
       "model": "learning-blocks-justfatlard:block/letter_cap_a"
     },

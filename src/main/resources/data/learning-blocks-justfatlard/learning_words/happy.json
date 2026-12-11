@@ -1,0 +1,49 @@
+{
+  "tiles": [
+    "h",
+    "a",
+    "p",
+    "p",
+    "y"
+  ],
+  "sounds": [
+    null,
+    null,
+    null,
+    null,
+    "y_ee"
+  ],
+  "stage": 18,
+  "chunks": [
+    3,
+    2
+  ],
+  "picture_card": "glad",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "character",
+        "face": "glad",
+        "gesture": "jump",
+        "lasts": 90
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:heart",
+        "count": 8,
+        "spread": 0.5,
+        "at": "above",
+        "sound": "learning-blocks-justfatlard:fx/cheer"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "particles",
+    "particle": "minecraft:happy_villager",
+    "count": 12,
+    "spread": 0.4,
+    "at": "face",
+    "sound": "learning-blocks-justfatlard:fx/yes"
+  }
+}

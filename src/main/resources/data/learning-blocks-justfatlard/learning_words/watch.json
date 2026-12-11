@@ -1,0 +1,55 @@
+{
+  "tiles": [
+    "w",
+    "a",
+    "tch"
+  ],
+  "sounds": [
+    null,
+    "o",
+    null
+  ],
+  "stage": 16,
+  "picture_card": "watch",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "tune",
+        "instrument": "hat",
+        "notes": [
+          12,
+          14,
+          12,
+          14,
+          12,
+          14
+        ],
+        "every": 10
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:end_rod",
+        "count": 6,
+        "spread": 0.2,
+        "at": "player",
+        "sound": "minecraft:block.amethyst_block.chime"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "tune",
+    "instrument": "hat",
+    "notes": [
+      12,
+      14,
+      12,
+      14,
+      12,
+      14,
+      12,
+      14
+    ],
+    "every": 2
+  }
+}

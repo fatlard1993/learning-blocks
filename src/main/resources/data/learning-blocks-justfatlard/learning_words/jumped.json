@@ -1,0 +1,45 @@
+{
+  "tiles": [
+    "j",
+    "u",
+    "m",
+    "p",
+    "e",
+    "d"
+  ],
+  "sounds": [
+    null,
+    null,
+    null,
+    null,
+    "silent",
+    "t"
+  ],
+  "stage": 20,
+  "chunks": [
+    4,
+    2
+  ],
+  "icon": "minecraft:slime_block",
+  "outcome": {
+    "type": "sequence",
+    "steps": [
+      {
+        "type": "push",
+        "up": 0.9
+      },
+      {
+        "type": "particles",
+        "particle": "minecraft:cloud",
+        "count": 16,
+        "spread": 0.4,
+        "at": "player",
+        "sound": "learning-blocks-justfatlard:fx/spring"
+      }
+    ]
+  },
+  "wrong": {
+    "type": "push",
+    "up": 0.25
+  }
+}
