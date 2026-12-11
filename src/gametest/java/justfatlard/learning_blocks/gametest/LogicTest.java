@@ -112,6 +112,12 @@ public final class LogicTest implements FabricClientGameTest {
 	private static SubjectRound simple(Smoke.Session session, String kind, String target, Class<?> type) {
 		SubjectRound round = start(session, kind, target, type);
 		wrongFirst(session, round, kind);
+		if (kind.equals("next")) session.onServer(server -> {
+			// A miss says the row through again before asking again: a growing one's three columns, any other's six.
+			List<String> log = Narrator.log(session.player());
+			String last = "row:" + (target.equals("grow") ? 2 : 5);
+			check(log.contains("row:0") && log.contains(last), "next " + target + ": a wrong pick did not say the row through again: " + log);
+		});
 		pick(session, round, round.rightForTests());
 		waitGone(session, round);
 		return round;

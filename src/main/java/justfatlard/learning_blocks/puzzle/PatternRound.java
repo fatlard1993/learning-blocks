@@ -292,6 +292,36 @@ public final class PatternRound extends LogicRound {
 		}
 	}
 
+	/**
+	 * What comes next, missed: after "oops, that's blue", the row is said through again, each one
+	 * sparkling as it is named (a growing one counted, column by column), and then the question again.
+	 * Picking the last one shown again is the usual miss, and hearing the row's beat is what shows the
+	 * pattern going on; guessing among what is left would only teach which one is left.
+	 */
+	@Override
+	protected void tellWrong(ServerPlayer player, Choice picked, Narration telling) {
+		super.tellWrong(player, picked, telling);
+		if (kind != LogicCourse.Kind.NEXT) return;
+		if (grow) {
+			for (int column = 0; column < 3; column++) {
+				int height = column + 1;
+				BlockPos top = rowSpot(column).above(column);
+				telling.say(justfatlard.learning_blocks.numbers.NumberBlock.soundOf(height), "row:" + column, p -> sparkle(top),
+					CaptionLine.plain(justfatlard.learning_blocks.subject.Numbers.word(height)), 1);
+			}
+			return;
+		}
+		for (int i = 0; i < SHOWN; i++) {
+			BlockPos at = rowSpot(i);
+			telling.say(clipOf(at(i)), "row:" + i, p -> sparkle(at), CaptionLine.plain(saidOf(at(i))), 1);
+		}
+	}
+
+	private void sparkle(BlockPos at) {
+		Vec3 top = Vec3.atCenterOf(at).add(0, 0.7, 0);
+		level.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, top.x, top.y, top.z, 6, 0.25, 0.15, 0.25, 0.01);
+	}
+
 	public DyeColor next() {
 		return colourOf(at(SHOWN));
 	}

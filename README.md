@@ -61,7 +61,7 @@ Counting to 20, adding and taking away within 10, and number sense, in three sta
 Thinking skills in four stages of two bands each.
 
 - **L0, matching and sorting**: animals into pens by kind, colour or size; same or different.
-- **L1, patterns**: what comes next (AB, AAB, ABC, growing), find the mistake, copy it, and note-block tunes.
+- **L1, patterns**: what comes next (AB, AAB, ABC, growing), find the mistake, copy it, and note-block tunes. A wrong guess at what comes next has the row said through again, each one sparkling as it is named, before it is asked again.
 - **L2, odd one out and what's missing**: "Which one doesn't belong?", and "What's missing?" after a blink of darkness.
 - **L3, sequencing**: first, next, last (a seed, a sprout, a flower), little to big, and a muddled morning to put in order.
 - **Bob** throughout: "put all the pigs in the pen", "put the cat left of the box".
