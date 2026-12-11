@@ -60,7 +60,7 @@ public final class ReadIt implements FabricClientGameTest {
 			Room room = Rooms.of(player);
 			check(room.readIt() && room.puzzle().target().text().equals("cat"), "the round is not a read-it round for cat");
 			check(room.gaps().isEmpty(), "a read-it round has a gap: " + room.gaps());
-			check(room.picture() == null, "a read-it round shows the picture over the board");
+			check(room.picture() == null && room.pictureHit() == null, "a read-it round shows the picture over the board");
 			check(room.choices().size() >= 2 && room.choices().size() <= 3, "a read-it round has " + room.choices().size() + " pictures to pick");
 			check(room.choices().values().stream().anyMatch(w -> w.text().equals("cat")), "cat is not among the pictures");
 			check(room.choices().values().stream().allMatch(Word::clearPicture), "a read-it picture is not a clear one: " + room.choices().values());

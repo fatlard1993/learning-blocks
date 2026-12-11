@@ -821,15 +821,15 @@ final class RoundLifecycle {
 	 * clear words of its stage, those sharing its first or last tile before the rest.
 	 */
 	private @Nullable Puzzle readIt(Progress progress, Word target) {
-		net.minecraft.world.item.ItemStack own = target.picture(level.registryAccess());
-		if (!target.clearPicture() || own.isEmpty() || target.letters() == null) return null;
+		Object own = shownAs(target);
+		if (!target.clearPicture() || own == null || target.letters() == null) return null;
 		List<Word> others = new ArrayList<>();
-		java.util.Set<net.minecraft.world.item.Item> pictured = new java.util.HashSet<>();
-		pictured.add(own.getItem());
+		java.util.Set<Object> pictured = new java.util.HashSet<>();
+		pictured.add(own);
 		java.util.function.Predicate<Word> take = word -> {
 			if (others.size() >= 2 || !word.clearPicture() || AnswerCommit.sameWord(word, target) || others.contains(word)) return false;
-			net.minecraft.world.item.ItemStack picture = word.picture(level.registryAccess());
-			if (picture.isEmpty() || !pictured.add(picture.getItem())) return false;
+			Object picture = shownAs(word);
+			if (picture == null || !pictured.add(picture)) return false;
 			others.add(word);
 			return true;
 		};
@@ -859,11 +859,24 @@ final class RoundLifecycle {
 		return new Puzzle(target, List.copyOf(choices), List.of(), 0, Puzzle.Kind.FIRST);
 	}
 
+	/** What a read-it choice shows for this word, its picture card or else its item, so no two look alike; null for nothing. */
+	private @Nullable Object shownAs(Word word) {
+		String card = Words.pictureCard(word);
+		if (card != null) return "card:" + card;
+		net.minecraft.world.item.ItemStack picture = word.picture(level.registryAccess());
+		return picture.isEmpty() ? null : picture.getItem();
+	}
+
 	private void placeChoices(List<Word> choices) {
 		for (int i = 0; i < choices.size(); i++) {
 			Word word = choices.get(i);
 			BlockPos spot = layout.shelfSpot(i, choices.size());
 			net.minecraft.world.phys.Vec3 at = net.minecraft.world.phys.Vec3.atBottomCenterOf(spot).add(0, 0.9, 0);
+			String pictureCard = room.tricky ? null : Words.pictureCard(word);
+			if (pictureCard != null) {
+				placeCardChoice(word, pictureCard, spot, at);
+				continue;
+			}
 			net.minecraft.world.entity.Display display = room.tricky ? card(word, at)
 				: BoardPicture.of(level, word.picture(level.registryAccess()), at);
 			if (display == null) continue;
@@ -886,6 +899,28 @@ final class RoundLifecycle {
 		}
 	}
 
+	/**
+	 * A choice whose word has a picture card: the card the board would show, drawn on its click box
+	 * as the board's is, rather than the stand-in item the card was drawn to replace.
+	 */
+	private void placeCardChoice(Word word, String pictureCard, BlockPos spot, net.minecraft.world.phys.Vec3 at) {
+		net.minecraft.world.entity.Interaction hit = net.minecraft.world.entity.EntityTypes.INTERACTION.create(level,
+			net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+		if (hit == null) return;
+		hit.snapTo(at.x, at.y - 0.3, at.z, 0, 0);
+		hit.setWidth(1.4F);
+		hit.setHeight(1.4F);
+		hit.setResponse(true);
+		level.addFreshEntity(hit);
+		if (!PictureCards.show(hit, pictureCard)) {
+			hit.discard();
+			return;
+		}
+		level.setBlock(spot, Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), FLAGS);
+		room.choiceStands.add(spot.immutable());
+		room.choices.put(hit.getUUID(), word);
+	}
+
 	private net.minecraft.world.entity.Display.@Nullable TextDisplay card(Word word, net.minecraft.world.phys.Vec3 at) {
 		net.minecraft.world.entity.Display.TextDisplay text = net.minecraft.world.entity.EntityTypes.TEXT_DISPLAY.create(level,
 			net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
@@ -905,7 +940,11 @@ final class RoundLifecycle {
 
 	void wiggle(ServerPlayer player, Word picked) {
 		java.util.UUID id = room.choiceDisplays.get(picked.id().toString());
-		if (id == null || !(level.getEntity(id) instanceof net.minecraft.world.entity.Display display)) return;
+		if (id == null) {
+			wiggleCard(player, picked);
+			return;
+		}
+		if (!(level.getEntity(id) instanceof net.minecraft.world.entity.Display display)) return;
 		float size = display instanceof net.minecraft.world.entity.Display.TextDisplay ? 2.4F : 1.8F;
 		float turn = display instanceof net.minecraft.world.entity.Display.TextDisplay ? 0.0F : (float) Math.PI;
 		for (int i = 0; i < 4; i++) {
@@ -925,6 +964,24 @@ final class RoundLifecycle {
 		});
 		net.minecraft.world.phys.Vec3 at = display.position();
 		level.sendParticles(net.minecraft.core.particles.ParticleTypes.NOTE, at.x, at.y + 0.8, at.z, 3, 0.3, 0.1, 0.3, 1.0);
+	}
+
+	/**
+	 * A card choice has no display to turn: its click box is nudged side to side instead, and the
+	 * card, drawn wherever its box is, shakes with it.
+	 */
+	private void wiggleCard(ServerPlayer player, Word picked) {
+		net.minecraft.world.entity.Entity hit = room.choices.entrySet().stream()
+			.filter(e -> AnswerCommit.sameWord(e.getValue(), picked)).map(e -> level.getEntity(e.getKey()))
+			.filter(java.util.Objects::nonNull).findFirst().orElse(null);
+		if (hit == null) return;
+		net.minecraft.world.phys.Vec3 home = hit.position();
+		for (int i = 0; i < 4; i++) {
+			double side = i % 2 == 0 ? 0.08 : -0.08;
+			room.later(player, i * 3, p -> hit.setPos(home.x + side, home.y, home.z));
+		}
+		room.later(player, 12, p -> hit.setPos(home.x, home.y, home.z));
+		level.sendParticles(net.minecraft.core.particles.ParticleTypes.NOTE, home.x, home.y + 2.0, home.z, 3, 0.3, 0.1, 0.3, 1.0);
 	}
 
 	void clearChoicesOnClose() {

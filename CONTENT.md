@@ -27,7 +27,7 @@ A word naming a mob, item, block, particle, sound or effect that isn't installed
   { "tiles": ["c", "a", "k", "e"], "sounds": [null, "a_long", null, "silent"], "stage": 9, "outcome": { ... } }
   ```
 
-- `picture: "clear"` marks a word whose picture a five-year-old names at once as the word, for read-it rounds (cat, bell, ship, crown; never a verb or a loosely pictured word such as sat, run, jam).
+- `picture: "clear"` marks a word whose picture a five-year-old names at once as the word, for read-it rounds (cat, bell, ship, crown; never a verb or a loosely pictured word such as sat, run, jam). A word with a `picture_card` is pictured by its card there, as on the board and the review screens, whether or not it has an item.
 - `requires` (a list of mod ids) leaves a word out entirely when any of those mods isn't installed (poop needs Poopsmith). A word that only prefers a mod's thing uses a `prefer` outcome, which falls back to vanilla.
 - `picture_card` names a picture card for the board (see Props and picture cards).
 - `earns` (`"earns": "teddy"`) says which plushie or toy mastering this word earns; otherwise the link comes from the toy its picture or outcome names.

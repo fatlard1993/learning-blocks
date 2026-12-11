@@ -1,6 +1,8 @@
 package justfatlard.learning_blocks.gametest;
 
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import justfatlard.pandorical.gametest.Smoke;
 import justfatlard.learning_blocks.LearningBlocks;
 import justfatlard.learning_blocks.narration.Narrator;
@@ -36,7 +38,7 @@ import org.slf4j.LoggerFactory;
  * round; the sampler's chunk kind. With -Ppictures:
  * {@code learning-big-chunk.png}, {@code learning-big-joined.png}, {@code learning-big-whole.png},
  * {@code learning-big-hedgehog.png}, {@code learning-big-cupcake.png}, {@code learning-big-spinning.png},
- * {@code learning-big-read-it.png}.
+ * {@code learning-big-read-it.png}, {@code learning-big-read-it-card.png}.
  */
 public final class BigWords implements FabricClientGameTest {
 
@@ -177,6 +179,46 @@ public final class BigWords implements FabricClientGameTest {
 		});
 		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(30);
 		shoot(session, "learning-big-read-it");
+
+		// Sunset has a picture card: its choice shows the card on a click box of the board card's size.
+		session.onServer(server -> {
+			ServerPlayer player = session.player();
+			check(Rooms.startReadIt(player, word("sunset")), "no read-it round for sunset");
+			Room room = Rooms.of(player);
+			UUID sunset = room.choices().entrySet().stream().filter(e -> e.getValue().text().equals("sunset")).map(Map.Entry::getKey).findFirst().orElse(null);
+			check(sunset != null, "sunset is not among its own choices: " + room.choices().values());
+			net.minecraft.world.entity.Entity hit = ((ServerLevel) player.level()).getEntity(sunset);
+			check(hit instanceof net.minecraft.world.entity.Interaction box && box.getBbWidth() == 1.4F, "sunset's choice is not a picture card's click box: " + hit);
+		});
+		if (justfatlard.pandorical.gametest.Pictures.wanted()) session.waitTicks(30);
+		shoot(session, "learning-big-read-it-card");
+
+		// A wrong pick on a card choice wiggles it: its click box, which the card is drawn on, moves.
+		UUID[] wrongCard = new UUID[1];
+		double[] home = new double[1];
+		session.onServer(server -> {
+			ServerPlayer player = session.player();
+			ServerLevel level = (ServerLevel) player.level();
+			for (int i = 0; i < 20 && wrongCard[0] == null; i++) {
+				check(Rooms.startReadIt(player, word("sunset")), "no read-it round for sunset");
+				for (Map.Entry<UUID, Word> choice : Rooms.of(player).choices().entrySet()) {
+					if (choice.getValue().text().equals("sunset")) continue;
+					if (level.getEntity(choice.getKey()) instanceof net.minecraft.world.entity.Interaction box && box.getBbWidth() == 1.4F) wrongCard[0] = choice.getKey();
+				}
+			}
+			check(wrongCard[0] != null, "sunset's read-it never offered a wrong card choice in 20 tries");
+			net.minecraft.world.entity.Entity box = level.getEntity(wrongCard[0]);
+			home[0] = box.getX();
+			mark(player);
+			Rooms.clickEntity(player, level, box);
+		});
+		boolean[] moved = new boolean[1];
+		Waits.until(session, 300, "a wrong card choice never wiggled", () -> {
+			net.minecraft.world.entity.Entity box = ((ServerLevel) session.player().level()).getEntity(wrongCard[0]);
+			if (box != null && box.getX() != home[0]) moved[0] = true;
+			return moved[0];
+		});
+		Waits.until(session, 600, "the wrong-card round never settled", () -> !Rooms.of(session.player()).busy());
 		session.command("/learn leave");
 		Waits.home(session);
 	}

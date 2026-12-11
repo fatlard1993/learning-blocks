@@ -66,7 +66,7 @@ public final class LettersLevel implements FabricClientGameTest {
 			check(room.stage() == 0, "the room is at stage " + room.stage());
 			check(first.contains(room.letterTarget()), "the first round asks for " + room.letterTarget() + ", not a first-group letter");
 			check(room.puzzle().target().tiles().size() == 1, "the row is not one gap");
-			check(room.picture() == null, "a letters round shows a picture");
+			check(room.picture() == null && room.pictureHit() == null, "a letters round shows a picture");
 			check(room.puzzle().shelf().size() == 3 && first.containsAll(room.puzzle().shelf()),
 				"the floor is not three first-group letters: " + room.puzzle().shelf());
 			List<String> log = Narrator.log(player);

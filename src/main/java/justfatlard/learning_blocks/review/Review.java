@@ -620,8 +620,10 @@ public final class Review {
 			parts.add(Ui.button("short:" + v, PAD + 34, y + 3, 50, Ui.BUTTON, v + " short"));
 			Word example = example(vowel);
 			if (example != null) {
+				String card = justfatlard.learning_blocks.puzzle.Words.pictureCard(example);
 				String item = pictureItem(example);
-				if (item != null) parts.add(Ui.icon("short_pic:" + v, PAD + 92, y + 5, item, 1.0F));
+				if (card != null) parts.add(cardSprite("short_pic:" + v, card, PAD + 92, y + 5, 16));
+				else if (item != null) parts.add(Ui.icon("short_pic:" + v, PAD + 92, y + 5, item, 1.0F));
 				parts.add(Ui.text("short_word:" + v, PAD + 112, y + 9, example.text()));
 			}
 			parts.add(Ui.button("long:" + v, PAD + 184, y + 3, 50, Ui.BUTTON, v + " long"));
@@ -661,8 +663,7 @@ public final class Review {
 	 */
 	private static ComponentBuilder picture(String id, Word word, int x, int y) {
 		String card = justfatlard.learning_blocks.puzzle.Words.pictureCard(word);
-		if (card != null)
-			return new ComponentBuilder(id, ComponentType.SPRITE).bounds(x + 2, y + 2, 20, 20).prop(ComponentType.PROP_TEXTURE, LearningBlocks.MOD_ID + ":textures/card/" + card + ".png");
+		if (card != null) return cardSprite(id, card, x + 2, y + 2, 20);
 		String item = pictureItem(word);
 		if (item != null && item.endsWith("_carpet")) {
 			String cloth = item.replace("moss_carpet", "moss_block").replace("_carpet", "_wool");
@@ -670,6 +671,12 @@ public final class Review {
 			return new ComponentBuilder(id, ComponentType.SPRITE).bounds(x + 2, y + 2, 20, 20).prop(ComponentType.PROP_TEXTURE, texture);
 		}
 		return Ui.icon(id, x + 4, y + 4, item != null ? item : "minecraft:paper", 1.5F);
+	}
+
+	/** A word's picture card on a screen, the same picture the board shows. */
+	private static ComponentBuilder cardSprite(String id, String card, int x, int y, int size) {
+		return new ComponentBuilder(id, ComponentType.SPRITE).bounds(x, y, size, size)
+			.prop(ComponentType.PROP_TEXTURE, LearningBlocks.MOD_ID + ":textures/card/" + card + ".png");
 	}
 
 	private static final int CARD_W = 56;

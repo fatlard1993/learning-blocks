@@ -57,7 +57,7 @@ public final class Scenes implements FabricClientGameTest {
 				Room room = Rooms.of(player);
 				SceneRun scene = room.scene();
 				check(scene != null && scene.word().text().equals("hat"), "the round after reading hat is not the hat scene: " + scene);
-				check(room.picture() == null, "a scene round shows the picture");
+				check(room.picture() == null && room.pictureHit() == null, "a scene round shows the picture");
 				check(scene.character() != null && scene.character().isAlive() && scene.character().isInvulnerable(),
 					"the scene's villager is not there, or can be hurt");
 				check(scene.ambientCount() == 2, "the rain cloud is not up: " + scene.ambientCount());
