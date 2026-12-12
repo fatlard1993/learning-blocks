@@ -87,6 +87,8 @@
   },
   "depends": {
     "learning-blocks-justfatlard": "*",
-    "fabric-client-gametest-api-v1": "*"
+    "fabric-client-gametest-api-v1": "*",
+    "pvp-dimensions-justfatlard": "*",
+    "village-builder": "*"
   }
 }
