@@ -4,6 +4,11 @@
 		"Press the Learning Blocks button (or /learn) to go in, and walk through the portal to come home with everything you went in with."
 	],
 	"versions": {
+		"0.2.18": [
+			"Villages with village-builder may build a schoolhouse, one each, and the class register on its lectern asks whether to go to the classroom, then takes you in as /learn does.",
+			"Melted's ice now stands for two seconds, dripping as it melts, where it was gone in half a second, before most of its drips and its splash.",
+			"Learning-blocks' EveryWord test plays a sixth of the words each run instead of a third, so a full run is about four minutes shorter, and every word is still played over six days' runs."
+		],
 		"0.2.17": [
 			"The classroom's sounds only say what is there: plushies and toys pop out with a sound of their own instead of a chicken laying an egg (the pug barks, the ox and yak moo, the bobcat purrs), a cheer, a yes, an uh-oh and a hmm replace villager voices where no villager stands, the kite flutters instead of a phantom, a sneeze is no panda's, a zap is no lightning strike, a scene's shade dims and the way home opens with chimes instead of a beacon and a nether portal, dawn rings in instead of a chicken, and a shiver, a whoosh, a spring, a tummy rumble, a burst of treats and a snore replace freezing hurt, breeze, goat, cat, firework and fox sounds.",
 			"Learning-blocks' full tests get ninety minutes in mc-test, where twenty ran out before they finished: they open some seventy worlds, near an hour on a loaded box.",
