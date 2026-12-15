@@ -26,6 +26,7 @@ public final class ServerSettings {
 		group.number("prizes_daily_cap", "Payouts a day (0 for no cap)", 0, 200, 1, 0)
 			.backedBy(player -> PrizeEditor.readInt("daily_cap", 20), (player, cap) -> write(player, "daily_cap", new JsonPrimitive(cap)));
 		group.toggle("prizes_points", "Points", false)
+			.describe("Learning earns points as well, and each total set in /learn prizes pays once")
 			.backedBy(player -> PrizeEditor.readBool("points.enabled", false), (player, on) -> write(player, "points.enabled", new JsonPrimitive(on)));
 	}
 
