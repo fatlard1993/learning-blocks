@@ -76,8 +76,6 @@ Thinking skills in four stages of two bands each.
 - **No repeats in a day.** A word asked once is not asked again that day while the band has another.
 - **How long it takes.** A band takes at least three days. At ten Reading lessons a day, Reading takes roughly 110 days after the letters level; with all three subjects taking turns, about three times that, unless Reading gets its own share of the daily schedule.
 
-`/learn progress` shows a reader's stage, everything they have met as not tried, learning, shaky or solid, the sounds they mix up most, and time and rounds this week.
-
 ## Plushies and toys
 
 Thirty-four plushies and twenty-nine toys, chunky and big-eyed. Every plushie and nineteen of the toys are each a word: an owl, a duck, a teddy; a drum, a toy car, a doll's crib. Reading the word brings one out of the button as a lesson prop. When a child has mastered every word that brings it, they earn it to keep: "Ooh! You got a new plushie!", once per toy, ever (the `toy_mastered` event). The other ten, five counting toys and five thinking toys, are earned in Numbers and Logic.
@@ -90,7 +88,7 @@ The full lists, and how to add words, are in [CONTENT.md](CONTENT.md).
 
 ## Reading together
 
-Up to six children can share one classroom (`max_readers`). `/learn join <player>` asks to learn with someone; they get **Accept** and **Deny** (a minute to answer; a child can ask again after half a minute). Operators can `/learn pair <a> <b>` and `/learn unpair <player>`, and `/learn daily <reader> with <other>` pairs two for their daily lessons: whoever arrives second goes into the first one's room.
+Up to six children can share one classroom (`max_readers`). `/learn join <player>` asks to learn with someone; they get **Accept** and **Deny** (a minute to answer; a child can ask again after half a minute).
 
 Rounds take turns, each picked from that reader's own stage and subjects. Only the reader whose turn it is can answer; the others can point, which shows a puff in their colour and earns them the lesson but not mastery or prizes. A reader who only watched gets nothing. Prizes fly into each reader's own cubby. One round in three is a team-up, two readers each filling their own gap in one word.
 
@@ -159,6 +157,8 @@ Operators only (`/learn teach` also for names in `teachers`):
 | `/learn plots prune <days>` | Give back the classroom plots of players not seen in that many days |
 
 `/learn lessons`, `send` and `progress` say so when the player named is offline.
+
+A reader's progress screen shows their stage, everything they have met as not tried, learning, shaky or solid, the sounds they mix up most, and time and rounds this week. Two readers paired, by `/learn pair` or for their daily lessons, share a room: whoever arrives second goes into the first one's room.
 
 ### Daily schedules and lessons
 
