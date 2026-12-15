@@ -768,7 +768,7 @@ public final class LearnCommand {
 		}
 		context.getSource().sendSuccess(() -> Component.literal("Prizes reloaded with " + problems.size()
 			+ (problems.size() == 1 ? " problem" : " problems") + ", each skipped:"), true);
-		for (String problem : problems) context.getSource().sendSystemMessage(Component.literal(" - " + problem));
+		for (String problem : problems) context.getSource().sendSystemMessage(Component.literal("- " + problem));
 		return problems.size();
 	}
 
