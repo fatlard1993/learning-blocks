@@ -36,7 +36,6 @@
 			"Toys, plushies and props sit in the middle of their inventory slot and inside it, rather than low or off to one side."
 		],
 		"0.2.12": [
-			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin.",
 			"The classroom's sky starts clear in a new world: the weather, darkness and clock a child had were forgotten only by a disconnect handed to a server already stopping, which never ran it.",
 			"A new day's notice reaches a scheduled child in the next world too: the minute's job that let them out of waiting for it is dropped when a world closes, and they stayed waiting."
 		],
@@ -46,9 +45,6 @@
 		"0.2.10": [
 			"Learning Blocks is one menu at the head of the first page: Classroom, Letter sounds, My words, Silly sentences, Toy box and Go home."
 		],
-		"0.2.9": [
-			"Describes itself in one short line of what it adds."
-		],
 		"0.2.8": [
 			"A child in the classroom can't trade away what the room lends them, and the classroom can't be entered while another mod lends something, such as a Miniature Bench's workshop."
 		],
@@ -56,9 +52,6 @@
 			"The progress review and try-a-lesson screens forget a player who leaves, and everyone when the server stops.",
 			"Picture cards are read in the background as the server starts, so the first round to show one doesn't hitch.",
 			"The prize editor's loot table search sorts the tables once per reload, not on every key typed."
-		],
-		"0.2.5": [
-			"Drop changelog notes for changes nothing in the game shows."
 		],
 		"0.2.2": [
 			"The classroom can't be entered from a PvP Dimensions arena: going in from there mixed the arena's kit up with your own things. A daily schedule waits, and sends you in as soon as you leave the arena.",
