@@ -355,7 +355,7 @@ public final class LearnCommand {
 
 	private static int teach(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
 		if (!mayTeach(context.getSource())) {
-			context.getSource().sendFailure(Component.literal("Only operators and the teachers named in prizes.json can teach"));
+			context.getSource().sendFailure(Component.literal("Only a teacher can do that: ask a grown-up who runs the server"));
 			return 0;
 		}
 		ServerPlayer teacher = context.getSource().getPlayerOrException();
