@@ -10,8 +10,6 @@ Children get in from the action menu: press **J** (Pandorical's "Open action men
 
 **A schoolhouse in the village.** With [village-builder](https://github.com/fatlard1993/village-builder) installed, a growing village may build a schoolhouse, one at most: a one-room school in the village's own style (plains, taiga, snowy, savanna or desert), with seats in rows facing a green board, bookshelves in the back corners, and the teacher's lectern holding the **Class Register**. Click the register and it asks whether to go to the classroom; **Go to the classroom** goes in exactly as `/learn` does, things put aside and handed back on the way out. A lectern built by hand is only a lectern. The schoolhouse's lectern is a librarian's job site, so the village gets a teacher too.
 
-**Offline-mode servers.** With `online-mode=false`, the server does not check names. Anyone can join under an operator's name or a child's, and take over their commands, progress, things and prizes. Install an authentication mod (one that makes each player set a password) before children play on such a server.
-
 ## The classroom
 
 Each child gets a small room of their own with a green chalkboard, open to the sky, far from everyone else's. Nothing in it can get hurt and nobody gets hungry. The only blocks that break are letter tiles, and nothing a word puts in the room can be opened, slept in or taken. Step off the edge and you're back on the floor.
@@ -72,9 +70,9 @@ Thinking skills in four stages of two bands each.
 
 ## Progress
 
-- **Mastery.** A word, letter, number or other item is mastered after three clean answers (right first time, nothing wrong tried before) on three different days. Only one clean answer a day counts; more rounds are practice and still count as lessons. A miss on something not yet mastered gives one clean answer back (at most one a day), so guessing never adds up to mastery, though the child's own screens never take a pip away; something mastered stays mastered. The number is `mastery_clean`.
-- **Stages and bands.** Long stages are split into bands (1a, 1b, 1c...), each 4 to 15 words. A child moves on when every word of their band is mastered, hears "You're ready for new words!", and starts the next with a fresh room. `/learn stage` moves a child by hand.
-- **Review.** About three rounds in ten (`review_share`) are something missed lately or due for another look. Nothing a child sees counts what they got wrong.
+- **Mastery.** A word, letter, number or other item is mastered after three clean answers (right first time, nothing wrong tried before) on three different days. Only one clean answer a day counts; more rounds are practice and still count as lessons. A miss on something not yet mastered gives one clean answer back (at most one a day), so guessing never adds up to mastery, though the child's own screens never take a pip away; something mastered stays mastered.
+- **Stages and bands.** Long stages are split into bands (1a, 1b, 1c...), each 4 to 15 words. A child moves on when every word of their band is mastered, hears "You're ready for new words!", and starts the next with a fresh room.
+- **Review.** About three rounds in ten are something missed lately or due for another look. Nothing a child sees counts what they got wrong.
 - **No repeats in a day.** A word asked once is not asked again that day while the band has another.
 - **How long it takes.** A band takes at least three days. At ten Reading lessons a day, Reading takes roughly 110 days after the letters level; with all three subjects taking turns, about three times that, unless Reading gets its own share of the daily schedule.
 
@@ -102,33 +100,7 @@ A grown-up can come in as a teacher with `/learn teach <child>` (operators, and 
 
 Whatever a child earns flies into a chest by the portal, which shows the haul so far. On the way out they get their own things back first, then the prizes; whatever doesn't fit is dropped at their feet. That holds however the visit ends: the portal, `/learn leave`, logging out, or a respawn.
 
-What pays is set in `config/learning-blocks/prizes.json`, written with a comment over every setting the first time the server starts, or in game with `/learn prizes`. Each event can give points, prizes, or both, and can be switched off. Events count in every subject:
-
-| Event | When | Default |
-|-------|------|---------|
-| `new_word` | The first time a child gets a thing right (a word, a letter, a numeral, a pattern); once per thing, ever | On: a cookie |
-| `solved` | Any right answer; `first_try_only` (on) limits it to ones with nothing wrong tried first | Off |
-| `streak` | Every `length` right in a row; a wrong answer starts over | On: every 3, 10 experience |
-| `stage_complete` | A Reading band, the letters level, or a Numbers or Logic stage finished; once each | On: an emerald |
-| `milestone` | Totals of things learned in every subject | On: 3 emeralds at 10, a diamond at 25, 5 diamonds at 100 |
-| `toy_mastered` | Every word that brings a plushie or toy mastered: the toy itself, once | On, no extra prizes |
-| `daily_visit` | The first visit of each real day | Off: an apple |
-
-`daily_cap` (20) limits payouts per child per real day; anything over is owed and paid on a later day. Points are off by default; each threshold pays once.
-
-A prize is items (`item`, `count`, optional `components`), experience (`xp`), one roll of a loot table (`loot_table`), or a plushie or toy (`{ "plush": "random_new" }`, `{ "plush": "owl" }`, `{ "toy": "random_new" }`, `{ "toy": "drum" }`, `{ "toybox": "random_new" }`). There are no command prizes. An entry naming an item or loot table the server doesn't have is skipped and named in the log and in the reply to `/learn reload`, and stays in the file.
-
-In the prize editor, each prize list's **Edit** button puts your own things aside and lays the list out in your inventory: hold whatever should be given (names and enchantments are kept) and type `/learn prizes done` (or `cancel`). Every change is written to the file at once, and a hand edit followed by `/learn reload` shows up in the menu. The simple settings also appear on Learning Blocks' page of Pandorical's settings.
-
 A child's progress is kept on the player in the world save and outlives every visit and death.
-
-## Daily schedules and lessons
-
-`/learn daily <player> <n>` sets a number of lessons to finish each day before playing. A scheduled child joining with fewer done today is sent into the classroom ("Learning time first!") with the portal locked until they're done ("All done for today! Off you go and play!"); rounds solved earlier that day count. A child in another mod's world that holds their things (a [PvP Dimensions](https://github.com/fatlard1993/pvp-dimensions) arena, a Minicraft workshop or dream) is warned ("Learning time in 10 seconds: you'll be taken out of an arena."), then taken out the way leaving that world takes them, even from an arena with no leave command: their own things come back, an arena's game counts them as gone, and they're told so ("Learning time: you've been taken out of an arena.") and go in. Their lessons done, they go home to where they stood before. A child who can't be taken out or sent in just then (a world that won't let them go, or holding another mod's pack) is told learning time is waiting, and goes in as soon as nothing is in the way, that same day. Any weekday can be different (`/learn daily Sam saturday 0`), and a schedule can ask for some of each subject (`/learn daily Sam 10 reading 6 numbers 2 logic 2`). At most 20 lessons a day.
-
-A new day starting while a child plays waits for their next login, unless `enforce_on_rollover` is on (a minute's notice, then in they go, out of an arena or a workshop too). Operators are never kept in unless they schedule themselves. An offline player can be named if they have joined before. Schedules are kept in `config/learning-blocks/schedules.json`, whose `timezone` sets when a day starts (the server's own by default). The prize editor's Learners list sets lessons a day and weekends off too.
-
-`/learn send <player> <lessons>` sends a child in once with the portal locked until that many are done. If something else takes them out, the lessons are kept and their next login takes them back.
 
 ## Screens
 
@@ -147,6 +119,20 @@ Open to everyone:
 | `/learn silly` | Silly sentences with Bob, from stage 5; again to go back to reading |
 | `/learn join <player>` | Ask to learn with someone |
 | `/learn accept <player>`, `/learn decline <player>` | Answer a join request |
+
+## For server owners
+
+### Pandorical
+
+Learning Blocks goes on the server, and **Pandorical is required there and on every player's client**, along with [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api): the letter tiles, plushies, toys and props are new blocks and items, and a client without [Pandorical](https://www.curseforge.com/minecraft/mc-mods/pandorical) has no entry for them. Pandorical also brings the pictures, captions, screens and recorded voice from the server, so players need nothing else. The Minecraft, Fabric Loader and Java versions are the ones in `gradle.properties`.
+
+Optional mods add words where installed (Let's Cook, Better Ladders, Cloud Kingdoms, Minecart Mania, Village Mail, Poopsmith, the pinata mod), and with Chest Utils each reader's prize cubby is painted their colour.
+
+### Offline-mode servers
+
+With `online-mode=false`, the server does not check names. Anyone can join under an operator's name or a child's, and take over their commands, progress, things and prizes. Install an authentication mod (one that makes each player set a password) before children play on such a server.
+
+### Commands for operators
 
 Operators only (`/learn teach` also for names in `teachers`):
 
@@ -174,7 +160,35 @@ Operators only (`/learn teach` also for names in `teachers`):
 
 `/learn lessons`, `send` and `progress` say so when the player named is offline.
 
-## Settings
+### Daily schedules and lessons
+
+`/learn daily <player> <n>` sets a number of lessons to finish each day before playing. A scheduled child joining with fewer done today is sent into the classroom ("Learning time first!") with the portal locked until they're done ("All done for today! Off you go and play!"); rounds solved earlier that day count. A child in another mod's world that holds their things (a [PvP Dimensions](https://github.com/fatlard1993/pvp-dimensions) arena, a Minicraft workshop or dream) is warned ("Learning time in 10 seconds: you'll be taken out of an arena."), then taken out the way leaving that world takes them, even from an arena with no leave command: their own things come back, an arena's game counts them as gone, and they're told so ("Learning time: you've been taken out of an arena.") and go in. Their lessons done, they go home to where they stood before. A child who can't be taken out or sent in just then (a world that won't let them go, or holding another mod's pack) is told learning time is waiting, and goes in as soon as nothing is in the way, that same day. Any weekday can be different (`/learn daily Sam saturday 0`), and a schedule can ask for some of each subject (`/learn daily Sam 10 reading 6 numbers 2 logic 2`). At most 20 lessons a day.
+
+A new day starting while a child plays waits for their next login, unless `enforce_on_rollover` is on (a minute's notice, then in they go, out of an arena or a workshop too). Operators are never kept in unless they schedule themselves. An offline player can be named if they have joined before. Schedules are kept in `config/learning-blocks/schedules.json`, whose `timezone` sets when a day starts (the server's own by default). The prize editor's Learners list sets lessons a day and weekends off too.
+
+`/learn send <player> <lessons>` sends a child in once with the portal locked until that many are done. If something else takes them out, the lessons are kept and their next login takes them back.
+
+### Prize settings
+
+What pays is set in `config/learning-blocks/prizes.json`, written with a comment over every setting the first time the server starts, or in game with `/learn prizes`. Each event can give points, prizes, or both, and can be switched off. Events count in every subject:
+
+| Event | When | Default |
+|-------|------|---------|
+| `new_word` | The first time a child gets a thing right (a word, a letter, a numeral, a pattern); once per thing, ever | On: a cookie |
+| `solved` | Any right answer; `first_try_only` (on) limits it to ones with nothing wrong tried first | Off |
+| `streak` | Every `length` right in a row; a wrong answer starts over | On: every 3, 10 experience |
+| `stage_complete` | A Reading band, the letters level, or a Numbers or Logic stage finished; once each | On: an emerald |
+| `milestone` | Totals of things learned in every subject | On: 3 emeralds at 10, a diamond at 25, 5 diamonds at 100 |
+| `toy_mastered` | Every word that brings a plushie or toy mastered: the toy itself, once | On, no extra prizes |
+| `daily_visit` | The first visit of each real day | Off: an apple |
+
+`daily_cap` (20) limits payouts per child per real day; anything over is owed and paid on a later day. Points are off by default; each threshold pays once.
+
+A prize is items (`item`, `count`, optional `components`), experience (`xp`), one roll of a loot table (`loot_table`), or a plushie or toy (`{ "plush": "random_new" }`, `{ "plush": "owl" }`, `{ "toy": "random_new" }`, `{ "toy": "drum" }`, `{ "toybox": "random_new" }`). There are no command prizes. An entry naming an item or loot table the server doesn't have is skipped and named in the log and in the reply to `/learn reload`, and stays in the file.
+
+In the prize editor, each prize list's **Edit** button puts your own things aside and lays the list out in your inventory: hold whatever should be given (names and enchantments are kept) and type `/learn prizes done` (or `cancel`). Every change is written to the file at once, and a hand edit followed by `/learn reload` shows up in the menu. The simple settings also appear on Learning Blocks' page of Pandorical's settings.
+
+### Settings
 
 In `config/learning-blocks/prizes.json`, and on the prize editor's General tab. Under `puzzles`:
 
@@ -203,16 +217,10 @@ In `config/learning-blocks/schedules.json`: `timezone` and `enforce_on_rollover`
 
 Each player's own: captions on or off, size, and position, on Learning Blocks' page of Pandorical's settings.
 
-## Pandorical
-
-Learning Blocks goes on the server, and **Pandorical is required there and on every player's client**, along with [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api): the letter tiles, plushies, toys and props are new blocks and items, and a client without [Pandorical](https://www.curseforge.com/minecraft/mc-mods/pandorical) has no entry for them. Pandorical also brings the pictures, captions, screens and recorded voice from the server, so players need nothing else. The Minecraft, Fabric Loader and Java versions are the ones in `gradle.properties`.
-
-Optional mods add words where installed (Let's Cook, Better Ladders, Cloud Kingdoms, Minecart Mania, Village Mail, Poopsmith, the pinata mod), and with Chest Utils each reader's prize cubby is painted their colour.
-
-## Development
+### Development
 
 Building, testing and the layout of the code are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).

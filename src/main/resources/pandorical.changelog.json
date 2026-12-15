@@ -1,17 +1,16 @@
 {
 	"overview": [
-		"Learning Blocks: learning games for young children in a quiet classroom of their own: Reading, Numbers and Logic, spoken aloud, with prizes to take home.",
+		"Learning games for young children, each in a quiet classroom of their own: Reading, Numbers and Logic, spoken aloud, with prizes to take home.",
 		"Press the Learning Blocks button (or /learn) to go in, and walk through the portal to come home with everything you went in with."
 	],
+	"group": "Together",
 	"versions": {
 		"0.2.18": [
 			"Villages with village-builder may build a schoolhouse, one each, and the class register on its lectern asks whether to go to the classroom, then takes you in as /learn does.",
-			"Melted's ice now stands for two seconds, dripping as it melts, where it was gone in half a second, before most of its drips and its splash.",
-			"Learning-blocks' EveryWord test plays a sixth of the words each run instead of a third, so a full run is about four minutes shorter, and every word is still played over six days' runs."
+			"Melted's ice now stands for two seconds, dripping as it melts, where it was gone in half a second, before most of its drips and its splash."
 		],
 		"0.2.17": [
-			"The classroom's sounds only say what is there: plushies and toys pop out with a sound of their own instead of a chicken laying an egg (the pug barks, the ox and yak moo, the bobcat purrs), a cheer, a yes, an uh-oh and a hmm replace villager voices where no villager stands, the kite flutters instead of a phantom, a sneeze is no panda's, a zap is no lightning strike, a scene's shade dims and the way home opens with chimes instead of a beacon and a nether portal, dawn rings in instead of a chicken, and a shiver, a whoosh, a spring, a tummy rumble, a burst of treats and a snore replace freezing hurt, breeze, goat, cat, firework and fox sounds.",
-			"Learning-blocks' full tests get ninety minutes in mc-test, where twenty ran out before they finished: they open some seventy worlds, near an hour on a loaded box.",
+			"The classroom's sounds are its own now: toys pop, the pug barks, the kite flutters, and the way home opens with chimes, where chickens, villagers and portals used to stand in.",
 			"A wrong guess at what comes next in a pattern says the row through again, each one sparkling as it is named, before asking again, so the pattern's beat is heard rather than the last one shown picked again.",
 			"A miss on something not yet mastered gives back one clean answer, at most one a day, so mastering means usually right first time and guessing never adds up to it; a child's own screens keep showing the most pips they had.",
 			"Nap, hug, sat, wet, tap and hot show a picture of the word itself on the board: a sleeping face, two friends hugging, a cat sitting on a mat, a face rained on, a finger on a button and a hot face, where a bed, a teddy, a saddle, a sponge, a button and a fire charge had a child naming something else.",
@@ -25,8 +24,7 @@
 			"Learning time takes a child out of a pvp arena after a ten-second warning, the way leaving it does, with their own things back, says so, and sends them home after their lessons to where they stood before the arena.",
 			"The classroom puts aside the slots other mods add to the inventory (Map Plus Plus's map and compass) with the rest of what a child carries, and hands them back on the way out; visits begun before come home the same.",
 			"No teleport, command or other mod's, crosses the classroom's edge: a child free to go is asked whether to leave the classroom and go, one kept for lessons stays and the teleport is refused, and nobody is teleported in.",
-			"Learning time takes a child out of any world that holds their things, an arena, a workshop or a dream, the way leaving it does, after a warning that names where they are; one that won't let them go keeps the lessons waiting.",
-			"Needs Pandorical 15.46.0, for its map of worlds, the shared pack and the way out of any visit."
+			"Learning time takes a child out of any world that holds their things, an arena, a workshop or a dream, the way leaving it does, after a warning that names where they are; one that won't let them go keeps the lessons waiting."
 		],
 		"0.2.15": [
 			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin; /learn teach now shows for every player and refuses anyone who is not an operator or a named teacher, since 26.4 commands can only hide behind fixed permission levels."
@@ -38,19 +36,11 @@
 			"Toys, plushies and props sit in the middle of their inventory slot and inside it, rather than low or off to one side."
 		],
 		"0.2.12": [
-			"The every-word test moves on as soon as a word has all happened, rather than always watching it for two seconds.",
-			"The tests move on once a child is settled in, home, stuck or let go, instead of always waiting the longest it could take.",
-			"Every word plays a third of the shipped words each run, turn about by the day, and all of them with -Peveryword=all.",
-			"The tests' narration waits out a quarter of each clip, at least 2 ticks, and the four tests that time a line against something hear it at full length.",
 			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin.",
 			"The classroom's sky starts clear in a new world: the weather, darkness and clock a child had were forgotten only by a disconnect handed to a server already stopping, which never ran it.",
-			"A toy playing, a gesture, a feeling or a cloud that fails to put away as a world closes is let go of anyway, with the rest still put away: each held the world it was in, and the server with it, into the next.",
-			"Everything the classroom keeps is still forgotten when a world closes if one part of the forgetting fails: one throw left the rooms after it, and the world they hold, into the next world.",
-			"A new day's notice reaches a scheduled child in the next world too: the minute's job that let them out of waiting for it is dropped when a world closes, and they stayed waiting.",
-			"The sounds a test looks back on start empty in each new world, not with the last world's, timed by its clock and placed in its rooms."
+			"A new day's notice reaches a scheduled child in the next world too: the minute's job that let them out of waiting for it is dropped when a world closes, and they stayed waiting."
 		],
 		"0.2.11": [
-			"Names Chest Utils, Lets Cook and Poopsmith as companions it works with, so mod lists and launchers know the cubby paint and the words that need them.",
 			"A child's tries to leave the classroom are forgotten when they log off, and everyone's when the server stops, so a stale count from another world can't send someone home as stuck."
 		],
 		"0.2.10": [
@@ -64,15 +54,8 @@
 		],
 		"0.2.7": [
 			"The progress review and try-a-lesson screens forget a player who leaves, and everyone when the server stops.",
-			"A toy at play works out its pose ticks once, not again every tick it moves.",
-			"The check that keeps a round finishable looks over the room once for every tile, not once per tile.",
-			"An idle classroom costs less each tick: nothing is copied or named for a log line unless there is something to do or report.",
 			"Picture cards are read in the background as the server starts, so the first round to show one doesn't hitch.",
 			"The prize editor's loot table search sorts the tables once per reload, not on every key typed."
-		],
-		"0.2.6": [
-			"Classroom crossings are settled a tick later for real.",
-			"Tests answer number tiles as a child does, carried into the gap; nothing in play changes."
 		],
 		"0.2.5": [
 			"Drop changelog notes for changes nothing in the game shows."
