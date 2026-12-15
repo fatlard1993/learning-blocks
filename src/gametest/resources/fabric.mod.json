@@ -77,6 +77,7 @@
       "justfatlard.learning_blocks.gametest.HeldElsewhereLeaves",
       "justfatlard.learning_blocks.gametest.ClickReach",
       "justfatlard.learning_blocks.gametest.MissingTile",
+      "justfatlard.learning_blocks.gametest.PrizeSettingDefaults",
       "justfatlard.learning_blocks.gametest.Pointing",
       "justfatlard.learning_blocks.gametest.ThreeAndTeams",
       "justfatlard.learning_blocks.gametest.ShippedDefaults",
