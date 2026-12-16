@@ -106,6 +106,27 @@ public final class ReviewScreens implements FabricClientGameTest {
 			});
 			shoot(session, "learning-review-words");
 
+			// The Toybox: a toy still to find is a "?" that can be pressed, by a pad as by a mouse, and
+			// says the word that earns it without giving it.
+			session.onServer(server -> {
+				ServerPlayer player = session.player();
+				check(Review.open(player, Review.Tab.TOYBOX, null, false), "the toybox would not open");
+			});
+			session.waitTicks(10);
+			List<Boolean> locked = session.context().computeOnClient(client -> client.gui.screen() == null ? List.<Boolean>of()
+				: client.gui.screen().children().stream()
+					.filter(child -> child instanceof net.minecraft.client.gui.components.AbstractWidget widget && widget.getMessage().getString().equals("?"))
+					.map(child -> ((net.minecraft.client.gui.components.AbstractWidget) child).active).toList());
+			check(!locked.isEmpty(), "the toybox showed no toy still to find");
+			check(!locked.contains(false), "a toy still to find is a button nobody can press: " + locked);
+			session.onServer(server -> {
+				ServerPlayer player = session.player();
+				Review.press(player, "plushsecret:teddy");
+				check(lastPlayed().equals("word/hug"), "pressing the teddy still to find did not say hug, which earns it: " + lastPlayed());
+				check(!justfatlard.learning_blocks.reward.Earned.earned(Progress.of(player), "plush:teddy"), "pressing the teddy still to find earned it");
+				check(Progress.of(player).plushies().getOrDefault(justfatlard.learning_blocks.plush.Plush.TEDDY, 0) == 0, "pressing the teddy still to find gave it");
+			});
+
 			session.onServer(server -> {
 				ServerPlayer player = session.player();
 				Review.press(player, "close");

@@ -390,7 +390,9 @@ public final class Review {
 			} else {
 				List<justfatlard.learning_blocks.puzzle.Word> earnBy = justfatlard.learning_blocks.reward.Earned.wordsFor(family + ":" + one.word());
 				String words = String.join(", ", earnBy.stream().map(justfatlard.learning_blocks.puzzle.Word::text).toList());
-				parts.add(Ui.button(family + "secret:" + one.word(), x, y, cell, cell, "?").prop(ComponentType.PROP_ENABLED, "false")
+				// Pressable, for a pad that cannot rest on it for the tooltip and a child who cannot read
+				// one: a press says the words that earn it.
+				parts.add(Ui.button(family + "secret:" + one.word(), x, y, cell, cell, "?")
 					.prop(ComponentType.PROP_TOOLTIP, earnBy.isEmpty() ? "Still to find" : "Master: " + words));
 				if (!earnBy.isEmpty()) {
 					String first = earnBy.getFirst().text() + (earnBy.size() > 1 ? "+" : "");
@@ -861,6 +863,16 @@ public final class Review {
 		} else if (id.startsWith("toy:")) {
 			justfatlard.learning_blocks.toy.Toy toy = justfatlard.learning_blocks.toy.Toy.of(id.substring("toy:".length()));
 			if (toy != null) say(viewer, state, List.of("word/" + toy.word()), toy.word());
+		} else if (id.startsWith("plushsecret:") || id.startsWith("toysecret:")) {
+			String key = id.replaceFirst("secret:", ":");
+			List<Word> earnBy = justfatlard.learning_blocks.reward.Earned.wordsFor(key);
+			if (earnBy.isEmpty()) {
+				PandoricalApi.screens().update(viewer, state.screenId(),
+					List.of(new ComponentUpdateBuilder("said").prop(ComponentType.PROP_TEXT, "Still to find").build()));
+			} else {
+				say(viewer, state, earnBy.stream().map(word -> "word/" + word.text()).toList(),
+					"Master: " + String.join(", ", earnBy.stream().map(Word::text).toList()));
+			}
 		} else if (id.startsWith("tricky:")) {
 			net.minecraft.resources.Identifier wordId = net.minecraft.resources.Identifier.tryParse(id.substring("tricky:".length()));
 			for (Word word : justfatlard.learning_blocks.puzzle.Words.tricky()) {

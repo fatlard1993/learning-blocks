@@ -82,7 +82,7 @@ Thirty-four plushies and twenty-nine toys, chunky and big-eyed. Every plushie an
 
 At home, right-click a plushie and it squeaks and says its word; a toy plays (the car zooms a loop, the kite flies). Use one on another to put it in or on (a plushie into the crib, the doll into the car); sneak and right-click with an empty hand to take it out. One punch picks any of them up.
 
-The **Toybox** tab (`/learn toybox`) shows those collected and, for the rest, the word that earns each and how near it is.
+The **Toybox** tab (`/learn toybox`) shows those collected and, for the rest, the word that earns each and how near it is. Pressing one still to find says the words that earn it aloud, with a mouse or a controller, and gives nothing.
 
 The full lists, and how to add words, are in [CONTENT.md](CONTENT.md).
 
