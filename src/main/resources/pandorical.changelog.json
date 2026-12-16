@@ -5,6 +5,11 @@
 	],
 	"group": "Together",
 	"versions": {
+		"0.2.20": [
+			"Names its worlds and biomes, so another mod says the world you are in by name.",
+			"Plushies and toys are named in Title Case like every other item, as Owl Plushie and Dress-Up Wig.",
+			"A toy still to find in the Toybox can be pressed, with a mouse or a controller, and says aloud the words that earn it."
+		],
 		"0.2.18": [
 			"Villages with village-builder may build a schoolhouse, one each, and the class register on its lectern asks whether to go to the classroom, then takes you in as /learn does.",
 			"Melted's ice now stands for two seconds, dripping as it melts, where it was gone in half a second, before most of its drips and its splash."
