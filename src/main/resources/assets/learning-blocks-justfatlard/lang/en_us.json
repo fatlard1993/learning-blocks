@@ -97,5 +97,8 @@
   "subtitles.learning-blocks-justfatlard.fx.sunrise": "Morning chime",
   "subtitles.learning-blocks-justfatlard.fx.rumble": "Tummy rumbles",
   "subtitles.learning-blocks-justfatlard.fx.burst": "Pop! Treats!",
-  "subtitles.learning-blocks-justfatlard.fx.snore": "Zzz"
+  "subtitles.learning-blocks-justfatlard.fx.snore": "Zzz",
+  "dimension.learning-blocks-justfatlard.classroom": "the classroom",
+  "biome.learning-blocks-justfatlard.classroom": "Classroom",
+  "biome.learning-blocks-justfatlard.classroom_snowy": "Snowy Classroom"
 }
