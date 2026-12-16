@@ -27,7 +27,7 @@
 			"Learning time takes a child out of any world that holds their things, an arena, a workshop or a dream, the way leaving it does, after a warning that names where they are; one that won't let them go keeps the lessons waiting."
 		],
 		"0.2.15": [
-			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin; /learn teach now shows for every player and refuses anyone who is not an operator or a named teacher, since 26.4 commands can only hide behind fixed permission levels."
+			"/learn teach now shows for every player and refuses anyone who is not an operator or a named teacher."
 		],
 		"0.2.14": [
 			"The letter and number blocks, props, toys and plushies are in the creative Functional Blocks tab: the blocks after the lectern, the props after the decorated pot, the toys and plushies after the copper golem statues."
