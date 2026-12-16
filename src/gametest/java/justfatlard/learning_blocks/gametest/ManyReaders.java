@@ -45,7 +45,14 @@ public final class ManyReaders implements FabricClientGameTest {
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		Smoke.run(context, "learning-blocks-justfatlard", ManyReaders::run);
+		// The cubbies are checked by their banners, the way without Chest Utils, which a shared
+		// test client may well have loaded.
+		ChestPaint.offForTests = true;
+		try {
+			Smoke.run(context, "learning-blocks-justfatlard", ManyReaders::run);
+		} finally {
+			ChestPaint.offForTests = false;
+		}
 	}
 
 	private static void run(Smoke.Session session) {
@@ -99,7 +106,7 @@ public final class ManyReaders implements FabricClientGameTest {
 		session.onServer(server -> {
 			ServerPlayer host = session.player();
 			Room room = Rooms.of(host);
-			check(!ChestPaint.available(), "Chest Utils is loaded in the tests: the banner path is not what runs");
+			check(!ChestPaint.available(), "Chest Utils is still painting cubbies: the banner path is not what runs");
 			for (ServerPlayer one : everyone(host, readers)) {
 				Entity label = room.cubbyLabel(one.getUUID());
 				check(label instanceof Display.TextDisplay, one.getGameProfile().name() + " has no name over their cubby");
