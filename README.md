@@ -6,6 +6,8 @@ Learning games for young children (about 4 to 7) on an ordinary survival server,
 
 Children earn prizes to take home, collect plushies and toys by mastering words, and can be given a number of lessons to finish each day before they play.
 
+![A classroom with a wooden floor and a green wall: letter blocks for a, i and n stand in a row behind a dark stone pedestal, with a blank answer tile on the wall above them](screenshots/classroom.jpg)
+
 ## Getting started
 
 Children get in from the action menu: press **J** (Pandorical's "Open action menus" key, which can be changed in Controls), or **up on the d-pad** of a controller with [Couch Controls](https://github.com/fatlard1993/couch-controls), then choose **Learning Blocks**, first on the page, and then **Classroom**; or type `/learn`. The Learning Blocks menu also has **Letter sounds**, **My words**, **Silly sentences**, **Toy box** and **Go home**.
