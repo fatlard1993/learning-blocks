@@ -10,13 +10,13 @@ Children earn prizes to take home, collect plushies and toys by mastering words,
 
 Children get in from the action menu: press **J** (Pandorical's "Open action menus" key, which can be changed in Controls), or **up on the d-pad** of a controller with [Couch Controls](https://github.com/fatlard1993/couch-controls), then choose **Learning Blocks**, first on the page, and then **Classroom**; or type `/learn`. The Learning Blocks menu also has **Letter sounds**, **My words**, **Silly sentences**, **Toy box** and **Go home**.
 
-**A schoolhouse in the village.** With [village-builder](https://github.com/fatlard1993/village-builder) installed, a growing village may build a schoolhouse, one at most: a one-room school in the village's own style (plains, taiga, snowy, savanna or desert), with seats in rows facing a green board, bookshelves in the back corners, and the teacher's lectern holding the **Class Register**. Click the register and it asks whether to go to the classroom; **Go to the classroom** goes in exactly as `/learn` does, things put aside and handed back on the way out. A lectern built by hand is only a lectern. The schoolhouse's lectern is a librarian's job site, so the village gets a teacher too.
+**A schoolhouse in the village.** With [Village Builder](https://github.com/fatlard1993/village-builder) installed, a growing village may build a schoolhouse, one at most: a one-room school in the village's own style (plains, taiga, snowy, savanna or desert), with seats in rows facing a green board, bookshelves in the back corners, and the teacher's lectern holding the **Class Register**. Click the register and it asks whether to go to the classroom; **Go to the classroom** goes in exactly as `/learn` does, things put aside and handed back on the way out. A lectern built by hand is only a lectern. The schoolhouse's lectern is a librarian's job site, so the village gets a teacher too.
 
 ## The classroom
 
 Each child gets a small room of their own with a green chalkboard, open to the sky, far from everyone else's. Nothing in it can get hurt and nobody gets hungry. The only blocks that break are letter tiles, and nothing a word puts in the room can be opened, slept in or taken. Step off the edge and you're back on the floor.
 
-Your things (what's on the pointer and in the crafting grid too), the slots other mods add to the inventory (Map Plus Plus's map and compass), experience, game mode and potion effects are put aside on the way in and handed back on the way out, exactly as they were. Nothing from the classroom comes home except prizes.
+Your things (what's on the pointer and in the crafting grid too), the slots other mods add to the inventory ([Map++](https://github.com/fatlard1993/map-plus-plus)'s map and compass), experience, game mode and potion effects are put aside on the way in and handed back on the way out, exactly as they were. Nothing from the classroom comes home except prizes.
 
 To go home, walk into the portal behind you, or press **Go home** on the action menu (`/learn leave`). While a child still has lessons to do, the portal is dark with the number left over it; when the last is done it lights up. `/tp` and other mods' teleports won't take anybody into the classroom. Out of it, a child free to go is asked whether to leave the classroom and go there; one still kept for lessons stays, and the teleport is refused.
 
@@ -36,7 +36,7 @@ Everything the room says is spoken, with big captions that light up each word as
 
 ## Subjects
 
-Reading, Numbers and Logic share one classroom, one voice, one Toybox, one prize system and one daily schedule; each keeps its own progress. A child's rounds take turns among their subjects, and the board's top edge shows whose turn it is: blue for reading, green for numbers, purple for logic. All three are on by default; see Settings for how they mix and `/learn subjects` to set one child's.
+Reading, Numbers and Logic share one classroom, one voice, one Toybox, one prize system and one daily schedule; each keeps its own progress. A child's rounds take turns among their subjects, and the board's top edge shows whose turn it is: blue for reading, green for numbers, purple for logic. All three are on by default; how they mix is a server setting, and an operator sets one child's subjects with `/learn subjects`.
 
 ### Reading
 
@@ -124,9 +124,9 @@ Open to everyone:
 
 ### Pandorical
 
-Learning Blocks goes on the server, and **Pandorical is required there and on every player's client**, along with [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api): the letter tiles, plushies, toys and props are new blocks and items, and a client without [Pandorical](https://www.curseforge.com/minecraft/mc-mods/pandorical) has no entry for them. Pandorical also brings the pictures, captions, screens and recorded voice from the server, so players need nothing else. The Minecraft, Fabric Loader and Java versions are the ones in `gradle.properties`.
+Learning Blocks goes on the server, and **[Pandorical](https://github.com/fatlard1993/pandorical) is required there and on every player's client**, along with [Fabric API](https://modrinth.com/mod/fabric-api): the letter tiles, plushies, toys and props are new blocks and items, and a client without Pandorical has no entry for them. Pandorical also brings the pictures, captions, screens and recorded voice from the server, so players need nothing else. The Minecraft, Fabric Loader and Java versions are the ones in `gradle.properties`.
 
-Optional mods add words where installed (Let's Cook, Better Ladders, Cloud Kingdoms, Minecart Mania, Village Mail, Poopsmith, the pinata mod), and with Chest Utils each reader's prize cubby is painted their colour.
+Optional mods add words where installed (Let's Cook, Better Ladders, Cloud Kingdoms, Minecart Mania, Village Mail, Poopsmith, Pinata), and with Chest Utils each reader's prize cubby is painted their colour.
 
 ### Offline-mode servers
 
