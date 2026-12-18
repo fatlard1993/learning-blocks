@@ -1,6 +1,6 @@
 # Learning Blocks
 
-<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/learning-blocks"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/learning-blocks"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Get it on ender index"></a>
 
 Learning games for young children (about 4 to 7) on an ordinary survival server, each child in a quiet classroom of their own. There are three subjects: **Reading** (letter sounds, words, sentences, big words), **Numbers** (counting, quick looks, comparing and order) and **Logic** (sorting, patterns, odd one out, what's missing, putting things in order). Everything is spoken, so a child who can't read yet can play; the voice, captions and screens are English only.
 
