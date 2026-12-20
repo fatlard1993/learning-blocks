@@ -200,6 +200,37 @@ public final class Hardening implements FabricClientGameTest {
 				check(player.getInventory().hasAnyMatching(stack -> stack.is(Items.GOLD_INGOT)), "the prize was lost");
 				check(player.getInventory().hasAnyMatching(stack -> stack.is(Items.EMERALD)), "the stash was lost");
 			});
+
+			// Killed in the classroom, by the one thing that can (an admin's /kill), and respawned from the
+			// death screen as a child would be: the respawn
+			// is heard with the visit already on the new body, so everything comes back.
+			world.getServer().runOnServer(server -> asPlayer(world, "learn"));
+			world.getServer().waitFor(server -> Places.isClassroom(player(world).level()) && Visit.of(player(world)) != null, 200);
+			// A player just through to another world takes no harm until their client has it loaded.
+			ready(context, world);
+			world.getServer().waitFor(server -> !player(world).isChangingDimension() && player(world).connection.hasClientLoaded(), 200);
+			world.getServer().runOnServer(server -> {
+				ServerPlayer player = player(world);
+				boolean hurt = player.hurtServer((net.minecraft.server.level.ServerLevel) player.level(), player.damageSources().genericKill(), Float.MAX_VALUE);
+				check(player.isDeadOrDying(), "the kill did not land: hurt " + hurt + ", health " + player.getHealth() + ", " + player.gameMode()
+					+ ", invulnerable " + player.isInvulnerable() + ", in " + player.level().dimension());
+			});
+			context.waitTicks(5);
+			context.runOnClient(client -> client.player.respawn());
+			for (int tick = 0; tick < 200; tick++) {
+				boolean[] back = new boolean[1];
+				world.getServer().runOnServer(server -> back[0] = player(world).isAlive() && !Places.isClassroom(player(world).level()));
+				if (back[0]) break;
+				context.waitTicks(1);
+			}
+			context.waitTicks(10);
+			world.getServer().runOnServer(server -> {
+				ServerPlayer player = player(world);
+				check(player.isAlive() && !Places.isClassroom(player.level()), "a child killed in the classroom is not back outside: alive "
+					+ player.isAlive() + ", health " + player.getHealth() + ", in " + player.level().dimension());
+				check(Visit.of(player) == null, "a child killed in the classroom respawned with the visit still open");
+				check(player.getInventory().hasAnyMatching(stack -> stack.is(Items.EMERALD)), "a child killed in the classroom did not get their things back");
+			});
 		}
 	}
 

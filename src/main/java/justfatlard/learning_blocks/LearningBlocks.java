@@ -234,7 +234,11 @@ public class LearningBlocks implements ModInitializer {
 
 		ServerPlayerEvents.JOIN.register(Travel::loggedIn);
 		ServerPlayerEvents.JOIN.register(PrizeSessions::loggedIn);
-		ServerPlayerEvents.AFTER_RESPAWN.register((old, fresh, alive) -> Travel.respawned(fresh));
+		// After the default phase, where Fabric copies the visit onto the new body: in it, whether the
+		// visit was there yet depended on which mod happened to load first.
+		net.minecraft.resources.Identifier respawned = net.minecraft.resources.Identifier.fromNamespaceAndPath(MOD_ID, "respawn");
+		ServerPlayerEvents.AFTER_RESPAWN.addPhaseOrdering(net.fabricmc.fabric.api.event.Event.DEFAULT_PHASE, respawned);
+		ServerPlayerEvents.AFTER_RESPAWN.register(respawned, (old, fresh, alive) -> Travel.respawned(fresh));
 		// The classroom realm and its keeper: Pandorical keeps its edge and tells us who crossed it.
 		justfatlard.learning_blocks.classroom.ClassroomKeeper.register();
 		// A local connection reports its disconnect on its network thread, and a room closing touches
