@@ -2,6 +2,8 @@
 
 **A schoolhouse in the village.** With [Village Builder](https://github.com/fatlard1993/village-builder) installed, a growing village may build a schoolhouse, one at most: a one-room school in the village's own style (plains, taiga, snowy, savanna or desert), with seats in rows facing a green board, bookshelves in the back corners, and the teacher's lectern holding the **Class Register**. Click the register and it asks whether to go to the classroom; **Go to the classroom** goes in exactly as `/learn` does, things put aside and handed back on the way out. A lectern built by hand is only a lectern. The schoolhouse's lectern is a librarian's job site, so the village gets a teacher too.
 
+![Inside a plains village's schoolhouse: the teacher behind the lectern with the class register open on it, a green board on the back wall between bookshelves, lanterns overhead, and the village's children at the desks facing the board](../screenshots/schoolhouse.jpg)
+
 Each child gets a small room of their own with a green chalkboard, open to the sky, far from everyone else's. Nothing in it can get hurt and nobody gets hungry. The only blocks that break are letter tiles, and nothing a word puts in the room can be opened, slept in or taken. Step off the edge and you're back on the floor.
 
 Your things (what's on the pointer and in the crafting grid too), the slots other mods add to the inventory ([Map++](https://github.com/fatlard1993/map-plus-plus)'s map and compass), experience, game mode and potion effects are put aside on the way in and handed back on the way out, exactly as they were. Nothing from the classroom comes home except prizes.
