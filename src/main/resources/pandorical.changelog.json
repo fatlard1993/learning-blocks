@@ -5,6 +5,9 @@
 	],
 	"group": "Together",
 	"versions": {
+		"0.2.22": [
+			"A child killed in the classroom gets their things back on respawn whichever mods load first."
+		],
 		"0.2.20": [
 			"Names its worlds and biomes, so another mod says the world you are in by name.",
 			"Plushies and toys are named in Title Case like every other item, as Owl Plushie and Dress-Up Wig.",
