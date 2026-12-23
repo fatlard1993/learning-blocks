@@ -5,6 +5,9 @@
 	],
 	"group": "Together",
 	"versions": {
+		"0.2.23": [
+			"The word \"stir\" can be built: its file asked for a longer spin than the game allows, so it never loaded."
+		],
 		"0.2.22": [
 			"A child killed in the classroom gets their things back on respawn whichever mods load first."
 		],
