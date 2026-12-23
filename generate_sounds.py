@@ -19,7 +19,7 @@ under data/.../learning_captions/ listing each spoken word's start and end, shif
 cut, so the room can light the words up as they are heard.
 
 A speech engine will not say a bare sound, so each is cut out of something it will say: /k/
-from "kuh", up to where the "u" begins; /f/ from "fffffish"; short /a/ from the front of
+from "kuh", up to where the "u" begins; /f/ from the end of "leaf"; short /a/ from the front of
 "add", slowed to half as long again. Held vowels ("aaaapple") come out as the letter's name. Words are
 said on their own, which keeps their endings; the vowel cuts for sounding out come from "The word
 is hat.", where the letters are timed far enough apart to cut. The timestamps say exactly where
@@ -284,6 +284,16 @@ for _key, _take in {
 	"ou": {"text": "The word is cow.", "cut": ["span", 13, 15, 0.16]},
 	"a": {"text": "The word is add.", "cut": ["span", 12, 13], "stretch": 1.5, "fade": 0.06},
 	"i": {"text": "The word is hid.", "cut": ["span", 13, 14], "stretch": 2.0, "fade": 0.06},
+	"f": {"text": "The word is leaf.", "cut": ["span", 15, 16, 0.16]},
+	"ff": {"text": "The word is leaf.", "cut": ["span", 15, 16, 0.16]},
+	"ph": {"text": "The word is leaf.", "cut": ["span", 15, 16, 0.16]},
+	"sh": {"text": "The word is dish.", "cut": ["span", 14, 16, 0.16]},
+	"th": {"text": "The word is bath.", "cut": ["span", 14, 16, 0.08], "skip": 0.06},
+	"n": {"text": "The word is ran.", "cut": ["span", 14, 15, 0.1], "stretch": 1.5},
+	"kn": {"text": "The word is ran.", "cut": ["span", 14, 15, 0.1], "stretch": 1.5},
+	"t": {"text": "The word is sit.", "cut": ["span", 14, 15, 0.08]},
+	"w": {"text": "wuh", "cut": ["span", 0, 1, 0.05], "stretch": 1.5, "fade": 0.04},
+	"y": {"text": "yuh", "cut": ["span", 0, 1]},
 }.items():
 	PHONEMES[_key] = PHONEMES[_key] + [_take]
 
@@ -634,7 +644,7 @@ def base_clips():
 # What each clip was last cut from, so an unchanged clip is left alone. Anything that changes how a
 # clip is cut belongs in here, or a change to it would not reach the clips already made.
 MADE = CACHE / "made.json"
-PIPELINE = 2
+PIPELINE = 3
 
 
 def fingerprint(spec):
@@ -699,7 +709,7 @@ def window(spec, starts, ends, length):
 		return starts[0], starts[args[0]] + spec.get("tail", STOP_TAIL)
 	if kind == "span":
 		tail = args[2] if len(args) > 2 else 0.0
-		return starts[args[0]], min(length, ends[args[1] - 1] + tail)
+		return starts[args[0]] + spec.get("skip", 0.0), min(length, ends[args[1] - 1] + tail)
 	return starts[0], min(length, ends[-1] + TAIL)
 
 
@@ -726,9 +736,9 @@ def duration(path):
 	return float(out.stdout)
 
 
-def peak(path, a, b, slow):
+def peak(path, a, b, shaped):
 	out = subprocess.run(
-		["ffmpeg", "-hide_banner", "-ss", f"{a}", "-to", f"{b}", "-i", str(path), "-af", f"{slow}volumedetect", "-f", "null", "-"],
+		["ffmpeg", "-hide_banner", "-ss", f"{a}", "-to", f"{b}", "-i", str(path), "-af", f"{shaped},volumedetect", "-f", "null", "-"],
 		capture_output=True, text=True, check=True,
 	)
 	for line in out.stderr.splitlines():
@@ -759,14 +769,15 @@ def write(name, spec, result):
 		stretch = spec.get("stretch", 1.0)
 		slow = (f"rubberband=tempo={1 / stretch}:transients=smooth:window=long:formant=preserved:pitchq=quality,"
 			if stretch != 1.0 else "")
-		gain = -1.0 - peak(mp3.name, a, b, slow)
 		length = (b - a) * stretch
 		fade = spec.get("fade", FADE_OUT)
+		shaped = f"{slow}afade=t=in:d=0.005,afade=t=out:st={max(0.0, length - fade)}:d={fade}"
+		gain = -1.0 - peak(mp3.name, a, b, shaped)
 		ogg = SOUNDS / f"{name}.ogg"
 		ogg.parent.mkdir(parents=True, exist_ok=True)
 		subprocess.run(
 			["ffmpeg", "-v", "error", "-y", "-ss", f"{a}", "-to", f"{b}", "-i", mp3.name,
-			 "-af", f"{slow}afade=t=in:d=0.005,afade=t=out:st={max(0.0, length - fade)}:d={fade},volume={gain}dB",
+			 "-af", f"{shaped},volume={gain}dB",
 			 "-ac", "1", "-ar", "44100", "-c:a", "libvorbis", "-q:a", "5", str(ogg)],
 			check=True,
 		)
