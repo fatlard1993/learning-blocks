@@ -273,6 +273,8 @@ for _key, _take in {
 	"u": {"text": "Uh.", "cut": ["whole"]},
 	"l": {"text": "Llll.", "cut": ["whole"]},
 	"ll": {"text": "Llll.", "cut": ["whole"]},
+	"e_long": {"text": "The word is be.", "cut": ["span", 13, 14, 0.16]},
+	"o_long": {"text": "The word is go.", "cut": ["span", 13, 14, 0.16]},
 }.items():
 	PHONEMES[_key] = PHONEMES[_key] + [_take]
 
