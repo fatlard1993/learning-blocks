@@ -104,6 +104,8 @@ public final class EveryWord implements FabricClientGameTest {
 			session.onServer(server -> {
 				words.addAll(Words.all());
 				check(words.size() >= 40, "only " + words.size() + " words loaded");
+				List<String> skipped = skipped(Words.any());
+				check(skipped.isEmpty(), "shipped words the game would not load, for the reason in the log: " + skipped);
 				for (Word word : words) {
 					check(word.letters() != null, word.id() + " cannot be built from single letter tiles");
 					check(word.outcome().usable(), word.id() + "'s outcome names something missing, or something harmful");
@@ -371,6 +373,32 @@ public final class EveryWord implements FabricClientGameTest {
 				for (BlockPos pos : before) check(classroom.getBlockState(pos).isAir(), "a word's block outlived the visit at " + pos);
 			});
 		});
+	}
+
+	/** The shipped word files no word came of, but for those needing a mod that is not here. */
+	private static List<String> skipped(List<Word> words) {
+		Set<String> loaded = new java.util.HashSet<>();
+		for (Word word : words) loaded.add(word.id().toString());
+		String mod = justfatlard.learning_blocks.LearningBlocks.MOD_ID;
+		java.nio.file.Path folder = net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer(mod).orElseThrow()
+			.findPath("data/" + mod + "/learning_words").orElseThrow();
+		List<String> skipped = new ArrayList<>();
+		int files = 0;
+		try (var all = java.nio.file.Files.walk(folder)) {
+			for (java.nio.file.Path file : all.filter(path -> path.toString().endsWith(".json")).toList()) {
+				files++;
+				String name = folder.relativize(file).toString().replace(".json", "");
+				if (loaded.contains(mod + ":" + name)) continue;
+				var needs = com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(file)).getAsJsonObject().getAsJsonArray("requires");
+				boolean waiting = needs != null && needs.asList().stream()
+					.anyMatch(need -> !net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded(need.getAsString()));
+				if (!waiting) skipped.add(name);
+			}
+		} catch (java.io.IOException e) {
+			throw new java.io.UncheckedIOException(e);
+		}
+		check(files >= 40, "only " + files + " word files found in the mod");
+		return skipped;
 	}
 
 	/** What a room and child have about them, to compare before and after. */
