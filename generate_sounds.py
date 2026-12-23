@@ -20,7 +20,7 @@ cut, so the room can light the words up as they are heard.
 
 A speech engine will not say a bare sound, so each is cut out of something it will say: /k/
 from "kuh", up to where the "u" begins; /f/ from "fffffish"; short /a/ from the front of
-"apple", slowed to twice its length. Held vowels ("aaaapple") come out as the letter's name. Words are
+"add", slowed to half as long again. Held vowels ("aaaapple") come out as the letter's name. Words are
 said on their own, which keeps their endings; the vowel cuts for sounding out come from "The word
 is hat.", where the letters are timed far enough apart to cut. The timestamps say exactly where
 each cut falls.
@@ -275,6 +275,15 @@ for _key, _take in {
 	"ll": {"text": "Llll.", "cut": ["whole"]},
 	"e_long": {"text": "The word is be.", "cut": ["span", 13, 14, 0.16]},
 	"o_long": {"text": "The word is go.", "cut": ["span", 13, 14, 0.16]},
+	"ea": {"text": "The word is tea.", "cut": ["span", 13, 15, 0.16]},
+	"igh": {"text": "The word is my.", "cut": ["span", 13, 14, 0.16]},
+	"ir": {"text": "The word is stir.", "cut": ["span", 14, 16, 0.16]},
+	"oi": {"text": "The word is boy.", "cut": ["span", 13, 15, 0.16]},
+	"oo": {"text": "The word is zoo.", "cut": ["span", 13, 15, 0.16]},
+	"or": {"text": "The word is door.", "cut": ["span", 13, 16, 0.16]},
+	"ou": {"text": "The word is cow.", "cut": ["span", 13, 15, 0.16]},
+	"a": {"text": "The word is add.", "cut": ["span", 12, 13], "stretch": 1.5, "fade": 0.06},
+	"i": {"text": "The word is hid.", "cut": ["span", 13, 14], "stretch": 2.0, "fade": 0.06},
 }.items():
 	PHONEMES[_key] = PHONEMES[_key] + [_take]
 
@@ -752,11 +761,12 @@ def write(name, spec, result):
 			if stretch != 1.0 else "")
 		gain = -1.0 - peak(mp3.name, a, b, slow)
 		length = (b - a) * stretch
+		fade = spec.get("fade", FADE_OUT)
 		ogg = SOUNDS / f"{name}.ogg"
 		ogg.parent.mkdir(parents=True, exist_ok=True)
 		subprocess.run(
 			["ffmpeg", "-v", "error", "-y", "-ss", f"{a}", "-to", f"{b}", "-i", mp3.name,
-			 "-af", f"{slow}afade=t=in:d=0.005,afade=t=out:st={max(0.0, length - FADE_OUT)}:d={FADE_OUT},volume={gain}dB",
+			 "-af", f"{slow}afade=t=in:d=0.005,afade=t=out:st={max(0.0, length - fade)}:d={fade},volume={gain}dB",
 			 "-ac", "1", "-ar", "44100", "-c:a", "libvorbis", "-q:a", "5", str(ogg)],
 			check=True,
 		)
