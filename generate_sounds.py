@@ -48,6 +48,7 @@ Key from $ELEVENLABS_API_KEY or ~/.config/elevenlabs/key. Needs ffmpeg.
 Usage: python3 generate_sounds.py [--force <prefix>]... [--takes|--next <key>] [--take <key> <n>] [--blends]
 """
 
+import array
 import base64
 import hashlib
 import json
@@ -622,7 +623,7 @@ def base_clips():
 # What each clip was last cut from, so an unchanged clip is left alone. Anything that changes how a
 # clip is cut belongs in here, or a change to it would not reach the clips already made.
 MADE = CACHE / "made.json"
-PIPELINE = 1
+PIPELINE = 2
 
 
 def fingerprint(spec):
@@ -714,15 +715,27 @@ def duration(path):
 	return float(out.stdout)
 
 
-def peak(path, a, b):
+def peak(path, a, b, slow):
 	out = subprocess.run(
-		["ffmpeg", "-hide_banner", "-ss", f"{a}", "-to", f"{b}", "-i", str(path), "-af", "volumedetect", "-f", "null", "-"],
+		["ffmpeg", "-hide_banner", "-ss", f"{a}", "-to", f"{b}", "-i", str(path), "-af", f"{slow}volumedetect", "-f", "null", "-"],
 		capture_output=True, text=True, check=True,
 	)
 	for line in out.stderr.splitlines():
 		if "max_volume" in line:
 			return float(line.split(":")[1].split()[0])
 	return 0.0
+
+
+# Rubberband's smoothing=on, on clips this short, throws spikes a hundred times past full scale, heard as crackle.
+LOUDEST = 1.5
+
+
+def refuse_spikes(name, ogg):
+	raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ogg), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+	loudest = max(map(abs, array.array("f", raw)), default=0.0)
+	if loudest > LOUDEST:
+		ogg.unlink()
+		sys.exit(f"{name} came out with a spike {loudest:.0f} times full scale; nothing was kept")
 
 
 def write(name, spec, result):
@@ -732,10 +745,10 @@ def write(name, spec, result):
 		mp3.write(base64.b64decode(result["audio_base64"]))
 		mp3.flush()
 		a, b = window(spec, starts, ends, duration(mp3.name))
-		gain = -1.0 - peak(mp3.name, a, b)
 		stretch = spec.get("stretch", 1.0)
-		slow = (f"rubberband=tempo={1 / stretch}:transients=smooth:window=long:smoothing=on:formant=preserved:pitchq=quality,"
+		slow = (f"rubberband=tempo={1 / stretch}:transients=smooth:window=long:formant=preserved:pitchq=quality,"
 			if stretch != 1.0 else "")
+		gain = -1.0 - peak(mp3.name, a, b, slow)
 		length = (b - a) * stretch
 		ogg = SOUNDS / f"{name}.ogg"
 		ogg.parent.mkdir(parents=True, exist_ok=True)
@@ -745,6 +758,7 @@ def write(name, spec, result):
 			 "-ac", "1", "-ar", "44100", "-c:a", "libvorbis", "-q:a", "5", str(ogg)],
 			check=True,
 		)
+	refuse_spikes(name, ogg)
 
 	if "caption" in spec:
 		words = [] if spec["caption"] is None else [{"text": spec["caption"], "start": 0.0, "end": round(length, 3)}]
