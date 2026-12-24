@@ -5,6 +5,12 @@
 	],
 	"group": "Together",
 	"versions": {
+		"0.2.24": [
+			"Vowels sounded out in a word no longer crackle: slowing them down threw spikes a hundred times past full scale into every one.",
+			"The letters o and e say their sounds clearly: short e no longer sounds like ee, and o is no longer clipped to a click.",
+			"Nine more letter tiles say their sounds clearly: a and i say their own vowels, and or, igh, oo, ou, ir, ea and oi are no longer cut short.",
+			"The letters f, sh, th, n, t, w and y are as loud as the rest, and th says its own sound rather than the vowel after it."
+		],
 		"0.2.23": [
 			"The word \"stir\" can be built: its file asked for a longer spin than the game allows, so it never loaded."
 		],
