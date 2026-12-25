@@ -22,6 +22,7 @@ import justfatlard.learning_blocks.editor.Admins;
 import justfatlard.learning_blocks.puzzle.Room;
 import justfatlard.learning_blocks.puzzle.Rooms;
 import justfatlard.learning_blocks.reward.Progress;
+import justfatlard.pandorical.ConfigFiles;
 import justfatlard.pandorical.api.PandoricalApi;
 import justfatlard.pandorical.api.RealmApi;
 import justfatlard.pandorical.api.VisitApi;
@@ -183,8 +184,7 @@ public final class Schedules {
 		for (Map.Entry<String, JsonElement> kept : skipped.entrySet()) if (!players.has(kept.getKey())) players.add(kept.getKey(), kept.getValue());
 		root.add("players", players);
 		try {
-			Files.createDirectories(file().getParent());
-			Files.writeString(file(), new GsonBuilder().setPrettyPrinting().create().toJson(root) + "\n");
+			ConfigFiles.write(file(), new GsonBuilder().setPrettyPrinting().create().toJson(root) + "\n");
 		} catch (IOException e) {
 			LearningBlocks.LOGGER.error("[{}] Could not write {}", LearningBlocks.MOD_ID, file(), e);
 		}

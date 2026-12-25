@@ -1,5 +1,8 @@
 package justfatlard.learning_blocks.gametest;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.DayOfWeek;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -50,6 +53,25 @@ public final class DailySchedule implements FabricClientGameTest {
 		}
 	}
 
+	/**
+	 * A second name for the file as it was keeps what it held: the save was written beside it and put
+	 * in its place, where writing into it empties it first and a full disk then leaves it empty.
+	 */
+	private static void savedWhole(Path file, Runnable save) {
+		Path before = file.resolveSibling("before.json");
+		try {
+			Files.deleteIfExists(before);
+			Files.createLink(before, file);
+			String held = Files.readString(before);
+			save.run();
+			check(!Files.readString(file).equals(held), "nothing was saved, so nothing here is tested");
+			check(Files.readString(before).equals(held), "the schedules were saved by writing into the only copy of them");
+			Files.delete(before);
+		} catch (IOException e) {
+			throw new AssertionError(e);
+		}
+	}
+
 	private static void run(Smoke.Session session, LocalDate[] today) {
 		UUID[] id = new UUID[1];
 		String[] name = new String[1];
@@ -57,7 +79,8 @@ public final class DailySchedule implements FabricClientGameTest {
 			ServerPlayer player = session.player();
 			id[0] = player.getUUID();
 			name[0] = player.getGameProfile().name();
-			Schedules.set(id[0], name[0], 2);
+			Schedules.set(id[0], name[0], 1);
+			savedWhole(Schedules.file(), () -> Schedules.set(id[0], name[0], 2));
 			// The file, read again as a restart would: the same schedule.
 			Schedules.load();
 			check(Schedules.of(id[0]) != null && Schedules.of(id[0]).lessons() == 2 && Schedules.of(id[0]).enabled(), "the schedule did not survive a reload");
