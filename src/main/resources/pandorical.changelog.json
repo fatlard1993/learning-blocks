@@ -5,6 +5,9 @@
 	],
 	"group": "Together",
 	"versions": {
+		"0.2.25": [
+			"Daily lesson schedules survive a full disk or a crash while they are being saved, which left the file empty."
+		],
 		"0.2.24": [
 			"Vowels sounded out in a word no longer crackle: slowing them down threw spikes a hundred times past full scale into every one.",
 			"The letters o and e say their sounds clearly: short e no longer sounds like ee, and o is no longer clipped to a click.",
