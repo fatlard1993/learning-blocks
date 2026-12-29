@@ -49,7 +49,7 @@ public final class LearnCommand {
 			.then(Commands.literal("try")
 				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.executes(context -> withPlayer(context, viewer -> justfatlard.learning_blocks.review.SamplerScreen.open(viewer) ? null
-					: "The sampler screen needs Pandorical on your game; /learn try <kind> [word] works without it"))
+					: "The sampler screen cannot open on your game; /learn try <kind> [word] works without it"))
 				.then(Commands.argument("kind", net.minecraft.commands.arguments.StringArgument.word())
 					.suggests(SuggestionProviders.serverOnly((server, context, builder) -> SuggestionContext.suggest(
 						java.util.stream.Stream.concat(justfatlard.learning_blocks.puzzle.Sampler.kindNames().stream(),
