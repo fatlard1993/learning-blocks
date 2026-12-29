@@ -1,0 +1,89 @@
+#!/bin/bash
+# Retakes the docs' pictures: take [group...], every group by default (the names in `tests` below).
+#
+# Each group is a real client in a world of its own, drawn on a virtual screen, in a copy of this checkout and
+# Pandorical's, so nothing here is built or changed but the pictures. Its learners and their progress are made up. It
+# needs what the mod's own build does (Java 25, and Pandorical, PvP Dimensions and Village Builder beside this checkout,
+# the last two built), xvfb-run, jq, and the suite's mc-suite-lock and mc-shots. One group at a time, some ten to thirty
+# minutes each.
+set -euo pipefail
+
+here=$(dirname "$(readlink -f "$0")")
+repo=$(readlink -f "$here/../..")
+suite=$(dirname "$repo")
+work=${SHOTS_WORK:-$(mktemp -d)}
+[ -n "${SHOTS_WORK:-}" ] || trap 'command rm -rf "$work"' EXIT
+
+# The game tests that take each group's pictures
+declare -A tests=(
+	[classroom]=Showcase
+	[schoolhouse]=SchoolhouseShowcase
+	[site]=SitePictures
+)
+
+# What each test leaves in its run folder that the docs show, as <folder>/<picture>[=<its name there>][@<crop, left,top,right,bottom>]
+declare -A pictures=(
+	[classroom]="screenshots/classroom@360,100,1560,980"
+	[schoolhouse]="screenshots/schoolhouse"
+	[site]="site/pictures/cat=cat-ask-02
+		site/pictures/letters=letter-ask-04
+		site/pictures/count=count-above-12@300,180,1620,920
+		site/pictures/logic=pattern-above-10@300,180,1620,920
+		site/pictures/toybox=toybox@460,30,1460,1050
+		site/pictures/menu=menu@480,240,1440,780
+		site/pictures/progress=progress@310,10,1610,1070
+		site/pictures/prizes=prizes@310,105,1610,975
+		site/pictures/together=together-above-01@150,80,1770,1080"
+)
+
+groups=("$@")
+((${#groups[@]})) || groups=(classroom schoolhouse site)
+
+# A checkout's files as they stand, committed or not, without what it has built
+copy() {
+	mkdir -p "$2"
+	(cd "$1" && git ls-files -z --cached --others --exclude-standard | xargs -0 sh -c 'for f; do [ -e "$f" ] && printf "%s\0" "$f"; done' _ |
+		tar --null -T - -c) | tar -C "$2" -x
+}
+
+take() {
+	copy "$repo" "$work/learning-blocks"
+	copy "$suite/pandorical" "$work/pandorical"
+	ln -sfn "$suite/pvp-dimensions" "$work/pvp-dimensions"
+	ln -sfn "$suite/village-builder" "$work/village-builder"
+
+	local manifest=$work/learning-blocks/src/gametest/resources/fabric.mod.json
+	jq --arg test "justfatlard.learning_blocks.gametest.${tests[$1]}" '.entrypoints["fabric-client-gametest"] = [$test]' \
+		"$manifest" > "$manifest.next" && mv "$manifest.next" "$manifest"
+
+	(cd "$work/learning-blocks" && mc-suite-lock nice xvfb-run -a -s "-screen 0 2048x1152x24" \
+		./gradlew runClientGameTest -Ppictures -Ptest.level=full -Ptest.heap=2g --no-daemon --console=plain) > "$work/$1.log" 2>&1
+}
+
+keep() {
+	local spec name shot crop
+	for spec in ${pictures[$1]}; do
+		crop=${spec#"${spec%@*}"}
+		name=${spec%@*}
+		shot=${name#*=}
+		name=${name%%=*}
+		cp "$work/learning-blocks/build/run/clientGameTest/screenshots/${shot##*/}.png" "$repo/$name.png"
+		(cd "$repo" && mc-shots "$name.png" ${crop:+--crop "${crop#@}"})
+	done
+}
+
+for group in "${groups[@]}"; do
+	[ -n "${tests[$group]:-}" ] || { echo "no group $group: ${!tests[*]}" >&2; exit 2; }
+done
+
+failed=0
+for group in "${groups[@]}"; do
+	if take "$group"; then
+		keep "$group"
+	else
+		echo "$group failed:" >&2
+		grep -E 'AssertionError|error:|Exception|FAILED' "$work/$group.log" | head -20 >&2 || true
+		failed=1
+	fi
+done
+exit $failed

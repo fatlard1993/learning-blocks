@@ -85,6 +85,7 @@
       "justfatlard.learning_blocks.gametest.ShippedDefaults",
       "justfatlard.learning_blocks.gametest.RoomShots",
       "justfatlard.learning_blocks.gametest.ManyReaders",
+      "justfatlard.learning_blocks.gametest.SitePictures",
       "justfatlard.learning_blocks.gametest.Showcase"
     ]
   },
