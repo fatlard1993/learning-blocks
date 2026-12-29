@@ -25,7 +25,7 @@ Operators only (`/learn teach` also for names in `teachers`):
 | Command | Does |
 |---------|------|
 | `/learn teach <child>` | Join a child's classroom as a teacher |
-| `/learn send <player> [lessons]` | Send a player to the classroom, optionally locked in for that many lessons. Operators are never kept in |
+| `/learn send <player> [lessons]` | Send a player to the classroom, optionally locked in for that many lessons. Operators are kept in only by a schedule of their own |
 | `/learn lessons <player>`, `/learn release <player>` | How many lessons are left; clear them |
 | `/learn home <player>` | Send a child home now, past lessons, schedule and lock. Clears that visit's lessons but not the daily schedule |
 | `/learn daily <player> [n\|off]` | Show or set a daily schedule |
@@ -39,11 +39,11 @@ Operators only (`/learn teach` also for names in `teachers`):
 | `/learn words all`, `/learn words <player>`, `/learn phrases` | Every word, someone else's words, every recorded phrase |
 | `/learn give <player> <thing>` | Give a child another copy of a plushie or toy they have already earned |
 | `/learn try [kind] [word]` | Play any kind of Reading round now as practice; nothing counts. Kinds: letters, case, early, first, last, middle, whole, chunk, readit, scene, phrase, tricky, plural, teamup (or together), fixit, bob, whatswrong, prep, sentence. With no kind, a screen of buttons |
-| `/learn try numbers [kind [target]]`, `/learn try logic [kind [target]]` | The same for Numbers (find, look, name, count, make, beds, toybox, scene, bob, fix, team, pens, towers, order, next, picture, more) and Logic (sort, same, next, mistake, copy, notes, odd, missing, story, size, morning, bobsort, bobbig, bobleft, bobfix) |
+| `/learn try numbers [kind [target]]`, `/learn try logic [kind [target]]` | The same for Numbers (find, look, name, count, make, beds, toybox, scene, bob, fix, team, pens, towers, order, next, picture, more, add, take) and Logic (sort, same, next, mistake, copy, notes, odd, missing, story, size, morning, bobsort, bobbig, bobleft, bobfix) |
 | `/learn prizes` | The prize editor; `/learn prizes done` and `cancel` finish editing a list's items |
 | `/learn reload` | Read `prizes.json` again |
 | `/learn plots prune <days>` | Give back the classroom plots of players not seen in that many days |
 
 `/learn lessons`, `send` and `progress` say so when the player named is offline.
 
-A reader's progress screen shows their stage, everything they have met as not tried, learning, shaky or solid, the sounds they mix up most, and time and rounds this week. Two readers paired, by `/learn pair` or for their daily lessons, share a room: whoever arrives second goes into the first one's room.
+A reader's progress screen shows their stage, letters, sounds, words and sentences as not tried, learning, shaky or solid, where they are in Numbers and Logic, the sounds they mix up most, and time and rounds this week. Two readers paired, by `/learn pair` or for their daily lessons, share a room: whoever arrives second goes into the first one's room.

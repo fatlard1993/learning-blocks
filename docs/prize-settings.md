@@ -1,6 +1,6 @@
 # Prize settings
 
-What pays is set in `config/learning-blocks/prizes.json`, written with a comment over every setting the first time the server starts, or in game with `/learn prizes`. Each event can give points, prizes, or both, and can be switched off. Events count in every subject:
+What pays is set in `config/learning-blocks/prizes.json`, written with comments explaining the settings the first time the server starts, or in game with `/learn prizes`. Each event can give points, prizes, or both, and can be switched off. Events count in every subject:
 
 | Event | When | Default |
 |-------|------|---------|
@@ -8,7 +8,7 @@ What pays is set in `config/learning-blocks/prizes.json`, written with a comment
 | `solved` | Any right answer; `first_try_only` (on) limits it to ones with nothing wrong tried first | Off |
 | `streak` | Every `length` right in a row; a wrong answer starts over | On: every 3, 10 experience |
 | `stage_complete` | A Reading band, the letters level, or a Numbers or Logic stage finished; once each | On: an emerald |
-| `milestone` | Totals of things learned in every subject | On: 3 emeralds at 10, a diamond at 25, 5 diamonds at 100 |
+| `milestone` | Totals of words read and Numbers and Logic things got right, together | On: 3 emeralds at 10, a diamond at 25, 5 diamonds at 100 |
 | `toy_mastered` | Every word that brings a plushie or toy mastered: the toy itself, once | On, no extra prizes |
 | `daily_visit` | The first visit of each real day | Off: an apple |
 

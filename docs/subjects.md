@@ -1,6 +1,6 @@
 # Subjects
 
-Reading, Numbers and Logic share one classroom, one voice, one Toybox, one prize system and one daily schedule; each keeps its own progress. A child's rounds take turns among their subjects, and the board's top edge shows whose turn it is: blue for reading, green for numbers, purple for logic. All three are on by default; how they mix is a server setting, and an operator sets one child's subjects with `/learn subjects`.
+Reading, Numbers and Logic share one classroom, one voice, one Toybox, one prize system and one daily schedule; each keeps its own progress. A child's rounds take turns among their subjects, and with more than one subject on, the board's top edge shows whose turn it is: blue for reading, green for numbers, purple for logic. All three are on by default; how they mix is a server setting, and an operator sets one child's subjects with `/learn subjects`.
 
 ### Reading
 
@@ -16,9 +16,9 @@ Reading, Numbers and Logic share one classroom, one voice, one Toybox, one prize
 
 ### Numbers
 
-Counting to 20, adding and taking away within 10, and number sense, in five stages of two bands each. Number tiles are wooden blocks with a numeral (0 to 20) and the same amount in dots.
+Numbers to 20, counting to 15, adding and taking away within 10, and number sense, in five stages of two bands each. Number tiles are wooden blocks with a numeral (0 to 20) and the same amount in dots.
 
-- **N0, numbers 0 to 10**: "Which block says... five?", quick looks (a die's face or a ten-frame flashed for two seconds), and number words read in letter tiles.
+- **N0, numbers 0 to 10**: "Which block says... five?", quick looks (a die's face or a ten-frame flashed for two seconds), and two number words, six and ten, built in letter tiles once they have been read.
 - **N1, counting to 10 with real things**: "How many pigs?", "Make five!" (exactly that many come out of the button), "Every kitten needs a bed!", and Bob with number cards.
 - **N2, comparing and order**: which pen has more, fewer or the same, which tower is taller, a number line to put in order, what comes before or after.
 - **N3, numbers to 20**: "Which block says... fourteen?" (11 to 15, then 16 to 20), and counting past ten.
@@ -29,7 +29,7 @@ Counting to 20, adding and taking away within 10, and number sense, in five stag
 Thinking skills in four stages of two bands each.
 
 - **L0, matching and sorting**: animals into pens by kind, colour or size; same or different.
-- **L1, patterns**: what comes next (AB, AAB, ABC, growing), find the mistake, copy it, and note-block tunes. A wrong guess at what comes next has the row said through again, each one sparkling as it is named, before it is asked again.
+- **L1, patterns**: what comes next (AB, AAB, ABB, ABC, growing), find the mistake, copy it, and note-block tunes. A wrong guess at what comes next has the row said through again, each one sparkling as it is named, before it is asked again.
 - **L2, odd one out and what's missing**: "Which one doesn't belong?", and "What's missing?" after a blink of darkness.
 - **L3, sequencing**: first, next, last (a seed, a sprout, a flower), little to big, and a muddled morning to put in order.
 - **Bob** throughout: "put all the pigs in the pen", "put the cat left of the box".

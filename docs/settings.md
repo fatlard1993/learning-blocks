@@ -1,6 +1,6 @@
 # Settings
 
-In `config/learning-blocks/prizes.json`, and on the prize editor's General tab. Under `puzzles`:
+In `config/learning-blocks/prizes.json`, and on the prize editor's General tab, apart from `max_readers` and `teachers`, which are set in the file. Under `puzzles`:
 
 | Setting | Default | What it does |
 |---------|---------|--------------|
@@ -9,7 +9,7 @@ In `config/learning-blocks/prizes.json`, and on the prize editor's General tab. 
 | `mastery_clean` | 3 | Clean answers on different days to master something (1 to 10) |
 | `letter_word_every` | 3 | One letters round in this many is a little word; 0 for none |
 | `read_it`, `read_it_every` | on, 5 | Read-it rounds, from stage 2 |
-| `review_share` | 30 | Out of 100, how often a round is something due for another look (0 to 90) |
+| `review_share` | 30 | Out of 100, how often a Reading round is something due for another look (0 to 90) |
 | `first_sound`, `last_sound`, `middle_vowel`, `whole_word` | on | The kinds of word round |
 | `team_up`, `team_up_every` | on, 3 | Team-ups when children read together |
 | `tell_bob`, `tell_bob_every` | on, 5 | Bob's rounds, from stage 5 |

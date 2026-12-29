@@ -36,9 +36,9 @@ On the board is a word with a gap, like `_ a t`, and a picture of the word it wa
 
 ### Pandorical
 
-Learning Blocks goes on the server, and **[Pandorical](https://github.com/fatlard1993/pandorical) is required there and on every player's client**, along with [Fabric API](https://modrinth.com/mod/fabric-api): the letter tiles, plushies, toys and props are new blocks and items, and a client without Pandorical has no entry for them. Pandorical also brings the pictures, captions, screens and recorded voice from the server, so players need nothing else. The Minecraft, Fabric Loader and Java versions are the ones in `gradle.properties`.
+Learning Blocks goes on the server, and **[Pandorical](https://github.com/fatlard1993/pandorical) is required there and on every player's client**, along with [Fabric API](https://modrinth.com/mod/fabric-api): the letter tiles, plushies, toys and props are new blocks and items, and a client without Pandorical has no entry for them. Pandorical also brings the pictures, captions, screens and recorded voice from the server, so players need nothing else. The Minecraft and Fabric Loader versions are the ones in `gradle.properties`, and it needs Java 25 or later.
 
-Optional mods add words where installed (Let's Cook, Better Ladders, Cloud Kingdoms, Minecart Mania, Village Mail, Poopsmith, Pinata), and with Chest Utils each reader's prize cubby is painted their colour.
+Some mods add to the words where installed: Let's Cook and Poopsmith each bring a word of their own, and Better Ladders, Cloud Kingdoms, Minecart Mania, Village Mail and Pinata change what a word brings. With Chest Utils each reader's prize cubby is painted their colour.
 
 ### Offline-mode servers
 

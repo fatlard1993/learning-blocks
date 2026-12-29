@@ -6,7 +6,7 @@
 
 Each child gets a small room of their own with a green chalkboard, open to the sky, far from everyone else's. Nothing in it can get hurt and nobody gets hungry. The only blocks that break are letter tiles, and nothing a word puts in the room can be opened, slept in or taken. Step off the edge and you're back on the floor.
 
-Your things (what's on the pointer and in the crafting grid too), the slots other mods add to the inventory ([Map++](https://github.com/fatlard1993/map-plus-plus)'s map and compass), experience, game mode and potion effects are put aside on the way in and handed back on the way out, exactly as they were. Nothing from the classroom comes home except prizes.
+Your things (what's on the pointer and in the crafting grid too), health and hunger, the slots other mods add to the inventory ([Map++](https://github.com/fatlard1993/map-plus-plus)'s map and compass), experience, game mode and potion effects are put aside on the way in and handed back on the way out, exactly as they were. Nothing from the classroom comes home except prizes.
 
 To go home, walk into the portal behind you, or press **Go home** on the action menu (`/learn leave`). While a child still has lessons to do, the portal is dark with the number left over it; when the last is done it lights up. `/tp` and other mods' teleports won't take anybody into the classroom. Out of it, a child free to go is asked whether to leave the classroom and go there; one still kept for lessons stays, and the teleport is refused.
 
@@ -16,10 +16,10 @@ Nobody gets stuck. A child free to go who has tried to leave three times in thir
 
 On the board is a word with a gap, like `_ a t`, and a picture of the word it wants (click it to hear the word again). On the floor are a few letter tiles.
 
-- **Break a tile** (hold left-click) and walk over it to pick it up.
+- **Break a tile** (hold left-click) and it goes straight into your hand. A tile you were already holding flies back to its place.
 - **Place it in the gap**: right-click the underscore with the tile in your hand. A tile set down anywhere else flies back to its place.
 - **Press the button** and the room sounds out each letter, lighting its tile, says the word, and then the word happens: a cat hops out, a hat flies onto your head, the sky turns to night.
 
 Every tile says its sound when touched. The other tiles make real words too, and they happen as well, only sillier: build hat when the room asked for cat and a hat bonks you on the head. Wrong answers never hurt and never last. Everything a word brings stays in the classroom.
 
-Everything the room says is spoken, with big captions that light up each word as it is said. Nothing goes to chat.
+Everything the room says is spoken, with big captions that light up each word as it is said. Nothing the room says goes to chat; asking to join someone, and notices about daily lessons, do.
