@@ -28,7 +28,8 @@ import net.minecraft.world.level.GameType;
 /**
  * Editing a prize list by holding it: the operator's own pack is put aside and comes back exactly,
  * even across a disconnect in the middle, and what they held - a named, enchanted sword among it -
- * is the list, components and all.
+ * is the list, components and all. Whatever they picked up meanwhile comes back too, on Done and on
+ * Cancel, and the prizes laid out for them do not.
  *
  * <p>Its own world rather than the shared harness's, because it has to leave and come back: the
  * world is closed with the session open and reopened from its save.
@@ -100,12 +101,23 @@ public final class ItemEditing implements FabricClientGameTest {
 					// what the pack is.
 					ItemStack now = inventory.getItem(slot);
 					ItemStack was = before.get(slot);
+					if (was.isEmpty() && (now.is(Items.GOLDEN_SWORD) || now.is(Items.APPLE))) continue;
 					check(now.getItem() == was.getItem() && now.getCount() == was.getCount()
 							&& now.getComponentsPatch().equals(was.getComponentsPatch()),
 						"slot " + slot + " came back as " + inventory.getItem(slot) + " " + inventory.getItem(slot).getComponentsPatch()
 							+ ", not " + before.get(slot) + " " + before.get(slot).getComponentsPatch());
 				}
 				check(!PrizeSessions.editing(player), "the session never ended");
+				check(inventory.countItem(Items.GOLDEN_SWORD) == 1 && inventory.countItem(Items.APPLE) == 5, "what they picked up while editing did not come back on Done");
+
+				// Who is an operator is the server's to remember, and a world of one's own does not.
+				Ops.op(server, player);
+				String refused = PrizeSessions.start(player, "events.new_word.prizes", "EVENTS");
+				check(refused == null, "the second session would not start: " + refused);
+				inventory.setItem(20, new ItemStack(Items.EMERALD, 12));
+				check(PrizeSessions.cancel(player) == null, "cancel refused");
+				check(inventory.countItem(Items.EMERALD) == 12, "what they picked up while editing did not come back on Cancel");
+				check(inventory.countItem(Items.APPLE) == 5, "Cancel gave them the prizes laid out as well: " + inventory.countItem(Items.APPLE) + " apples");
 
 				List<ItemStack> items = new ArrayList<>();
 				for (Prize prize : PrizeConfig.get().newWord.prizes()) if (prize instanceof Prize.Items it) items.add(it.stack());
@@ -119,6 +131,7 @@ public final class ItemEditing implements FabricClientGameTest {
 			context.waitTicks(10);
 		}
 		context.waitTicks(10);
+		System.out.println("[learning-blocks test] PASSED ItemEditing");
 	}
 
 	private static void check(boolean ok, String what) {

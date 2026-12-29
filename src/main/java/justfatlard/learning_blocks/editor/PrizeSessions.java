@@ -46,11 +46,13 @@ import org.jspecify.annotations.Nullable;
 public final class PrizeSessions {
 	private PrizeSessions() {}
 
-	public record Editing(String prizes, String tab, List<Visit.Slot> stash) {
+	public record Editing(String prizes, String tab, List<Visit.Slot> stash, List<ItemStack> laid) {
 		static final Codec<Editing> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 			Codec.STRING.fieldOf("prizes").forGetter(Editing::prizes),
 			Codec.STRING.optionalFieldOf("tab", "EVENTS").forGetter(Editing::tab),
-			Visit.Slot.CODEC.listOf().fieldOf("stash").forGetter(Editing::stash)
+			Visit.Slot.CODEC.listOf().fieldOf("stash").forGetter(Editing::stash),
+			// What was laid out for them, which is the list's and not theirs. Absent on a session from before it was kept.
+			ItemStack.CODEC.listOf().optionalFieldOf("laid", List.of()).forGetter(Editing::laid)
 		).apply(instance, Editing::new));
 	}
 
@@ -85,12 +87,13 @@ public final class PrizeSessions {
 		// Anything held on the cursor or in a crafting grid back in the pack first, so it is kept with it.
 		player.closeContainer();
 		// Written before anything is taken, as the classroom's visit is.
-		player.setAttached(ATTACHMENT, new Editing(prizes, tab, Visit.pack(player)));
+		List<ItemStack> prizeItems = items(list, server);
+		player.setAttached(ATTACHMENT, new Editing(prizes, tab, Visit.pack(player), prizeItems.stream().map(ItemStack::copy).toList()));
 		player.getInventory().clearContent();
 		Visit.clearHands(player);
 		List<Visit.Slot> laid = new ArrayList<>();
 		int slot = 0;
-		for (ItemStack stack : items(list, server)) laid.add(new Visit.Slot(slot++, stack));
+		for (ItemStack stack : prizeItems) laid.add(new Visit.Slot(slot++, stack));
 		Visit.lay(player, laid);
 		player.containerMenu.broadcastChanges();
 
@@ -101,7 +104,7 @@ public final class PrizeSessions {
 		}
 		player.sendSystemMessage(line("Editing the prizes for " + PrizeEditor.describe(prizes)
 			+ ". Hold every item that should be given, from the creative menu or from chests; where it sits"
-			+ " doesn't matter. Names and enchantments are kept. ")
+			+ " doesn't matter. Names and enchantments are kept, and whatever you picked up is yours again at the end. ")
 			.append(button("Done", "/learn prizes done")).append(" ").append(button("Cancel", "/learn prizes cancel")));
 		return null;
 	}
@@ -139,11 +142,35 @@ public final class PrizeSessions {
 
 	private static void restore(ServerPlayer player, Editing editing) {
 		player.closeContainer();
+		List<Visit.Slot> theirs = pickedUp(Visit.pack(player), editing.laid());
 		player.getInventory().clearContent();
 		Visit.clearHands(player);
 		Visit.lay(player, editing.stash());
+		Visit.lay(player, theirs);
 		player.containerMenu.broadcastChanges();
 		player.removeAttached(ATTACHMENT);
+	}
+
+	/**
+	 * What of this pack was not laid out for them: got from a chest it is gone from there, so it goes
+	 * back to them on top of being the list. From the creative menu it is only a copy too many.
+	 */
+	private static List<Visit.Slot> pickedUp(List<Visit.Slot> held, List<ItemStack> laid) {
+		List<ItemStack> prizes = new ArrayList<>();
+		for (ItemStack stack : laid) prizes.add(stack.copy());
+		List<Visit.Slot> theirs = new ArrayList<>();
+		for (Visit.Slot slot : held) {
+			ItemStack left = slot.stack().copy();
+			for (ItemStack prize : prizes) {
+				if (!ItemStack.isSameItemSameComponents(prize, left)) continue;
+				int listed = Math.min(prize.getCount(), left.getCount());
+				prize.shrink(listed);
+				left.shrink(listed);
+				if (left.isEmpty()) break;
+			}
+			if (!left.isEmpty()) theirs.add(new Visit.Slot(slot.slot(), left));
+		}
+		return theirs;
 	}
 
 	public static void loggedIn(ServerPlayer player) {
