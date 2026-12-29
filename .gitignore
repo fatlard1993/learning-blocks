@@ -8,3 +8,7 @@ out/
 !gradle/wrapper/gradle-wrapper.jar
 .sound-cache/
 .rounds/
+
+# The docs site, built
+site/build/
+site/node_modules/
