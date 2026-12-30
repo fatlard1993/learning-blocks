@@ -85,7 +85,7 @@ public final class Sky {
 			clouds.clear();
 		});
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
-			if (entity.entityTags().contains(CLOUD) && clouds.stream().noneMatch(one -> one.display() == entity)) entity.discard();
+			if (entity.entityTags().contains(CLOUD) && clouds.stream().noneMatch(one -> one.display() == entity)) justfatlard.learning_blocks.Strays.add(entity);
 		});
 	}
 

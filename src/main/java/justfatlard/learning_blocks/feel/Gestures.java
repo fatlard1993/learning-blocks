@@ -81,7 +81,7 @@ public final class Gestures {
 			}
 		});
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
-			if (entity.entityTags().contains(PROP) && !props.contains(entity.getUUID())) entity.discard();
+			if (entity.entityTags().contains(PROP) && !props.contains(entity.getUUID())) justfatlard.learning_blocks.Strays.add(entity);
 		});
 	}
 

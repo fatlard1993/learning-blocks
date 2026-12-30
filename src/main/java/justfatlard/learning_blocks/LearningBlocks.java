@@ -180,6 +180,7 @@ public class LearningBlocks implements ModInitializer {
 			output.insertAfter(Items.COPPER_GOLEM_STATUE.waxed().oxidized(), figures);
 		});
 		justfatlard.learning_blocks.play.Play.register();
+		Strays.register();
 		justfatlard.learning_blocks.classroom.Sky.register();
 		justfatlard.learning_blocks.feel.Feelings.register();
 		justfatlard.learning_blocks.feel.Gestures.register();
