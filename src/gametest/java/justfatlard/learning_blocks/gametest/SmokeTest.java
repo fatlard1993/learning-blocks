@@ -1,12 +1,24 @@
 package justfatlard.learning_blocks.gametest;
 
-import justfatlard.pandorical.gametest.Smoke;
+import java.util.ArrayList;
+import java.util.List;
+import justfatlard.learning_blocks.LearningBlocks;
 import justfatlard.learning_blocks.classroom.Places;
+import justfatlard.learning_blocks.plush.Plush;
+import justfatlard.learning_blocks.plush.Plushies;
 import justfatlard.learning_blocks.puzzle.Puzzle;
 import justfatlard.learning_blocks.puzzle.Words;
+import justfatlard.learning_blocks.toy.Toy;
+import justfatlard.learning_blocks.toy.Toys;
+import justfatlard.pandorical.gametest.CreativePlacing;
+import justfatlard.pandorical.gametest.Smoke;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 
 /**
  * This mod loads, its mixins bind, a world comes up with it installed, and the two things that only
@@ -18,39 +30,50 @@ import net.minecraft.util.RandomSource;
  * game has, since a composed sound naming a missing one plays nothing.
  */
 public final class SmokeTest implements FabricClientGameTest {
+	private static final List<String> PROPS = List.of("bin", "tub", "box", "jar", "fan", "mop", "corn", "mug", "desk", "fork");
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		Smoke.run(context, "learning-blocks-justfatlard", session -> session.onServer(server -> {
-			if (server.getLevel(Places.CLASSROOM) == null) {
-				throw new AssertionError("the classroom dimension did not load");
-			}
-			if (Words.all().size() < 3) {
-				throw new AssertionError("only " + Words.all().size() + " words loaded");
-			}
-			Puzzle puzzle = Puzzle.pick(Words.all(), RandomSource.create(1));
-			if (puzzle == null) throw new AssertionError("no puzzle could be made from the shipped words");
-			if (puzzle.shelf().size() < 2) {
-				throw new AssertionError("a puzzle with " + puzzle.shelf().size() + " tile to try: " + puzzle);
-			}
+		Smoke.run(context, "learning-blocks-justfatlard", session -> {
+			List<Item> figures = new ArrayList<>();
+			for (Toy toy : Toy.values()) figures.add(Toys.item(toy));
+			for (Plush plush : Plush.values()) figures.add(Plushies.item(plush));
+			CreativePlacing.check(session, LearningBlocks.MOD_ID)
+				.after(CreativeModeTabs.FUNCTIONAL_BLOCKS, Items.LECTERN, LearningBlocks.LETTER_ITEM, LearningBlocks.NUMBER_ITEM)
+				.after(CreativeModeTabs.FUNCTIONAL_BLOCKS, Items.DECORATED_POT, PROPS.stream().map(SmokeTest::prop).toArray(Item[]::new))
+				.after(CreativeModeTabs.FUNCTIONAL_BLOCKS, Items.COPPER_GOLEM_STATUE.waxed().oxidized(), figures.toArray(Item[]::new))
+				.verify();
+			session.onServer(server -> {
+				if (server.getLevel(Places.CLASSROOM) == null) {
+					throw new AssertionError("the classroom dimension did not load");
+				}
+				if (Words.all().size() < 3) {
+					throw new AssertionError("only " + Words.all().size() + " words loaded");
+				}
+				Puzzle puzzle = Puzzle.pick(Words.all(), RandomSource.create(1));
+				if (puzzle == null) throw new AssertionError("no puzzle could be made from the shipped words");
+				if (puzzle.shelf().size() < 2) {
+					throw new AssertionError("a puzzle with " + puzzle.shelf().size() + " tile to try: " + puzzle);
+				}
 
-			// The written defaults read without a single complaint; a file full of mistakes reads too,
-			// naming each one and keeping everything else.
-			java.util.List<String> clean = justfatlard.learning_blocks.reward.PrizeConfig.load(server);
-			if (!clean.isEmpty()) throw new AssertionError("the default prizes file has problems: " + clean);
-			java.util.List<String> messy = justfatlard.learning_blocks.reward.PrizeConfig.use("""
+				// The written defaults read without a single complaint; a file full of mistakes reads too,
+				// naming each one and keeping everything else.
+				java.util.List<String> clean = justfatlard.learning_blocks.reward.PrizeConfig.load(server);
+				if (!clean.isEmpty()) throw new AssertionError("the default prizes file has problems: " + clean);
+				java.util.List<String> messy = justfatlard.learning_blocks.reward.PrizeConfig.use("""
 				{ "word_book": "scroll", "daily_cap": "lots",
 				  "events": { "new_word": { "enabled": true, "prizes": [
 				    { "item": "nomod:nothing" }, { "loot_table": "nomod:nowhere" }, { "xp": -3 }, { "teleport": true },
 				    { "word_book": true }, { "item": "minecraft:cookie", "count": 2 } ] } } }
 				""", server);
-			// The word book, gone, is skipped without a complaint: the old setting and the old prize.
-			if (messy.size() != 5) throw new AssertionError("expected five problems, got " + messy);
-			if (justfatlard.learning_blocks.reward.PrizeConfig.get().newWord.prizes().size() != 1) {
-				throw new AssertionError("the one good prize did not survive the bad ones");
-			}
-			justfatlard.learning_blocks.reward.PrizeConfig.load(server);
-		}));
+				// The word book, gone, is skipped without a complaint: the old setting and the old prize.
+				if (messy.size() != 5) throw new AssertionError("expected five problems, got " + messy);
+				if (justfatlard.learning_blocks.reward.PrizeConfig.get().newWord.prizes().size() != 1) {
+					throw new AssertionError("the one good prize did not survive the bad ones");
+				}
+				justfatlard.learning_blocks.reward.PrizeConfig.load(server);
+			});
+		});
 		if (Smoke.full()) composedSounds(context);
 	}
 
@@ -95,5 +118,11 @@ public final class SmokeTest implements FabricClientGameTest {
 			throw new AssertionError("could not ask Pandorical's " + type.getSimpleName() + "." + method, e);
 		}
 		throw new AssertionError("Pandorical's " + type.getSimpleName() + " has no " + method);
+	}
+
+	private static Item prop(String name) {
+		var id = LearningBlocks.id(name);
+		if (!BuiltInRegistries.ITEM.containsKey(id)) throw new AssertionError(id + " is not registered");
+		return BuiltInRegistries.ITEM.getValue(id);
 	}
 }
