@@ -5,6 +5,10 @@
 	],
 	"group": "Together",
 	"versions": {
+		"0.2.26": [
+			"What you pick up while choosing prizes is yours again when you press Done or Cancel.",
+			"Clouds, props and feelings left by a stop no longer risk the server as the classroom loads."
+		],
 		"0.2.25": [
 			"Daily lesson schedules survive a full disk or a crash while they are being saved, which left the file empty."
 		],
