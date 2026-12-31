@@ -238,6 +238,8 @@ public final class EveryWord implements FabricClientGameTest {
 				// afterwards is a sheep, not a word landing on them.
 				java.util.Map<java.util.UUID, Vec3> landedOn = new java.util.HashMap<>();
 				java.util.Set<java.util.UUID> landed = new java.util.HashSet<>();
+				java.util.Map<java.util.UUID, Vec3> flownOnto = new java.util.HashMap<>();
+				java.util.Set<java.util.UUID> flown = new java.util.HashSet<>();
 				// Until it has all happened - nothing more to come for the child, every creature it brought
 				// down on the ground, and no item it threw still about, in the air or waiting to be
 				// picked up - or the old fixed watch, whichever is first. Most words are
@@ -250,7 +252,13 @@ public final class EveryWord implements FabricClientGameTest {
 						boolean allDown = true;
 						for (Entity creature : Rooms.of(player).creatures()) {
 							if (creaturesBefore.contains(creature.getUUID())) continue;
-							if (!creature.onGround()) { allDown = false; continue; }
+							if (!creature.onGround()) {
+								allDown = false;
+								// A bee never comes down: it is judged as its flight from the button ends, before it goes its own way.
+								if (creature.tickCount > THROWN && flown.add(creature.getUUID())
+										&& creature.getBoundingBox().intersects(player.getBoundingBox())) flownOnto.put(creature.getUUID(), creature.position());
+								continue;
+							}
 							if (!landed.add(creature.getUUID())) continue;
 							if (creature.getBoundingBox().intersects(player.getBoundingBox())) landedOn.put(creature.getUUID(), creature.position());
 						}
@@ -289,10 +297,9 @@ public final class EveryWord implements FabricClientGameTest {
 						if (creaturesBefore.contains(creature.getUUID())) continue;
 						Vec3 on = landedOn.get(creature.getUUID());
 						check(on == null, word.id() + "'s " + creature.getType().getDescriptionId() + " landed on the child at the button: " + on);
-						// One that never came down (a bird, a fish) is judged where it is.
 						if (!landed.contains(creature.getUUID())) {
-							check(!creature.getBoundingBox().intersects(player.getBoundingBox()), word.id() + "'s " + creature.getType().getDescriptionId()
-								+ " is on the child at the button: " + creature.position());
+							Vec3 over = flownOnto.get(creature.getUUID());
+							check(over == null, word.id() + "'s " + creature.getType().getDescriptionId() + " was sent onto the child at the button: " + over);
 						}
 					}
 				});
@@ -433,6 +440,9 @@ public final class EveryWord implements FabricClientGameTest {
 
 	/** How many parts the shipped words are played in, one a day: at about 4s a word, a sixth keeps the test near four minutes. */
 	private static final int SLICES = 6;
+
+	/** Ticks the button's throw carries a creature, before one that flies goes where it likes. */
+	private static final int THROWN = 14;
 
 	/** Which words this run plays, for a failure to name: the sixth it was in is not tomorrow's. */
 	private static String playing = "every word";
