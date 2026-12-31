@@ -66,8 +66,13 @@ public final class LogicTest implements FabricClientGameTest {
 		simple(session, "notes", "ab", NotesRound.class);
 		simple(session, "notes", "abb", NotesRound.class);
 		for (String by : List.of("kind", "colour", "category")) {
-			OddRound round = (OddRound) simple(session, "odd", by, OddRound.class);
-			session.onServer(server -> check(!round.shown().get(round.odd()).isAlive(), "the odd one out did not go"));
+			OddRound round = (OddRound) start(session, "odd", by, OddRound.class);
+			wrongFirst(session, round, "odd");
+			pick(session, round, round.rightForTests());
+			// Looked at as it goes: when the round is over they are all cleared away.
+			Waits.until(session, 1500, "the odd one out never went", () -> !round.shown().get(round.odd()).isAlive());
+			session.onServer(server -> check(round.shown().stream().filter(thing -> thing.isAlive()).count() == round.shown().size() - 1, "the odd one out did not go, or not alone"));
+			waitGone(session, round);
 		}
 		for (String n : List.of("3", "4")) missing(session, n);
 		for (String story : List.of("seed", "egg", "day")) sequence(session, "story", story);
