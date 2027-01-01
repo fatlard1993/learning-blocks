@@ -246,7 +246,7 @@ public final class EveryWord implements FabricClientGameTest {
 				// done in a few ticks, and playing all of them is most of this test's time.
 				boolean[] settled = {false};
 				for (int tick = text.equals("fun") ? 30 : 40; tick > 0 && !settled[0]; tick--) {
-					session.waitTicks(1);
+					Waits.untilNext(session);
 					session.onServer(server -> {
 						ServerPlayer player = session.player();
 						boolean allDown = true;
@@ -344,7 +344,7 @@ public final class EveryWord implements FabricClientGameTest {
 					boolean[] gone = new boolean[1];
 					for (int waited = 35; waited < 90 && !gone[0]; waited++) {
 						session.onServer(server -> gone[0] = Leftovers.of(session.player(), Rooms.of(session.player())).within(was[0], session.player()));
-						if (!gone[0]) session.waitTicks(1);
+						if (!gone[0]) Waits.untilNext(session);
 					}
 				}
 				session.onServer(server -> {

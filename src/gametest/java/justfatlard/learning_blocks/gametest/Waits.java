@@ -47,6 +47,11 @@ final class Waits {
 		}
 	}
 
+	/** One more tick, for a watch that looks after every one: by its name the quick test runs know it for a wait, and hurry it. Not for what waits on the child's client, which takes its time by the clock. */
+	static void untilNext(Smoke.Session session) {
+		session.waitTicks(1);
+	}
+
 	static void until(Smoke.Session session, int maxTicks, String failure, BooleanSupplier condition) {
 		boolean[] done = new boolean[1];
 		for (int tick = 0; tick <= maxTicks; tick++) {
